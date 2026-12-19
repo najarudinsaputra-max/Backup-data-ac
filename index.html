@@ -220,7 +220,7 @@ function trackDraft(type,id){
  const save=()=>{const v={};els().forEach(e=>{v[k(e)]=e.type==='checkbox'?e.checked:e.value;});LS.set(key,{t:type,id:id||null,v:v});};
  box.oninput=save;box.onchange=save;
 }
-function closeM(){const m=document.querySelector('#acapp #md');if(m)m.classList.remove('on');const bx=document.querySelector('#acapp #mbx');if(bx)bx.classList.remove('wide');S.fromMaster=null;S.modal=null;LS.del('acapp_draft');LS.del('acapp_draft2');saveState();}
+function closeM(){const m=document.querySelector('#acapp #md');if(m)m.classList.remove('on');const bx=document.querySelector('#acapp #mbx');if(bx)bx.classList.remove('wide');S.fromMaster=null;S.fromKond=null;S.modal=null;LS.del('acapp_draft');LS.del('acapp_draft2');saveState();}
 
 // ===== DATA DUMMY (Mode Preview) =====
 const PV={
@@ -361,6 +361,21 @@ function vDash(){
 }
 
 // ===== DETAIL KONDISI (klik kartu Normal / Perlu Servis / Rusak) =====
+function openKondDetail(uid,k,ar,qs){
+ const u=S.units.find(x=>x.id==uid);if(!u)return openKond(k,ar,qs);
+ const c=cnt(u),same=S.units.filter(x=>x.id!=u.id&&x.area===u.area&&x.lokasi===u.lokasi&&x.toko===u.toko);
+ const v=x=>(x===''||x==null)?'-':esc(x);
+ const F=(l,val)=>'<div><span class="muted">'+l+'</span><br><b>'+val+'</b></div>';
+ $('#mbx').classList.add('wide');
+ $('#mbx').innerHTML='<div class="bar-top"><div><h3 style="font-size:18px">'+esc(u.toko)+'</h3><p class="muted">'+esc(u.lokasi)+' · '+esc(u.area)+'</p></div><div style="display:flex;gap:8px">'+(canEdit()?'<button class="btn sm" id="kde">Ubah</button>':'')+'<button class="btn sec sm" id="kdb">← Kembali</button></div></div>'+
+ '<div class="grid g4" style="margin:14px 0"><div class="card stat"><b>'+c.j+'</b><span>Total unit</span></div><div class="card stat"><b style="color:#3d7a3a">'+c.n+'</b><span>Normal</span></div>'+(c.s?'<div class="card stat"><b style="color:#b08900">'+c.s+'</b><span>Perlu Servis</span></div>':'')+'<div class="card stat"><b>'+c.r+'</b><span>Rusak</span></div></div>'+
+ '<div class="card" style="background:#F7F9F8;box-shadow:none"><div class="f2" style="gap:14px 18px">'+F('Jenis AC',v(u.jenis))+F('Jumlah',v(u.jumlah)+' unit')+F('Kapasitas',v(u.kapasitas))+F('Merk',v(u.merk))+F('Lokasi AC',v(u.lokasi_ac))+F('Tahun Pemasangan',v(u.tahun))+F('Usia AC',(u.usia===''||u.usia==null)?'-':esc(u.usia)+' tahun')+F('Kondisi',kbadge(u)+kdet(u))+F('Keterangan',v(u.keterangan))+F('Dicatat oleh',v(u.dibuat_oleh))+'</div></div>'+
+ (same.length?'<h3 style="font-size:15px;margin:18px 0 8px">Unit AC lain di toko ini ('+same.length+')</h3><div class="tw"><table><tr><th>Jenis AC · Jumlah</th><th>Kapasitas</th><th>Merk</th><th>Lokasi AC</th><th>Kondisi</th></tr>'+same.map(x=>'<tr class="clk" data-sid="'+esc(x.id)+'"><td class="ttl"><b>'+esc(x.jenis)+'</b> · '+esc(x.jumlah)+' unit</td><td data-l="Kapasitas">'+esc(x.kapasitas)+'</td><td data-l="Merk">'+esc(x.merk)+'</td><td data-l="Lokasi AC">'+esc(x.lokasi_ac)+'</td><td data-l="Kondisi">'+kbadge(x)+kdet(x)+'</td></tr>').join('')+'</table></div>':'');
+ $('#md').classList.add('on');
+ $('#kdb').onclick=()=>openKond(k,ar,qs);
+ const ke=$('#kde');if(ke)ke.onclick=()=>{S.fromKond={k:k,a:ar,q:qs};openUnit(u.id);};
+ document.querySelectorAll('#acapp #mbx tr[data-sid]').forEach(r=>r.onclick=()=>openKondDetail(r.dataset.sid,k,ar,qs));
+}
 function openKond(k,ar,qs){
  ar=ar||'ALL';qs=qs||'';
  const kk={'Normal':'n','Perlu Servis':'s','Rusak':'r'}[k],base=S.units.filter(u=>myAreas().includes(u.area)&&cnt(u)[kk]>0);
@@ -379,9 +394,10 @@ function openKond(k,ar,qs){
   const q=$('#kq').value.trim().toLowerCase();
   cur=base.filter(u=>(ar==='ALL'||u.area===ar)&&(!q||[u.area,u.lokasi,u.toko,u.merk,u.jenis,u.lokasi_ac,u.kapasitas,u.keterangan].join(' ').toLowerCase().includes(q)))
    .sort((a,b)=>String(a.area).localeCompare(b.area)||String(a.lokasi).localeCompare(b.lokasi)||String(a.toko).localeCompare(b.toko));
-  $('#kinfo').textContent=cur.length+' baris data · '+sum(cur,u=>cnt(u)[kk])+' unit AC';
+  $('#kinfo').textContent=cur.length+' baris data · '+sum(cur,u=>cnt(u)[kk])+' unit AC · klik baris untuk melihat detail';
   $('#kbody').innerHTML=cur.length?`<div class="tw"><table><tr><th>Lokasi / Toko</th><th>Area</th><th>Jenis AC · Jumlah</th><th>Kapasitas</th><th>Merk</th><th>Lokasi AC</th><th>Tahun</th><th>Usia</th><th>Kondisi</th><th>Keterangan</th></tr>
-  ${cur.map(u=>`<tr><td class="ttl"><b>${esc(u.toko)}</b><br><span class="muted">${esc(u.lokasi)}</span></td><td data-l="Area">${esc(u.area)}</td><td data-l="Jenis AC"><b>${esc(u.jenis)}</b> · ${cnt(u)[kk]}${cnt(u)[kk]!==Number(u.jumlah)?' dari '+esc(u.jumlah):''} unit</td><td data-l="Kapasitas">${esc(u.kapasitas)}</td><td data-l="Merk">${esc(u.merk)}</td><td data-l="Lokasi AC">${esc(u.lokasi_ac)}</td><td data-l="Tahun">${esc(u.tahun)}</td><td data-l="Usia">${u.usia===''||u.usia==null?'-':esc(u.usia)+' th'}</td><td data-l="Kondisi">${kbadge(u)}${kdet(u)}</td><td data-l="Keterangan">${esc(u.keterangan)}</td></tr>`).join('')}</table></div>`:'<div class="empty">Tidak ada unit AC dengan kondisi ini.</div>';
+  ${cur.map(u=>`<tr class="clk" data-uid="${esc(u.id)}" title="Klik untuk melihat detail"><td class="ttl"><b>${esc(u.toko)}</b><br><span class="muted">${esc(u.lokasi)}</span></td><td data-l="Area">${esc(u.area)}</td><td data-l="Jenis AC"><b>${esc(u.jenis)}</b> · ${cnt(u)[kk]}${cnt(u)[kk]!==Number(u.jumlah)?' dari '+esc(u.jumlah):''} unit</td><td data-l="Kapasitas">${esc(u.kapasitas)}</td><td data-l="Merk">${esc(u.merk)}</td><td data-l="Lokasi AC">${esc(u.lokasi_ac)}</td><td data-l="Tahun">${esc(u.tahun)}</td><td data-l="Usia">${u.usia===''||u.usia==null?'-':esc(u.usia)+' th'}</td><td data-l="Kondisi">${kbadge(u)}${kdet(u)}</td><td data-l="Keterangan">${esc(u.keterangan)}</td></tr>`).join('')}</table></div>`:'<div class="empty">Tidak ada unit AC dengan kondisi ini.</div>';
+  document.querySelectorAll('#acapp #kbody tr[data-uid]').forEach(r=>r.onclick=()=>openKondDetail(r.dataset.uid,k,ar,$('#kq').value));
  };
  draw();
  $('#kq').oninput=draw;
@@ -457,7 +473,7 @@ function openUnit(id,pre){
  note();
  const dsave=()=>LS.set('acapp_draft',{id:id||null,u:{area:$('#fa').value,lokasi:$('#fl').value,toko:$('#ft').value,jenis:$('#fj').value,jumlah:$('#fn').value,kapasitas:$('#fk').value?$('#fk').value+' '+$('#fu').value:'',merk:$('#fm').value,lokasi_ac:$('#fx').value,tahun:$('#fy').value,kondisi:$('#fc').value,keterangan:$('#fe').value,jumlah_normal:$('#fnn').value,jumlah_rusak:$('#frr').value}});
  $('#mbx').oninput=dsave;$('#mbx').onchange=dsave;
- $('#fcx').onclick=()=>{const fm=S.fromMaster;closeM();if(fm)openDetail(fm);};
+ $('#fcx').onclick=()=>{const fm=S.fromMaster,fk=S.fromKond;closeM();if(fm)openDetail(fm);else if(fk)openKond(fk.k,fk.a,fk.q);};
  $('#fs').onclick=async()=>{
   const row={id:id||undefined,sig:id?u.sig:undefined,area:$('#fa').value,lokasi:norm(),toko:$('#ft').value,jenis:$('#fj').value,jumlah:Number($('#fn').value),
    kapasitas:$('#fk').value?$('#fk').value+' '+$('#fu').value:'',merk:$('#fm').value.trim(),lokasi_ac:$('#fx').value.trim(),tahun:$('#fy').value?Number($('#fy').value):'',
@@ -473,7 +489,7 @@ function openUnit(id,pre){
   if(row.tahun<1980||row.tahun>REF_YEAR){$('#fy').classList.add('inv');return $('#fr').textContent='Tahun pemasangan harus antara 1980 dan '+REF_YEAR+'.';}
   const sb=$('#fs');busy(sb,true);$('#fr').textContent='';
   const r=await api('save',{table:'units',row:row});if(!r.ok){busy(sb,false);return $('#fr').textContent=r.msg||'Gagal menyimpan';}
-  const fm=S.fromMaster;await loadAll();closeM();S.area=row.area;if(!fm)S.view='units';render();toast('Data tersimpan');if(fm)openDetail(fm);};
+  const fm=S.fromMaster,fk=S.fromKond;await loadAll();closeM();S.area=row.area;if(!fm&&!fk)S.view='units';render();toast('Data tersimpan');if(fm)openDetail(fm);else if(fk)openKond(fk.k,fk.a,fk.q);};
 }
 
 // ===== MASTER LOKASI (Admin) =====
