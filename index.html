@@ -281,7 +281,7 @@ function openUnit(id){
  dd.onmousedown=e=>{e.preventDefault();const t=e.target.closest('[data-v]');if(t)pick(t.dataset.v);};
  lok();
  $('#fy').oninput=()=>{const t=$('#fy').value;$('#fz').value=t?usia(t)+' tahun':'';};
- const dsave=()=>LS.set('acapp_draft',{id:id||null,u:{area:$('#fa').value,lokasi:$('#fl').value,toko:$('#ft').value,jenis:$('#fj').value,jumlah:$('#fn').value,kapasitas:$('#fk').value?$('#fk').value+' '+$('#fu').value:'',merk:$('#fm').value,lokasi_ac:$('#fx').value,tahun:$('#fy').value,kondisi:u.kondisi||'Normal',keterangan:$('#fe').value}});
+ const dsave=()=>LS.set('acapp_draft',{id:id||null,u:{area:$('#fa').value,lokasi:$('#fl').value,toko:$('#ft').value,jenis:$('#fj').value,jumlah:$('#fn').value,kapasitas:$('#fk').value?$('#fk').value+' '+$('#fu').value:'',merk:$('#fm').value,lokasi_ac:$('#fx').value,tahun:$('#fy').value,keterangan:$('#fe').value}});
  $('#mbx').oninput=dsave;$('#mbx').onchange=dsave;
  $('#fcx').onclick=()=>closeM();
  $('#fs').onclick=async()=>{
