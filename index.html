@@ -572,6 +572,15 @@ function openUnitHist(uid){
  document.querySelectorAll('#acapp #mbx [data-uhe]').forEach(b=>b.onclick=()=>openHistForm(b.dataset.uhe,uid));
  document.querySelectorAll('#acapp #mbx [data-uhd]').forEach(b=>b.onclick=async()=>{if(!confirm('Hapus catatan riwayat ini?'))return;await deleteHistoryRecord(b.dataset.uhd);openUnitHist(uid);toast('Riwayat dihapus');});
 }
+// Sisa unit rusak setelah riwayat disimpan: Proses/Selesai mengurangi, Rusak mengembalikan
+function sisaRusak(unit,lama,status,qty){
+ const jT=Number(unit.jumlah)||1,cur=cnt(unit).r,pq=lama?Number(lama.jumlah_rusak)||0:0;
+ // catatan versi lama yang belum pernah mengurangi: cur+pq melebihi total unit
+ const sudah=lama&&(lama.status==='Proses'||lama.status==='Selesai')&&cur+pq<=jT?pq:0;
+ if(status!=='Rusak')return Math.max(0,Math.min(jT,cur+sudah-qty));
+ if(sudah)return Math.min(jT,cur+qty);
+ return cur===0?Math.min(jT,qty):cur;
+}
 function openHistForm(hid,presetUid,fromList){
  const existing=hid?S.history.find(x=>String(x.id)===String(hid)):null;
  const uList=S.units.filter(u=>myAreas().includes(u.area)).sort((a,b)=>String(a.area).localeCompare(b.area)||String(a.toko).localeCompare(b.toko));
@@ -596,7 +605,11 @@ function openHistForm(hid,presetUid,fromList){
  <div class="err" id="fr"></div>
  <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="btn sec" id="hcx">Batal</button><button class="btn" id="hsv">Simpan</button></div>`;
  $('#md').classList.add('on');
- $('#hs').onchange=()=>{if($('#hs').value==='Selesai'&&!$('#ht2').value)$('#ht2').value=todayStr();};
+ const lama=existing?{status:existing.status,jumlah_rusak:existing.jumlah_rusak}:null;
+ $('#hj').insertAdjacentHTML('afterend','<p class="muted" id="hsisa" style="margin-top:4px"></p>');
+ const info=()=>{const u=S.units.find(x=>String(x.id)===String(existing?existing.unit_id:(presetUid||$('#hu').value)));$('#hsisa').textContent=u?'Sisa unit rusak setelah disimpan: '+sisaRusak(u,lama,$('#hs').value,Number($('#hj').value)||1):'';};
+ $('#hj').oninput=info;$('#hu').onchange=info;info();
+ $('#hs').onchange=()=>{if($('#hs').value==='Selesai'&&!$('#ht2').value)$('#ht2').value=todayStr();info();};
  $('#hcx').onclick=()=>{if(presetUid&&!fromList)openUnitHist(presetUid);else closeM();};
  $('#hsv').onclick=async()=>{
   const targetUid=existing?existing.unit_id:(presetUid||$('#hu').value);
@@ -629,14 +642,7 @@ function openHistForm(hid,presetUid,fromList){
   await saveHistoryRecord(rec);
   // Sinkronisasi otomatis ke data unit AC (Dashboard & Data Unit)
   const jTot=Number(unit.jumlah)||1,curR=cnt(unit).r;
-  let newR=curR;
-  if(status==='Selesai'){
-   // Kurangi jumlah unit rusak sesuai jumlah yang diperbaiki
-   newR=Math.max(0,curR-(Number(rec.jumlah_rusak)||1));
-  }else if(curR===0){
-   // Jika sebelumnya Normal dan dicatat Rusak/Proses, tandai rusak di dashboard
-   newR=Math.min(jTot,Number(rec.jumlah_rusak)||1);
-  }
+  const newR=sisaRusak(unit,lama,status,rec.jumlah_rusak);
   if(newR!==curR){
    const uRow=Object.assign({},unit,{
     jumlah_rusak:newR,
