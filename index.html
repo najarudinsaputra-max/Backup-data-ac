@@ -29,6 +29,14 @@
 #acapp .nav.on{background:#3E4E56;color:#fff}
 #acapp .nav i{font-style:normal;width:20px;text-align:center}
 #acapp .sp{flex:1}
+#acapp .side{transition:width .2s}
+#acapp .side.min{width:68px;padding:18px 8px}
+#acapp .side.min .brand{justify-content:center;padding:4px 0 16px}
+#acapp .side.min .brand span,#acapp .side.min .nav span,#acapp .side.min .me{display:none}
+#acapp .side.min .nav{justify-content:center;padding:11px 0}
+#acapp .nav.tg{border:1px solid #3E4E56;margin-bottom:6px}
+#acapp .nav.tg i{display:inline-block}
+#acapp .fab{display:none}
 #acapp .me{color:#B7C2C7;font-size:12px;padding:8px 10px}
 #acapp .main{flex:1;min-width:0;display:flex;flex-direction:column;gap:14px}
 #acapp .hero{background:linear-gradient(120deg,#E3EFE8,#D3E4DA);border-radius:26px;padding:24px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-start}
@@ -77,8 +85,34 @@
 #acapp .dd div{padding:10px 14px;cursor:pointer;font-size:13px}
 #acapp .dd div:hover{background:#EAF1EC}
 #acapp .dd .none{color:#8A979C;cursor:default}
+#acapp tr.clk{cursor:pointer}
+#acapp .pw{position:relative}
+#acapp .pw input{padding-right:46px}
+#acapp .eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;background:none;color:#8A979C;cursor:pointer;display:grid;place-items:center;padding:0}
+#acapp .eye:hover{background:#EAF1EC;color:#3d7a3a}
+#acapp .eye.on{color:#3d7a3a}
+#acapp .eye svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#acapp .stat.clk{cursor:pointer;transition:.15s;position:relative}
+#acapp .stat.clk:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(38,50,56,.12)}
+#acapp .stat.clk:after{content:'Lihat data ›';position:absolute;right:14px;bottom:10px;font-size:11px;color:#8A979C}
+#acapp .kq{margin:12px 0 10px;display:flex;gap:8px;flex-wrap:wrap}
+#acapp .kq input{flex:1;min-width:180px}
+#acapp tr.clk:hover td{background:#F4F8F5}
+#acapp .mb.wide{max-width:900px}
+#acapp .mb table{min-width:640px}
+#acapp .search{position:relative}
+#acapp .dd small{color:#8A979C;margin-left:8px;font-size:11px}
+#acapp .search .dd{top:calc(100% + 6px);left:0;right:0}
 #acapp .empty{text-align:center;color:#8A979C;padding:30px}
 #acapp .pv{background:#F2CC5C;color:#5a4600;font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px}
+/* Gaya tambahan untuk Timeline / Riwayat Kerusakan */
+#acapp .hl-list{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+#acapp .hl-item{background:#F7F9F8;border:1px solid #E6ECE8;border-left:4px solid #37474F;border-radius:16px;padding:12px 14px}
+#acapp .hl-item.done{border-left-color:#7DB87A;background:#F6FAF5}
+#acapp .hl-item.proc{border-left-color:#E0B235;background:#FFFDF3}
+#acapp .hl-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+#acapp .hl-meta{font-size:11.5px;color:#68777D;margin-top:6px;display:flex;flex-wrap:wrap;gap:6px 14px}
+#acapp .hl-act{margin-top:8px;display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
 @media(max-width:820px){
 #acapp .app{flex-direction:column;padding:10px;padding-bottom:92px}
 #acapp .side{position:fixed;left:10px;right:10px;bottom:10px;top:auto;width:auto;height:auto;flex-direction:row;border-radius:20px;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:4;justify-content:space-around;gap:0}
@@ -105,11 +139,59 @@
 #acapp td.ttl{display:block;text-align:left;font-size:15px;padding-bottom:6px}
 #acapp td.act{justify-content:flex-end;padding-top:8px;gap:8px}
 #acapp td.empty{display:block;text-align:center}
+#acapp .side.min{display:none}
+#acapp .nav.tg{order:98;border:0;margin:0}#acapp .nav[data-v=out]{order:97}
+#acapp .nav.tg i{transform:rotate(-90deg)}
+#acapp .fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));width:50px;height:50px;border-radius:50%;border:0;background:#263238;color:#fff;font-size:20px;z-index:4;box-shadow:0 6px 18px rgba(38,50,56,.3);align-items:center;justify-content:center;cursor:pointer}
+#acapp .app.mn{padding-bottom:76px}
+#acapp .app.mn .fab{display:flex}
 }
+/* Perangkat HP terdeteksi otomatis (class hp dipasang oleh script) */
+#acapp.hp .app{flex-direction:column;padding:10px;padding-bottom:92px}
+#acapp.hp .side{position:fixed;left:10px;right:10px;bottom:10px;top:auto;width:auto;height:auto;flex-direction:row;border-radius:20px;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:4;justify-content:space-around;gap:0}
+#acapp.hp .side .brand,#acapp.hp .side .sp,#acapp.hp .side .me{display:none}
+#acapp.hp .nav{flex:1;min-width:0;flex-direction:column;gap:2px;font-size:10px;padding:7px 2px;text-align:center;align-items:center;width:auto;min-height:44px}
+#acapp.hp .hero{padding:18px;border-radius:22px}#acapp.hp .hero h2{font-size:21px}
+#acapp.hp .search{width:100%;min-width:0}
+#acapp.hp .g4{grid-template-columns:repeat(2,1fr)}#acapp.hp .g2{grid-template-columns:1fr}
+#acapp.hp .stat b{font-size:24px}
+#acapp.hp .tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}#acapp.hp .tab{flex:none}
+#acapp.hp input,#acapp.hp select,#acapp.hp textarea{font-size:16px}
+#acapp.hp .btn{min-height:40px}#acapp.hp .btn.sm{min-height:36px}
+#acapp.hp .f2{grid-template-columns:1fr}
+#acapp.hp .modal{align-items:flex-end;padding:0}
+#acapp.hp .mb{max-width:none;border-radius:24px 24px 0 0;max-height:94vh;padding:20px}
+#acapp.hp .toast{bottom:96px;max-width:90%;text-align:center}
+#acapp.hp .tw{overflow:visible}
+#acapp.hp table{min-width:0}
+#acapp.hp table,#acapp.hp tbody,#acapp.hp tr,#acapp.hp td{display:block;width:100%}
+#acapp.hp th{display:none}
+#acapp.hp tr{background:#F7F9F8;border-radius:16px;padding:12px;margin-bottom:10px}
+#acapp.hp td{border:0;padding:3px 0;display:flex;justify-content:space-between;gap:12px;text-align:right}
+#acapp.hp td[data-l]::before{content:attr(data-l);color:#8A979C;font-size:12px;text-align:left;flex:none}
+#acapp.hp td.ttl{display:block;text-align:left;font-size:15px;padding-bottom:6px}
+#acapp.hp td.act{justify-content:flex-end;padding-top:8px;gap:8px}
+#acapp.hp td.empty{display:block;text-align:center}
+#acapp.hp .side.min{display:none}
+#acapp.hp .nav.tg{order:98;border:0;margin:0}#acapp.hp .nav[data-v=out]{order:97}
+#acapp.hp .nav.tg i{transform:rotate(-90deg)}
+#acapp.hp .fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));width:50px;height:50px;border-radius:50%;border:0;background:#263238;color:#fff;font-size:20px;z-index:4;box-shadow:0 6px 18px rgba(38,50,56,.3);align-items:center;justify-content:center;cursor:pointer}
+#acapp.hp .app.mn{padding-bottom:76px}
+#acapp.hp .app.mn .fab{display:flex}
 </style>
 <div id="acapp"></div>
 <script>
 //<![CDATA[
+// DETEKSI HP OTOMATIS: pasang viewport responsif + class hp, tanpa perlu memilih mode
+(function(){try{
+ var sw=Math.min(screen.width||0,screen.height||0);
+ var phone=(sw>0&&sw<=600)||/Android.+Mobile|iPhone|iPod|Windows Phone/i.test(navigator.userAgent);
+ if(!phone)return;
+ var v=document.querySelector('meta[name=viewport]');
+ if(!v){v=document.createElement('meta');v.setAttribute('name','viewport');document.head.appendChild(v);}
+ v.setAttribute('content','width=device-width, initial-scale=1, viewport-fit=cover');
+ document.getElementById('acapp').classList.add('hp');
+}catch(e){}})();
 // KONFIGURASI APLIKASI
 // UBAH IS_PREVIEW KE false JIKA AKAN DI-DEPLOY KE BLOGGER
 const IS_PREVIEW = false; // Set default true untuk Canvas
@@ -117,18 +199,40 @@ const GAS_URL = "https://script.google.com/macros/s/AKfycby8KtNDSAo8LqLss4xg1gT5
 const REF_YEAR = 2026; // tahun acuan rumus Usia AC = REF_YEAR - Tahun Pemasangan
 const AREAS=["Jabodetabek 1","Jabodetabek 2","Area 2 Jawa Barat-Timur","Area 3 Sumatera","Area 4 Indo Timur"];
 const JENIS=["Split Wall","Cassette","Ducting","Standing"];
-const KONDISI=["Normal","Perlu Servis","Rusak"];
-const MASTER_PREVIEW=[["Jabodetabek 1","BANGKA RAYA","AZKO"],["Jabodetabek 1","BASURA CITY","AZKO"],["Jabodetabek 1","BASURA CITY","INFORMA ELECTRONIC"],["Jabodetabek 1","BASURA CITY","INFORMA SLEEP"],["Jabodetabek 1","BASURA CITY","SELMA"],["Jabodetabek 1","GRAND INDONESIA","AZKO"],["Jabodetabek 1","GRAND INDONESIA","TOYS KINGDOM"],["Jabodetabek 1","GRAND PARAGON","AZKO"],["Jabodetabek 1","LOTTE AVENUE","AZKO"],["Jabodetabek 1","LOTTE AVENUE","TOYS KINGDOM"],["Jabodetabek 1","MALL KOKAS","AZKO"],["Jabodetabek 1","MALL KOKAS","DC HUB/ WH AHI"],["Jabodetabek 1","MALL KOKAS","INFORMA"],["Jabodetabek 1","MALL KOKAS","TOYS KINGDOM"],["Jabodetabek 1","MALL PASIFIC PLACE","AZKO"],["Jabodetabek 1","MENTENG HUIS","AZKO"],["Jabodetabek 1","PEJATEN VILLAGE","AZKO"],["Jabodetabek 1","PEJATEN VILLAGE","EYESOUL"],["Jabodetabek 1","PEJATEN VILLAGE","INFORMA"],["Jabodetabek 1","PEJATEN VILLAGE","INFORMA ELECTRONIC"],["Jabodetabek 1","TEBET","AZKO"],["Jabodetabek 1","THE PARK SAWANGAN","AZKO"],["Jabodetabek 1","THE PARK SAWANGAN","INFORMA"],["Jabodetabek 1","THE PARK SAWANGAN","TOYS KINGDOM"],["Jabodetabek 1","ARTERI PD.INDAH","INFORMA"],["Jabodetabek 1","BONA INDAH","AZKO"],["Jabodetabek 1","DEWI SARTIKA CAWANG","AZKO"],["Jabodetabek 1","FATMAWATI","AZKO"],["Jabodetabek 1","FATMAWATI","INFORMA"],["Jabodetabek 1","GREEN PRAMUKA","AZKO"],["Jabodetabek 1","KALIBATA CITY","ATARU"],["Jabodetabek 1","KALIBATA CITY","AZKO"],["Jabodetabek 1","MALL GANDARIA CITY","AZKO"],["Jabodetabek 1","MALL GANDARIA CITY","DC HUB/ WH AHI"],["Jabodetabek 1","MALL GANDARIA CITY","EYESOUL"],["Jabodetabek 1","MALL GANDARIA CITY","INFORMA"],["Jabodetabek 1","MALL GANDARIA CITY","INFORMA ELECTRONIC"],["Jabodetabek 1","MALL GANDARIA CITY","THYS"],["Jabodetabek 1","MALL GANDARIA CITY","TOYS KINGDOM"],["Jabodetabek 1","MALL KEMANG VILLAGE","ATARU"],["Jabodetabek 1","MALL KEMANG VILLAGE","AZKO"],["Jabodetabek 1","MALL KEMANG VILLAGE","INFORMA"],["Jabodetabek 1","MALL KEMANG VILLAGE","INFORMA ELECTRONIC"],["Jabodetabek 1","MALL KEMANG VILLAGE","PET KINGDOM"],["Jabodetabek 1","MALL KEMANG VILLAGE","TOYS KINGDOM"],["Jabodetabek 1","ONE BELL PARK","AZKO"],["Jabodetabek 1","PANGLIMA POLIM","AZKO"],["Jabodetabek 1","PD.INDAH MALL","AZKO"],["Jabodetabek 1","PERMATA HIJAU","AZKO"],["Jabodetabek 1","PLAZA KALIBATA","SELMA"],["Jabodetabek 1","RADIO DALAM","AZKO"],["Jabodetabek 1","TB SIMATUPANG","AZKO"],["Jabodetabek 1","CILEDUG","AZKO"],["Jabodetabek 1","CILEDUG","NEKA"],["Jabodetabek 1","GRAHA RAYA – ALSUT","AZKO XPRESS"],["Jabodetabek 1","GREEN VILLE","AZKO XPRESS"],["Jabodetabek 1","KELAPA GADING","AZKO"],["Jabodetabek 1","KELAPA GADING","AZKO XPRESS"],["Jabodetabek 1","LIVING PLAZA PURI","ATARU"],["Jabodetabek 1","LIVING PLAZA PURI","AZKO"],["Jabodetabek 1","LIVING PLAZA PURI","DC HUB/ WH AHI"],["Jabodetabek 1","LIVING PLAZA PURI","EYESOUL"],["Jabodetabek 1","LIVING PLAZA PURI","ICF"],["Jabodetabek 1","LIVING PLAZA PURI","INFORMA"],["Jabodetabek 1","LIVING PLAZA PURI","INFORMA ELECTRONIC"],["Jabodetabek 1","LIVING PLAZA PURI","PENDOPO"],["Jabodetabek 1","LIVING PLAZA PURI","PET KINGDOM"],["Jabodetabek 1","LIVING PLAZA PURI","TOYS KINGDOM"],["Jabodetabek 1","MALL OF INDONESIA","AZKO"],["Jabodetabek 1","MALL TAMAN ANGGREK","AZKO"],["Jabodetabek 1","MALL TAMAN ANGGREK","TOYS KINGDOM"],["Jabodetabek 1","MERUYA","AZKO"],["Jabodetabek 1","PINANG TANGERANG","NEKA"],["Jabodetabek 1","PURI INDAH MALL","AZKO"],["Jabodetabek 1","PURI INDAH MALL","TOYS KINGDOM"],["Jabodetabek 1","REMPOA","AZKO"],["Jabodetabek 1","SUNTER","AZKO"],["Jabodetabek 1","VETERAN BINTARO","AZKO XPRESS"],["Jabodetabek 1","BAYWALK","AZKO"],["Jabodetabek 1","BAYWALK","TOYS KINGDOM"],["Jabodetabek 1","CITRA 6","AZKO"],["Jabodetabek 1","DAAN MOGOT","AZKO"],["Jabodetabek 1","DAAN MOGOT","SELMA"],["Jabodetabek 1","EMPORIUM","INFORMA"],["Jabodetabek 1","GREEN LAKE CITY","AZKO XPRESS"],["Jabodetabek 1","KARANG MULYA","AZKO"],["Jabodetabek 1","LP PALEM SEMI","ATARU"],["Jabodetabek 1","LP PALEM SEMI","AZKO"],["Jabodetabek 1","LP PALEM SEMI","INFORMA"],["Jabodetabek 1","LP PALEM SEMI","TOYS KINGDOM"],["Jabodetabek 1","MALL ARTHA GADING","AZKO"],["Jabodetabek 1","MALL ARTHA GADING","DC HUB/ WH AHI"],["Jabodetabek 1","MALL ARTHA GADING","DC HUB/ WH HCI"],["Jabodetabek 1","MALL ARTHA GADING","ICF"],["Jabodetabek 1","MALL ARTHA GADING","INFORMA"],["Jabodetabek 1","MALL ARTHA GADING","INFORMA ELECTRONIC"],["Jabodetabek 1","MALL ARTHA GADING","TOYS KINGDOM"],["Jabodetabek 1","MODERNLAND TANGERANG","AZKO XPRESS"],["Jabodetabek 1","NEO SOHO","ATARU"],["Jabodetabek 1","NEO SOHO","AZKO"],["Jabodetabek 1","NEO SOHO","INFORMA"],["Jabodetabek 1","NEO SOHO","INFORMA ELECTRONIC"],["Jabodetabek 1","NEO SOHO","TOYS KINGDOM"],["Jabodetabek 1","PIK AVENUE","AZKO"],["Jabodetabek 1","PLUIT LAKESIDE","AZKO"],["Jabodetabek 1","TAMAN PALEM","AZKO"],["Jabodetabek 1","CILEGON MALL","AZKO"],["Jabodetabek 1","CILEGON MALL","INFORMA"],["Jabodetabek 1","CILEGON MALL","INFORMA ELECTRONIC"],["Jabodetabek 1","CILEGON MALL","SELMA"],["Jabodetabek 1","CILEGON MALL","TOYS KINGDOM"],["Jabodetabek 1","CITRA RAYA","AZKO"],["Jabodetabek 1","CITRA RAYA","INFORMA"],["Jabodetabek 1","CITRA RAYA","INFORMA ELECTRONIC"],["Jabodetabek 1","LIPPO KARAWACI","AZKO"],["Jabodetabek 1","LIPPO KARAWACI","INFORMA"],["Jabodetabek 1","LIPPO KARAWACI","INFORMA ELECTRONIC"],["Jabodetabek 1","LIPPO KARAWACI","TOYS KINGDOM"],["Jabodetabek 1","MALL CIPUTRA CITRA RAYA","AZKO"],["Jabodetabek 1","MALL CIPUTRA CITRA RAYA","SELMA"],["Jabodetabek 1","PANDEGLANG","NEKA"],["Jabodetabek 1","Q BIG","ATARU"],["Jabodetabek 1","Q BIG","AZKO"],["Jabodetabek 1","Q BIG","EYESOUL"],["Jabodetabek 1","Q BIG","INFORMA"],["Jabodetabek 1","Q BIG","INFORMA ELECTRONIC"],["Jabodetabek 1","Q BIG","PET KINGDOM"],["Jabodetabek 1","Q BIG","TOYS KINGDOM"],["Jabodetabek 1","RANGKASBITUNG","AZKO XPRESS"],["Jabodetabek 1","SERANG","AZKO"],["Jabodetabek 1","SERANG","NEKA"],["Jabodetabek 1","ALAM SUTERA","PET KINGDOM"],["Jabodetabek 1","BINTARO XCHANGE 2","AZKO"],["Jabodetabek 1","BINTARO XCHANGE 2","TOYS KINGDOM"],["Jabodetabek 1","LP BINTARO","ATARU"],["Jabodetabek 1","LP BINTARO","AZKO"],["Jabodetabek 1","LP BINTARO","DC HUB/ WH AHI"],["Jabodetabek 1","LP BINTARO","EYESOUL"],["Jabodetabek 1","LP BINTARO","INFORMA"],["Jabodetabek 1","LP BINTARO","INFORMA ELECTRONIC"],["Jabodetabek 1","LP BINTARO","TOYS KINGDOM"],["Jabodetabek 1","LP PAMULANG","AZKO"],["Jabodetabek 1","LP PAMULANG","INFORMA ELECTRONIC"],["Jabodetabek 1","LP PAMULANG","SELMA"],["Jabodetabek 1","LP PAMULANG","TOYS KINGDOM"],["Jabodetabek 1","LW ALAM SUTERA","ATARU"],["Jabodetabek 1","LW ALAM SUTERA","AZKO"],["Jabodetabek 1","LW ALAM SUTERA","DC HUB/ WH AHI"],["Jabodetabek 1","LW ALAM SUTERA","DC HUB/ WH HCI"],["Jabodetabek 1","LW ALAM SUTERA","EYESOUL"],["Jabodetabek 1","LW ALAM SUTERA","HOME GALLERY"],["Jabodetabek 1","LW ALAM SUTERA","INFORMA"],["Jabodetabek 1","LW ALAM SUTERA","INFORMA ELECTRONIC"],["Jabodetabek 1","LW ALAM SUTERA","PENDOPO"],["Jabodetabek 1","LW ALAM SUTERA","SELMA"],["Jabodetabek 1","LW ALAM SUTERA","THYS"],["Jabodetabek 1","LW ALAM SUTERA","TOYS KINGDOM"],["Jabodetabek 1","PARAMOUNT","AZKO"],["Jabodetabek 1","PASAR MODERN BSD","AZKO"],["Jabodetabek 1","RAWA BUNTU","AZKO"],["Jabodetabek 1","TERAS KOTA","AZKO"],["Jabodetabek 2","ARIA PUTRA CIPUTAT","NEKA"],["Jabodetabek 2","CIRENDEU","AZKO"],["Jabodetabek 2","CONDET","AZKO"],["Jabodetabek 2","CONDET","NEKA"],["Jabodetabek 2","TMII","WARUNG KONCO BY PENDOPO"],["Jabodetabek 2","LIVING PLAZA CIPUTAT","AZKO"],["Jabodetabek 2","LIVING PLAZA CIPUTAT","INFORMA"],["Jabodetabek 2","LIVING PLAZA CIPUTAT","INFORMA ELECTRONIC"],["Jabodetabek 2","GREEN TERACE TAMINI","AZKO"],["Jabodetabek 2","LP CINERE","AZKO"],["Jabodetabek 2","LP CINERE","ATARU"],["Jabodetabek 2","LP CINERE","EYESOUL"],["Jabodetabek 2","LP CINERE","INFORMA"],["Jabodetabek 2","LP CINERE","INFORMA ELECTRONIC"],["Jabodetabek 2","LP CINERE","TOYS KINGDOM"],["Jabodetabek 2","KRAMAT JATI","AZKO"],["Jabodetabek 2","KRAMAT JATI","SELMA"],["Jabodetabek 2","MERUYUNG","NEKA"],["Jabodetabek 2","PESONA SQUARE","AZKO"],["Jabodetabek 2","PESONA SQUARE","TOYS KINGDOM"],["Jabodetabek 2","THE PARK SAWANGAN","AZKO"],["Jabodetabek 2","THE PARK SAWANGAN","INFORMA"],["Jabodetabek 2","THE PARK SAWANGAN","TOYS KINGDOM"],["Jabodetabek 2","LP PONDOK CABE","AZKO"],["Jabodetabek 2","LP PONDOK CABE","INFORMA"],["Jabodetabek 2","DTC","AZKO"],["Jabodetabek 2","DTC","SELMA"],["Jabodetabek 2","GRAND DEPOK CITY","AZKO XPRESS"],["Jabodetabek 2","DEPOK","DC HUB/ WH AHI"],["Jabodetabek 2","DEPOK MARGONDA","AZKO"],["Jabodetabek 2","DEPOK MARGONDA","INFORMA"],["Jabodetabek 2","DEPOK MARGONDA","INFORMA ELECTRONIC"],["Jabodetabek 2","MARGO CITY","AZKO"],["Jabodetabek 2","MARGO CITY","TOYS KINGDOM"],["Jabodetabek 2","GRAND CIMANGGIS","ATARU"],["Jabodetabek 2","GRAND CIMANGGIS","AZKO"],["Jabodetabek 2","GRAND CIMANGGIS","INFORMA"],["Jabodetabek 2","GRAND CIMANGGIS","INFORMA ELECTRONIC"],["Jabodetabek 2","CIBUBUR JUNCTION","INFORMA"],["Jabodetabek 2","PLAZA CIBUBUR","SELMA"],["Jabodetabek 2","CIBUBUR TIME SQUARE","AZKO"],["Jabodetabek 2","KOTA WISATA CIBUBUR","AZKO XPRESS"],["Jabodetabek 2","LW KOTA WISATA CIBUBUR","ATARU"],["Jabodetabek 2","LW KOTA WISATA CIBUBUR","AZKO"],["Jabodetabek 2","LW KOTA WISATA CIBUBUR","EYESOUL"],["Jabodetabek 2","LW KOTA WISATA CIBUBUR","INFORMA"],["Jabodetabek 2","LW KOTA WISATA CIBUBUR","INFORMA ELECTRONIC"],["Jabodetabek 2","LW KOTA WISATA CIBUBUR","KELS"],["Jabodetabek 2","LW KOTA WISATA CIBUBUR","PET KINGDOM"],["Jabodetabek 2","LW KOTA WISATA CIBUBUR","SELMA"],["Jabodetabek 2","LW KOTA WISATA CIBUBUR","THYS"],["Jabodetabek 2","LW KOTA WISATA CIBUBUR","TOYS KINGDOM"],["Jabodetabek 2","METLAND CILEUNGSI","AZKO XPRESS"],["Jabodetabek 2","AEON SENTUL","AZKO"],["Jabodetabek 2","AEON SENTUL","PET KINGDOM"],["Jabodetabek 2","AEON SENTUL","SELMA"],["Jabodetabek 2","AEON SENTUL","TOYS KINGDOM"],["Jabodetabek 2","BOGOR","DC HUB/ WH AHI"],["Jabodetabek 2","BOGOR","DC HUB/ WH HCI"],["Jabodetabek 2","BOXIES MALL","SELMA"],["Jabodetabek 2","CIANJUR JABAR","AZKO"],["Jabodetabek 2","CIBINONG CITY MALL","AZKO"],["Jabodetabek 2","CIBINONG CITY MALL","INFORMA"],["Jabodetabek 2","CIBINONG CITY MALL","INFORMA ELECTRONIC"],["Jabodetabek 2","CIBINONG CITY MALL","TOYS KINGDOM"],["Jabodetabek 2","CITIMALL SUKABUMI","SELMA"],["Jabodetabek 2","DRAMAGA","NEKA"],["Jabodetabek 2","LP YASMIN","AZKO"],["Jabodetabek 2","LP YASMIN","INFORMA"],["Jabodetabek 2","LP YASMIN","INFORMA ELECTRONIC"],["Jabodetabek 2","LP YASMIN","THYS"],["Jabodetabek 2","LP YASMIN","TOYS KINGDOM"],["Jabodetabek 2","PADJAJARAN 21","INFORMA"],["Jabodetabek 2","PADJAJARAN 21","INFORMA ELECTRONIC"],["Jabodetabek 2","SUKABUMI KOSASIH","AZKO"],["Jabodetabek 2","SUKABUMI KOSASIH","INFORMA"],["Jabodetabek 2","SUKABUMI KOSASIH","INFORMA ELECTRONIC"],["Jabodetabek 2","TAJUR","AZKO"],["Jabodetabek 2","TERASUTRA","AZKO"],["Jabodetabek 2","WARUNG JAMBU","AZKO"],["Jabodetabek 2","WARUNG JAMBU","INFORMA"],["Jabodetabek 2","AEON MALL DELTAMAS","ATARU"],["Jabodetabek 2","AEON MALL DELTAMAS","AZKO"],["Jabodetabek 2","CAMAN","AZKO XPRESS"],["Jabodetabek 2","GRAND GALAXY","AZKO"],["Jabodetabek 2","JATIWARINGIN","AZKO XPRESS"],["Jabodetabek 2","KEMANG LINKSQUARE","AZKO"],["Jabodetabek 2","LP JABABEKA","ATARU"],["Jabodetabek 2","LP JABABEKA","AZKO"],["Jabodetabek 2","LP JABABEKA","EYESOUL"],["Jabodetabek 2","LP JABABEKA","ICF"],["Jabodetabek 2","LP JABABEKA","INFORMA"],["Jabodetabek 2","LP JABABEKA","INFORMA ELECTRONIC"],["Jabodetabek 2","LP JABABEKA","TOYS KINGDOM"],["Jabodetabek 2","LW GRAND WISATA","ATARU"],["Jabodetabek 2","LW GRAND WISATA","AZKO"],["Jabodetabek 2","LW GRAND WISATA","EYESOUL"],["Jabodetabek 2","LW GRAND WISATA","ICF"],["Jabodetabek 2","LW GRAND WISATA","INFORMA"],["Jabodetabek 2","LW GRAND WISATA","INFORMA ELECTRONIC"],["Jabodetabek 2","LW GRAND WISATA","SELMA"],["Jabodetabek 2","LW GRAND WISATA","TOYS KINGDOM"],["Jabodetabek 2","MALL LIPPO CIKARANG","AZKO"],["Jabodetabek 2","MALL TECHNOMART KERAWANG","AZKO"],["Jabodetabek 2","MALL TECHNOMART KERAWANG","INFORMA"],["Jabodetabek 2","MALL TECHNOMART KERAWANG","INFORMA ELECTRONIC"],["Jabodetabek 2","NAGA TAMBUN","AZKO"],["Jabodetabek 2","NAGA TAMBUN","INFORMA ELECTRONIC"],["Jabodetabek 2","NAGA TAMBUN","SELMA"],["Jabodetabek 2","PONDOK GEDE","AZKO"],["Jabodetabek 2","BUARAN PLAZA","AZKO"],["Jabodetabek 2","CIPINANG INDAH","AZKO"],["Jabodetabek 2","CIPINANG INDAH","SELMA"],["Jabodetabek 2","GRAND CAKUNG","AZKO"],["Jabodetabek 2","GRAND CAKUNG","INFORMA"],["Jabodetabek 2","GRAND CAKUNG","INFORMA ELECTRONIC"],["Jabodetabek 2","HANKAM RAYA","AZKO"],["Jabodetabek 2","HANKAM RAYA","NEKA"],["Jabodetabek 2","JATIMAKMUR BEKASI","NEKA"],["Jabodetabek 2","LP AYB BEKASI","ATARU"],["Jabodetabek 2","LP AYB BEKASI","AZKO"],["Jabodetabek 2","LP AYB BEKASI","DC HUB/ WH AHI"],["Jabodetabek 2","LP AYB BEKASI","EYESOUL"],["Jabodetabek 2","LP AYB BEKASI","ICF"],["Jabodetabek 2","LP AYB BEKASI","INFORMA"],["Jabodetabek 2","LP AYB BEKASI","INFORMA ELECTRONIC"],["Jabodetabek 2","LP AYB BEKASI","INFORMA SLEEP"],["Jabodetabek 2","LP AYB BEKASI","TOYS KINGDOM"],["Jabodetabek 2","LP KHI","ATARU"],["Jabodetabek 2","LP KHI","AZKO"],["Jabodetabek 2","LP KHI","EYESOUL"],["Jabodetabek 2","LP KHI","INFORMA"],["Jabodetabek 2","LP KHI","INFORMA ELECTRONIC"],["Jabodetabek 2","LP KHI","SUSEN"],["Jabodetabek 2","LP KHI","TOYS KINGDOM"],["Jabodetabek 2","MGM BEKASI","AZKO"],["Jabodetabek 2","MGM BEKASI","INFORMA"],["Jabodetabek 2","MGM BEKASI","TOYS KINGDOM"],["Jabodetabek 2","MM BEKASI","AZKO"],["Jabodetabek 2","MM BEKASI","INFORMA"],["Jabodetabek 2","PEMUDA RAWAMANGUN","AZKO"],["Jabodetabek 2","RAWALUMBU BEKASI","SELMA"],["Jabodetabek 2","SUMARECON BEKASI","AZKO"],["Area 2 Jawa Barat-Timur","IBCC","AZKO"],["Area 2 Jawa Barat-Timur","IBCC","DC HUB/ WH AHI"],["Area 2 Jawa Barat-Timur","IBCC","INFORMA"],["Area 2 Jawa Barat-Timur","IBCC","TOYS KINGDOM"],["Area 2 Jawa Barat-Timur","IBCC","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","IBCC","EYESOUL"],["Area 2 Jawa Barat-Timur","KIARA CONDONG","DC HUB/ WH HCI"],["Area 2 Jawa Barat-Timur","GATEWAY","AZKO"],["Area 2 Jawa Barat-Timur","GATEWAY","INFORMA"],["Area 2 Jawa Barat-Timur","MIKO MALL","AZKO"],["Area 2 Jawa Barat-Timur","MIM","AZKO"],["Area 2 Jawa Barat-Timur","MIM","INFORMA"],["Area 2 Jawa Barat-Timur","MIM","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","BALUBUR","AZKO"],["Area 2 Jawa Barat-Timur","TAMAN KOPO INDAH","AZKO"],["Area 2 Jawa Barat-Timur","UBERTOS","AZKO"],["Area 2 Jawa Barat-Timur","FESTIVAL CITY LINK","AZKO"],["Area 2 Jawa Barat-Timur","FESTIVAL CITY LINK","TOYS KINGDOM"],["Area 2 Jawa Barat-Timur","FESTIVAL CITY LINK","INFORMA"],["Area 2 Jawa Barat-Timur","FESTIVAL CITY LINK","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","BATU NUNGGAL","AZKO"],["Area 2 Jawa Barat-Timur","BUAH BATU","AZKO"],["Area 2 Jawa Barat-Timur","CIWALK","PET KINGDOM"],["Area 2 Jawa Barat-Timur","CIWALK","EYESOUL"],["Area 2 Jawa Barat-Timur","KINGS PLAZA","AZKO"],["Area 2 Jawa Barat-Timur","KINGS PLAZA","SELMA"],["Area 2 Jawa Barat-Timur","KINGS PLAZA","TOYS KINGDOM"],["Area 2 Jawa Barat-Timur","LP DAGO","AZKO"],["Area 2 Jawa Barat-Timur","LP DAGO","TOYS KINGDOM"],["Area 2 Jawa Barat-Timur","LP DAGO","INFORMA"],["Area 2 Jawa Barat-Timur","LP PASKAL","AZKO"],["Area 2 Jawa Barat-Timur","LP PASKAL","TOYS KINGDOM"],["Area 2 Jawa Barat-Timur","LP PASKAL","INFORMA"],["Area 2 Jawa Barat-Timur","LP PASKAL","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","LP PASKAL","DC HUB/ WH AHI"],["Area 2 Jawa Barat-Timur","LP PASKAL","EYESOUL"],["Area 2 Jawa Barat-Timur","TRANSMART CIMAHI","AZKO"],["Area 2 Jawa Barat-Timur","BEC","AZKO"],["Area 2 Jawa Barat-Timur","BEC","TOYS KINGDOM"],["Area 2 Jawa Barat-Timur","BEC","SELMA"],["Area 2 Jawa Barat-Timur","BEC","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","SUMEDANG SQUARE","AZKO"],["Area 2 Jawa Barat-Timur","JATINANGOR TOWN SQUARE","AZKO"],["Area 2 Jawa Barat-Timur","LEMBANG","AZKO"],["Area 2 Jawa Barat-Timur","CITIMALL GARUT","AZKO"],["Area 2 Jawa Barat-Timur","CITIMALL GARUT","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","CITIMALL GARUT","EYESOUL"],["Area 2 Jawa Barat-Timur","CITIMALL GARUT","INFORMA"],["Area 2 Jawa Barat-Timur","ASIA PLAZA","AZKO"],["Area 2 Jawa Barat-Timur","MALL MAYASARI","SELMA"],["Area 2 Jawa Barat-Timur","TASIKMALAYA","AZKO"],["Area 2 Jawa Barat-Timur","TASIKMALAYA","INFORMA"],["Area 2 Jawa Barat-Timur","TASIKMALAYA","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","LP CIANJUR","AZKO"],["Area 2 Jawa Barat-Timur","LP CIANJUR","INFORMA"],["Area 2 Jawa Barat-Timur","LP CIANJUR","TOYS KINGDOM"],["Area 2 Jawa Barat-Timur","LP CIANJUR","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","SOLO PARAGON","AZKO"],["Area 2 Jawa Barat-Timur","SOLO PARAGON","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","SOLO PARAGON","INFORMA"],["Area 2 Jawa Barat-Timur","SOLO PARAGON","AZKO"],["Area 2 Jawa Barat-Timur","SOLO PARAGON","SELMA"],["Area 2 Jawa Barat-Timur","PAKUWON MALL SOLO","AZKO"],["Area 2 Jawa Barat-Timur","PAKUWON MALL SOLO","TOYS KINGDOM"],["Area 2 Jawa Barat-Timur","PAKUWON MALL SOLO","KELS"],["Area 2 Jawa Barat-Timur","PAKUWON MALL SOLO","INFORMA"],["Area 2 Jawa Barat-Timur","AMBARUKMO PLASA JOGJA","AZKO"],["Area 2 Jawa Barat-Timur","AMBARUKMO PLASA JOGJA","INFORMA"],["Area 2 Jawa Barat-Timur","JOGJAKARTA","DC HUB/ WH AHI"],["Area 2 Jawa Barat-Timur","JOGJAKARTA","DC HUB/ WH HCI"],["Area 2 Jawa Barat-Timur","PAKUWON MALL JOGJA","AZKO"],["Area 2 Jawa Barat-Timur","PAKUWON MALL JOGJA","TOYS KINGDOM"],["Area 2 Jawa Barat-Timur","PAKUWON MALL JOGJA","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","PAKUWON MALL JOGJA","INFORMA"],["Area 2 Jawa Barat-Timur","SLEMAN CITY HALL","AZKO"],["Area 2 Jawa Barat-Timur","SLEMAN CITY HALL","INFORMA"],["Area 2 Jawa Barat-Timur","CITY MALL JOGJA","AZKO"],["Area 2 Jawa Barat-Timur","CITY MALL JOGJA","ATARU"],["Area 2 Jawa Barat-Timur","CITY MALL JOGJA","TOYS KINGDOM"],["Area 2 Jawa Barat-Timur","CITY MALL JOGJA","SELMA"],["Area 2 Jawa Barat-Timur","CITY MALL JOGJA","INFORMA"],["Area 2 Jawa Barat-Timur","HOS COKROAMINOTO JOGJA","AZKO"],["Area 2 Jawa Barat-Timur","URIP SUMOHARJO JOGJA","AZKO"],["Area 2 Jawa Barat-Timur","KADIPIRO JOGJA","INFORMA"],["Area 2 Jawa Barat-Timur","KADIPIRO JOGJA","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","PACIFIC MALL TEGAL","AZKO"],["Area 2 Jawa Barat-Timur","PACIFIC MALL TEGAL","TOYS KINGDOM"],["Area 2 Jawa Barat-Timur","PACIFIC MALL TEGAL","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","PACIFIC MALL TEGAL","INFORMA"],["Area 2 Jawa Barat-Timur","CSB","AZKO"],["Area 2 Jawa Barat-Timur","CSB","SELMA"],["Area 2 Jawa Barat-Timur","CSB","TOYS KINGDOM"],["Area 2 Jawa Barat-Timur","PASUKETAN","AZKO"],["Area 2 Jawa Barat-Timur","PASUKETAN","INFORMA"],["Area 2 Jawa Barat-Timur","LP CIREBON","ATARU"],["Area 2 Jawa Barat-Timur","LP CIREBON","EYESOUL"],["Area 2 Jawa Barat-Timur","LP CIREBON","SUSEN"],["Area 2 Jawa Barat-Timur","LP CIREBON","INFORMA"],["Area 2 Jawa Barat-Timur","LP CIREBON","DC HUB/ WH HCI"],["Area 2 Jawa Barat-Timur","LP CIREBON","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","LP CIREBON","AZKO"],["Area 2 Jawa Barat-Timur","LP CIREBON","TOYS KINGDOM"],["Area 2 Jawa Barat-Timur","CILACAP","AZKO"],["Area 2 Jawa Barat-Timur","CILACAP","INFORMA"],["Area 2 Jawa Barat-Timur","MALL INDRAMAYU","AZKO"],["Area 2 Jawa Barat-Timur","LP PURWOKERTO","AZKO"],["Area 2 Jawa Barat-Timur","LP PURWOKERTO","INFORMA"],["Area 2 Jawa Barat-Timur","LP PURWOKERTO","TGI"],["Area 2 Jawa Barat-Timur","MAJAPAHIT","AZKO"],["Area 2 Jawa Barat-Timur","QUEEN CITY SEMARANG","AZKO"],["Area 2 Jawa Barat-Timur","QUEEN CITY SEMARANG","TOYS KINGDOM"],["Area 2 Jawa Barat-Timur","QUEEN CITY SEMARANG","INFORMA"],["Area 2 Jawa Barat-Timur","QUEEN CITY SEMARANG","ATARU"],["Area 2 Jawa Barat-Timur","QUEEN CITY SEMARANG","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","QUEEN CITY SEMARANG","KELS"],["Area 2 Jawa Barat-Timur","QUEEN CITY SEMARANG","EYESOUL"],["Area 2 Jawa Barat-Timur","SEMARANG","DC HUB/ WH AHI"],["Area 2 Jawa Barat-Timur","SEMARANG","DC HUB/ WH HCI"],["Area 2 Jawa Barat-Timur","SILIWANGI","AZKO"],["Area 2 Jawa Barat-Timur","SILIWANGI","INFORMA"],["Area 2 Jawa Barat-Timur","JAVA MALL","AZKO"],["Area 2 Jawa Barat-Timur","JAVA MALL","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","JAVA MALL","INFORMA"],["Area 2 Jawa Barat-Timur","NGALIYAN","AZKO"],["Area 2 Jawa Barat-Timur","PANDANARAN","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","PANDANARAN","SELMA"],["Area 2 Jawa Barat-Timur","DP MALL","TOYS KINGDOM"],["Area 2 Jawa Barat-Timur","LP KUDUS","AZKO"],["Area 2 Jawa Barat-Timur","LP KUDUS","INFORMA"],["Area 2 Jawa Barat-Timur","TIDAR MAGELANG","AZKO"],["Area 2 Jawa Barat-Timur","TIDAR MAGELANG","INFORMA"],["Area 2 Jawa Barat-Timur","ARTOS MALL MAGELANG","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","ARTOS MALL MAGELANG","SELMA"],["Area 2 Jawa Barat-Timur","TRIO MALL KEBUMEN","AZKO"],["Area 2 Jawa Barat-Timur","SIDOARJO","AZKO"],["Area 2 Jawa Barat-Timur","SUNCITY SIDOARJO","INFORMA"],["Area 2 Jawa Barat-Timur","SUNCITY SIDOARJO","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","GRESIK ICON MALL","AZKO"],["Area 2 Jawa Barat-Timur","GRESIK ICON MALL","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","GRESIK ICON MALL","INFORMA"],["Area 2 Jawa Barat-Timur","ROYAL PLAZA","AZKO"],["Area 2 Jawa Barat-Timur","ROYAL PLAZA","THYS"],["Area 2 Jawa Barat-Timur","ROYAL PLAZA","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","ROYAL PLAZA","INFORMA"],["Area 2 Jawa Barat-Timur","RUNGKUT SBY","AZKO"],["Area 2 Jawa Barat-Timur","MARGOREJO","AZKO XPRESS"],["Area 2 Jawa Barat-Timur","CIPUTRA WORLD","AZKO"],["Area 2 Jawa Barat-Timur","GRAND CITY SURABAYA","INFORMA OUTLET"],["Area 2 Jawa Barat-Timur","PAKUWON CITY MALL","AZKO"],["Area 2 Jawa Barat-Timur","SURABAYA PLAZA","AZKO"],["Area 2 Jawa Barat-Timur","SURABAYA PLAZA","TOYS KINGDOM"],["Area 2 Jawa Barat-Timur","SURABAYA PLAZA","SELMA"],["Area 2 Jawa Barat-Timur","SURABAYA PLAZA","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","KEDIRI MALL","AZKO"],["Area 2 Jawa Barat-Timur","KEDIRI MALL","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","KEDIRI MALL","INFORMA"],["Area 2 Jawa Barat-Timur","KEDIRI","DC HUB/ WH HCI"],["Area 2 Jawa Barat-Timur","MADIUN LAWU PLAZA","AZKO"],["Area 2 Jawa Barat-Timur","SUN CITY MADIUN","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","SUN CITY MADIUN","SELMA"],["Area 2 Jawa Barat-Timur","LAMONGAN","SELMA"],["Area 2 Jawa Barat-Timur","LAMONGAN","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","MALANG CITY POINT","AZKO"],["Area 2 Jawa Barat-Timur","MALANG CITY POINT","SELMA"],["Area 2 Jawa Barat-Timur","MALANG OLYMPIC GARDEN","AZKO"],["Area 2 Jawa Barat-Timur","MALANG OLYMPIC GARDEN","INFORMA"],["Area 2 Jawa Barat-Timur","MALANG SUNANDAR","AZKO"],["Area 2 Jawa Barat-Timur","ARAYA MALANG","SELMA"],["Area 2 Jawa Barat-Timur","LP MALANG SAWOJAJAR","AZKO"],["Area 2 Jawa Barat-Timur","LP MALANG SAWOJAJAR","TOYS KINGDOM"],["Area 2 Jawa Barat-Timur","LP MALANG SAWOJAJAR","ATARU"],["Area 2 Jawa Barat-Timur","LP MALANG SAWOJAJAR","INFORMA"],["Area 2 Jawa Barat-Timur","LP MALANG SAWOJAJAR","EYESOUL"],["Area 2 Jawa Barat-Timur","LP MALANG SAWOJAJAR","ASHLEY"],["Area 2 Jawa Barat-Timur","LP MALANG SAWOJAJAR","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","MALANG","DC HUB/ WH AHI"],["Area 2 Jawa Barat-Timur","MALANG","DC HUB/ WH HCI"],["Area 2 Jawa Barat-Timur","LP MOJOKERTO","AZKO"],["Area 2 Jawa Barat-Timur","LP MOJOKERTO","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","LP MOJOKERTO","INFORMA"],["Area 2 Jawa Barat-Timur","GALAXI MALL","AZKO"],["Area 2 Jawa Barat-Timur","GALAXI MALL","INFORMA"],["Area 2 Jawa Barat-Timur","GALAXI MALL","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","GALAXI MALL","THYS"],["Area 2 Jawa Barat-Timur","GALAXI MALL","PET KINGDOM"],["Area 2 Jawa Barat-Timur","GALAXI MALL","TOYS KINGDOM"],["Area 2 Jawa Barat-Timur","GALAXI MALL","EYESOUL"],["Area 2 Jawa Barat-Timur","GALAXI MALL","ATARU"],["Area 2 Jawa Barat-Timur","PAKUWON MALL","AZKO"],["Area 2 Jawa Barat-Timur","PAKUWON MALL","INFORMA"],["Area 2 Jawa Barat-Timur","PAKUWON MALL","INFORMA SLEEP"],["Area 2 Jawa Barat-Timur","PAKUWON MALL","INFORMA WORK STATION"],["Area 2 Jawa Barat-Timur","PAKUWON MALL","ASHLEY"],["Area 2 Jawa Barat-Timur","PAKUWON MALL","HOME GALLERY"],["Area 2 Jawa Barat-Timur","PAKUWON MALL","ICF"],["Area 2 Jawa Barat-Timur","PAKUWON MALL","TOYS KINGDOM"],["Area 2 Jawa Barat-Timur","TUNJUNGAN PLAZA","AZKO"],["Area 2 Jawa Barat-Timur","TUNJUNGAN PLAZA","ATARU"],["Area 2 Jawa Barat-Timur","TUNJUNGAN PLAZA","INFORMA TP2"],["Area 2 Jawa Barat-Timur","TUNJUNGAN PLAZA","INFORMA TP6"],["Area 2 Jawa Barat-Timur","TUNJUNGAN PLAZA","TOYS KINGDOM"],["Area 2 Jawa Barat-Timur","PAKUWON CITY MALL","TOYS KINGDOM"],["Area 2 Jawa Barat-Timur","PAKUWON CITY MALL","INFORMA"],["Area 2 Jawa Barat-Timur","PAKUWON CITY MALL","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","BG JUNGTION","AZKO"],["Area 2 Jawa Barat-Timur","BG JUNGTION","SELMA"],["Area 2 Jawa Barat-Timur","CITIMALL TUBAN","AZKO"],["Area 2 Jawa Barat-Timur","CITIMALL TUBAN","ATARU"],["Area 2 Jawa Barat-Timur","CITIMALL TUBAN","SELMA"],["Area 2 Jawa Barat-Timur","LIPPO JEMBER","AZKO"],["Area 2 Jawa Barat-Timur","LIPPO JEMBER","INFORMA"],["Area 2 Jawa Barat-Timur","LIPPO JEMBER","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","LIPPO JEMBER","SELMA"],["Area 2 Jawa Barat-Timur","BANYUWANGI","SELMA"],["Area 2 Jawa Barat-Timur","BANYUWANGI","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","BANYUWANGI","INFORMA"],["Area 2 Jawa Barat-Timur","BANYUWANGI","AZKO"],["Area 3 Sumatera","AJB. S PARMAN","INFORMA"],["Area 3 Sumatera","BRASTAGI/GATSU","AZKO"],["Area 3 Sumatera","CAMBRIDGE","AZKO"],["Area 3 Sumatera","CENTER POINT","AZKO"],["Area 3 Sumatera","CENTER POINT","TOYS KINGDOM"],["Area 3 Sumatera","CENTER POINT","INFORMA"],["Area 3 Sumatera","CENTER POINT","SELMA"],["Area 3 Sumatera","DELIPARK PODOMORO","AZKO"],["Area 3 Sumatera","DELIPARK PODOMORO","ATARU"],["Area 3 Sumatera","DELIPARK PODOMORO","TOYS KINGDOM"],["Area 3 Sumatera","DELIPARK PODOMORO","INFORMA"],["Area 3 Sumatera","DELIPARK PODOMORO","INFORMA ELECTRONIC"],["Area 3 Sumatera","LP CEMARA","AZKO"],["Area 3 Sumatera","LP CEMARA","TOYS KINGDOM"],["Area 3 Sumatera","LP CEMARA","INFORMA"],["Area 3 Sumatera","LP CEMARA","INFORMA ELECTRONIC"],["Area 3 Sumatera","LP JUANDA","AZKO"],["Area 3 Sumatera","LP JUANDA","INFORMA"],["Area 3 Sumatera","LP JUANDA","INFORMA ELECTRONIC"],["Area 3 Sumatera","MEDAN FAIR","AZKO"],["Area 3 Sumatera","MEDAN FAIR","SELMA"],["Area 3 Sumatera","AH NASUTION","AZKO"],["Area 3 Sumatera","PUTRI HIJAU","AZKO"],["Area 3 Sumatera","SUN PLAZA","AZKO"],["Area 3 Sumatera","SIANTAR CITY SQUARE","INFORMA"],["Area 3 Sumatera","SIANTAR CITY SQUARE","INFORMA ELECTRONIC"],["Area 3 Sumatera","SUZUYA SIANTAR","AZKO"],["Area 3 Sumatera","RANTAU PRAPAT","AZKO"],["Area 3 Sumatera","SUZUYA MALL","AZKO"],["Area 3 Sumatera","BANDA ACEH","INFORMA"],["Area 3 Sumatera","ACEH BATOH","AZKO"],["Area 3 Sumatera","BATAM CENTER","INFORMA"],["Area 3 Sumatera","BOTANIA","AZKO"],["Area 3 Sumatera","BOTANIA","SELMA"],["Area 3 Sumatera","SEI PANAS","AZKO"],["Area 3 Sumatera","NAGOYA","AZKO"],["Area 3 Sumatera","NAGOYA","INFORMA"],["Area 3 Sumatera","GRAND BATAM","AZKO"],["Area 3 Sumatera","GRAND BATAM","INFORMA"],["Area 3 Sumatera","GRAND BATAM","TOYS KINGDOM"],["Area 3 Sumatera","LP PLAZA BATAM","AZKO"],["Area 3 Sumatera","LP PLAZA BATAM","INFORMA"],["Area 3 Sumatera","LP PLAZA BATAM","INFORMA ELECTRONIC"],["Area 3 Sumatera","LP PLAZA BATAM","ICF"],["Area 3 Sumatera","LP PLAZA BATAM","EYESOUL"],["Area 3 Sumatera","TANJUNG PINANG","AZKO"],["Area 3 Sumatera","DUMAI","AZKO"],["Area 3 Sumatera","DUMAI","SELMA"],["Area 3 Sumatera","LW PEKAN BARU","AZKO"],["Area 3 Sumatera","LW PEKAN BARU","TOYS KINGDOM"],["Area 3 Sumatera","LW PEKAN BARU","ATARU"],["Area 3 Sumatera","LW PEKAN BARU","INFORMA"],["Area 3 Sumatera","LW PEKAN BARU","EYESOUL"],["Area 3 Sumatera","LW PEKAN BARU","INFORMA ELECTRONIC"],["Area 3 Sumatera","LW PEKAN BARU","THYS"],["Area 3 Sumatera","LW PEKAN BARU","ICF"],["Area 3 Sumatera","LW PEKAN BARU","SELMA"],["Area 3 Sumatera","MALL PEKAN BARU","AZKO"],["Area 3 Sumatera","MALL PEKAN BARU","SELMA"],["Area 3 Sumatera","HARAPAN RAYA","AZKO"],["Area 3 Sumatera","BUKIT TINGGI","AZKO"],["Area 3 Sumatera","BUKIT TINGGI","SELMA"],["Area 3 Sumatera","LP PADANG","AZKO"],["Area 3 Sumatera","LP PADANG","INFORMA"],["Area 3 Sumatera","LP PADANG","INFORMA ELECTRONIC"],["Area 3 Sumatera","SUDIRMAN","AZKO"],["Area 3 Sumatera","BASKO CITY MALL","INFORMA ELECTRONIC"],["Area 3 Sumatera","BASKO CITY MALL","SELMA"],["Area 3 Sumatera","PALEMBANG OPI MALL","AZKO"],["Area 3 Sumatera","PALEMBANG OPI MALL","TOYS KINGDOM"],["Area 3 Sumatera","PALEMBANG SQUEARE","AZKO"],["Area 3 Sumatera","PALEMBANG SQUEARE","SELMA"],["Area 3 Sumatera","VETERAN","AZKO XPRESS"],["Area 3 Sumatera","PALEMBANG","DC HUB/ WH AHI"],["Area 3 Sumatera","PALEMBANG","DC HUB/ WH HCI"],["Area 3 Sumatera","PALEMBANG TRADE CENTER","AZKO"],["Area 3 Sumatera","PALEMBANG TRADE CENTER","TOYS KINGDOM"],["Area 3 Sumatera","PALEMBANG TRADE CENTER","INFORMA"],["Area 3 Sumatera","PALEMBANG TRADE CENTER","INFORMA ELECTRONIC"],["Area 3 Sumatera","LP PALEMBANG","AZKO"],["Area 3 Sumatera","LP PALEMBANG","TOYS KINGDOM"],["Area 3 Sumatera","LP PALEMBANG","WELLNESS"],["Area 3 Sumatera","LP PALEMBANG","INFORMA"],["Area 3 Sumatera","LP PALEMBANG","INFORMA ELECTRONIC"],["Area 3 Sumatera","PLAJU PALEMBANG","AZKO XPRESS"],["Area 3 Sumatera","PRABUMULIH MALL CTY","SELMA"],["Area 3 Sumatera","SUDIRMAN PRABUMULIH","AZKO"],["Area 3 Sumatera","PANGKAL PINANG","AZKO"],["Area 3 Sumatera","PANGKAL PINANG","INFORMA"],["Area 3 Sumatera","PANGKAL PINANG","INFORMA ELECTRONIC"],["Area 3 Sumatera","PANGKAL PINANG","DC HUB"],["Area 3 Sumatera","LAMPUNG METRO","AZKO"],["Area 3 Sumatera","LAMPUNG SUDIRMAN","INFORMA"],["Area 3 Sumatera","LAMPUNG SUDIRMAN","INFORMA ELECTRONIC"],["Area 3 Sumatera","SULTAN AGUNG","INFORMA"],["Area 3 Sumatera","SULTAN AGUNG","INFORMA ELECTRONIC"],["Area 3 Sumatera","RADEN INTAN","AZKO"],["Area 3 Sumatera","LAMPUNG DC","DC HUB/ WH HCI"],["Area 3 Sumatera","BUMI KEDATON","AZKO"],["Area 3 Sumatera","BENCOOLEN MALL","AZKO"],["Area 3 Sumatera","BENCOOLEN MALL","INFORMA"],["Area 3 Sumatera","BENCOOLEN MALL","INFORMA ELECTRONIC"],["Area 3 Sumatera","MEGA MALL","SELMA"],["Area 3 Sumatera","WTC JAMBI","SELMA"],["Area 3 Sumatera","JAMTOS","AZKO"],["Area 3 Sumatera","JAMTOS","INFORMA"],["Area 3 Sumatera","JAMBI PRIMA MALL","AZKO"],["Area 4 Indo Timur","LP BALIKPAPAN","AZKO"],["Area 4 Indo Timur","LP BALIKPAPAN","INFORMA"],["Area 4 Indo Timur","LP BALIKPAPAN","INFORMA ELECTRONIC"],["Area 4 Indo Timur","LP BALIKPAPAN","TOYS KINGDOM"],["Area 4 Indo Timur","BALIKPAPAN PERMAI","AZKO"],["Area 4 Indo Timur","PENTACITY","TOYS KINGDOM"],["Area 4 Indo Timur","BERAU","AZKO"],["Area 4 Indo Timur","CITIMALL BONTANG","AZKO"],["Area 4 Indo Timur","BIG MALL SAMARINDA","AZKO"],["Area 4 Indo Timur","BIG MALL SAMARINDA","TOYS KINGDOM"],["Area 4 Indo Timur","BIG MALL SAMARINDA","INFORMA"],["Area 4 Indo Timur","BIG MALL SAMARINDA","INFORMA ELECTRONIC"],["Area 4 Indo Timur","SAMARINDA SQUARE","AZKO"],["Area 4 Indo Timur","SAMARINDA SQUARE","INFORMA ELECTRONIC"],["Area 4 Indo Timur","SAMARINDA SQUARE","INFORMA"],["Area 4 Indo Timur","SAMARINDA CENTRAL PLAZA","AZKO"],["Area 4 Indo Timur","TARAKAN","AZKO"],["Area 4 Indo Timur","TARAKAN","INFORMA"],["Area 4 Indo Timur","TARAKAN","SDC HCI"],["Area 4 Indo Timur","MANTOS","AZKO"],["Area 4 Indo Timur","MANTOS","TOYS KINGDOM"],["Area 4 Indo Timur","MANTOS","INFORMA"],["Area 4 Indo Timur","MANTOS","INFORMA ELECTRONIC"],["Area 4 Indo Timur","LP MANADO PAL 2","AZKO"],["Area 4 Indo Timur","LP MANADO PAL 2","TOYS KINGDOM"],["Area 4 Indo Timur","LP MANADO PAL 2","INFORMA"],["Area 4 Indo Timur","BITUNG","AZKO"],["Area 4 Indo Timur","MEGA MALL HYPERMART","SELMA"],["Area 4 Indo Timur","MEGA MALL HYPERMART","INFORMA ELECTRONIC"],["Area 4 Indo Timur","DUTA MALL BANJARMASIN","AZKO"],["Area 4 Indo Timur","DUTA MALL BANJARMASIN","INFORMA"],["Area 4 Indo Timur","DUTA MALL BANJARMASIN","INFORMA ELECTRONIC"],["Area 4 Indo Timur","DUTA MALL BANJARMASIN","TOYS KINGDOM"],["Area 4 Indo Timur","LP BANJARMASIN","AZKO"],["Area 4 Indo Timur","LP BANJARMASIN","INFORMA"],["Area 4 Indo Timur","LP BANJARMASIN","ICF"],["Area 4 Indo Timur","LP BANJARMASIN","EYESOUL"],["Area 4 Indo Timur","LP BANJARMASIN","TOYS KINGDOM"],["Area 4 Indo Timur","Q MALL BANJARBARU","AZKO"],["Area 4 Indo Timur","Q MALL BANJARBARU","INFORMA"],["Area 4 Indo Timur","Q MALL BANJARBARU","TOYS KINGDOM"],["Area 4 Indo Timur","BATULICIN","AZKO"],["Area 4 Indo Timur","DUTA MALL PALANGKARAYA","AZKO"],["Area 4 Indo Timur","DUTA MALL PALANGKARAYA","TOYS KINGDOM"],["Area 4 Indo Timur","DUTA MALL PALANGKARAYA","DC HUB/ WH HCI"],["Area 4 Indo Timur","DUTA MALL PALANGKARAYA","INFORMA"],["Area 4 Indo Timur","SINGKAWANG","AZKO"],["Area 4 Indo Timur","SINGKAWANG","SELMA"],["Area 4 Indo Timur","A. YANI PONTIANAK","AZKO"],["Area 4 Indo Timur","WAHID HASYIM","AZKO"],["Area 4 Indo Timur","ANEKA PAVILIUN","INFORMA"],["Area 4 Indo Timur","DC HUB HCI","DC HUB/ WH HCI"],["Area 4 Indo Timur","GAJAH MADA","INFORMA ELECTRONIC"],["Area 4 Indo Timur","GAJAH MADA","SELMA"],["Area 4 Indo Timur","GAIA BUMI RAYA","TOYS KINGDOM"],["Area 4 Indo Timur","MBG","AZKO"],["Area 4 Indo Timur","MBG","TOYS KINGDOM"],["Area 4 Indo Timur","SUNSET ROAD","INFORMA"],["Area 4 Indo Timur","BALI","DC HUB/ WH HCI BALI"],["Area 4 Indo Timur","CPK","AZKO"],["Area 4 Indo Timur","KUTA","DC HUB/ WH AHI KUTA"],["Area 4 Indo Timur","GATSU BARAT","AZKO"],["Area 4 Indo Timur","GATSU BARAT","SELMA"],["Area 4 Indo Timur","SUNSET POINT","AZKO"],["Area 4 Indo Timur","NUSA DUA","AZKO"],["Area 4 Indo Timur","TEUKU UMAR","AZKO"],["Area 4 Indo Timur","GIANYAR","AZKO"],["Area 4 Indo Timur","BATUBULAN","AZKO"],["Area 4 Indo Timur","KRISTANA UBUD","PENDOPO"],["Area 4 Indo Timur","LW DENPASAR","AZKO"],["Area 4 Indo Timur","LW DENPASAR","TOYS KINGDOM"],["Area 4 Indo Timur","LW DENPASAR","PENDOPO"],["Area 4 Indo Timur","LW DENPASAR","INFORMA"],["Area 4 Indo Timur","LW DENPASAR","INFORMA ELECTRONIC"],["Area 4 Indo Timur","LW DENPASAR","ASHLEY"],["Area 4 Indo Timur","LW DENPASAR","ATARU"],["Area 4 Indo Timur","LW DENPASAR","THYS"],["Area 4 Indo Timur","LW DENPASAR","EYESOUL"],["Area 4 Indo Timur","LW DENPASAR","PET KINGDOM"],["Area 4 Indo Timur","LW DENPASAR","SERVICE CENTER"],["Area 4 Indo Timur","LW DENPASAR","SELMA"],["Area 4 Indo Timur","SINGARAJA","AZKO"],["Area 4 Indo Timur","LIPPO MALL KUPANG","AZKO"],["Area 4 Indo Timur","LIPPO MALL KUPANG","INFORMA"],["Area 4 Indo Timur","KEKALIK MATARAM","AZKO"],["Area 4 Indo Timur","MALL EPICENTRUM","AZKO"],["Area 4 Indo Timur","MALL EPICENTRUM","INFORMA"],["Area 4 Indo Timur","LP LATANETE","AZKO"],["Area 4 Indo Timur","LP LATANETE","TOYS KINGDOM"],["Area 4 Indo Timur","LP LATANETE","INFORMA"],["Area 4 Indo Timur","LP LATANETE","INFORMA ELECTRONIC"],["Area 4 Indo Timur","RATU INDAH","AZKO"],["Area 4 Indo Timur","PANAKUKANG","AZKO"],["Area 4 Indo Timur","PANAKUKANG","TOYS KINGDOM"],["Area 4 Indo Timur","PANAKUKANG","INFORMA"],["Area 4 Indo Timur","PANAKUKANG","INFORMA ELECTRONIC"],["Area 4 Indo Timur","PANAKUKANG","SELMA"],["Area 4 Indo Timur","LP PETTARANI","AZKO"],["Area 4 Indo Timur","LP PETTARANI","TOYS KINGDOM"],["Area 4 Indo Timur","LP PETTARANI","INFORMA"],["Area 4 Indo Timur","LP PETTARANI","INFORMA ELECTRONIC"],["Area 4 Indo Timur","LP PETTARANI","EYESOUL"],["Area 4 Indo Timur","CITY MARKET PALOPO","AZKO"],["Area 4 Indo Timur","PARE - PARE","AZKO"],["Area 4 Indo Timur","GORONTALO","AZKO"],["Area 4 Indo Timur","GORONTALO","INFORMA"],["Area 4 Indo Timur","GORONTALO","INFORMA ELECTRONIC"],["Area 4 Indo Timur","LP PALU","AZKO"],["Area 4 Indo Timur","LP PALU","TOYS KINGDOM"],["Area 4 Indo Timur","LP PALU","INFORMA"],["Area 4 Indo Timur","LP PALU","EYESOUL"],["Area 4 Indo Timur","LP PALU","INFORMA ELECTRONIC"],["Area 4 Indo Timur","PALU GRAND MALL","SELMA"],["Area 4 Indo Timur","NIPAH MALL","AZKO"],["Area 4 Indo Timur","LP PERINTIS","AZKO"],["Area 4 Indo Timur","LP PERINTIS","TOYS KINGDOM"],["Area 4 Indo Timur","LP PERINTIS","ATARU"],["Area 4 Indo Timur","LP PERINTIS","INFORMA"],["Area 4 Indo Timur","LP PERINTIS","EYESOUL"],["Area 4 Indo Timur","LP PERINTIS","INFORMA ELECTRONIC"],["Area 4 Indo Timur","LP HERTASNING","AZKO"],["Area 4 Indo Timur","LP HERTASNING","TOYS KINGDOM"],["Area 4 Indo Timur","LP HERTASNING","ATARU"],["Area 4 Indo Timur","LP HERTASNING","INFORMA"],["Area 4 Indo Timur","LP HERTASNING","INFORMA ELECTRONIC"],["Area 4 Indo Timur","LP HERTASNING","EYESOUL"],["Area 4 Indo Timur","MALUKU CITY MALL","AZKO"],["Area 4 Indo Timur","MALUKU CITY MALL","INFORMA"],["Area 4 Indo Timur","MALUKU CITY MALL","INFORMA ELECTRONIC"],["Area 4 Indo Timur","JATILAND TERNATE","AZKO"],["Area 4 Indo Timur","JATILAND TERNATE","INFORMA"],["Area 4 Indo Timur","JATILAND TERNATE","INFORMA ELECTRONIC"],["Area 4 Indo Timur","PARAGON SORONG","AZKO"],["Area 4 Indo Timur","PARAGON SORONG","SELMA"],["Area 4 Indo Timur","PARAGON SORONG","SDC HCI"],["Area 4 Indo Timur","MATOA SQUARE PAPUA","AZKO"],["Area 4 Indo Timur","MATOA SQUARE PAPUA","INFORMA"],["Area 4 Indo Timur","MATOA SQUARE PAPUA","SDC HCI"],["Area 4 Indo Timur","RABAM KENDARI","AZKO"],["Area 4 Indo Timur","RABAM KENDARI","INFORMA"],["Area 4 Indo Timur","THE PARK","SELMA"],["Area 4 Indo Timur","LP KENDARI","TOYS KINGDOM"],["Area 4 Indo Timur","PEMUDA KOLAKA SULAWESI TENGGARA","AZKO"]];
+const KONDISI=["Normal","Rusak"];
+const KONDISI_PILIH=["Normal","Rusak"];
+const STATUS_HIST=["Rusak","Proses","Selesai"];
+const MASTER_PREVIEW=[["Jabodetabek 1","BANGKA RAYA","AZKO"],["Jabodetabek 1","BASURA CITY","AZKO"],["Jabodetabek 1","BASURA CITY","INFORMA ELECTRONIC"],["Jabodetabek 1","BASURA CITY","INFORMA SLEEP"],["Jabodetabek 1","BASURA CITY","SELMA"],["Jabodetabek 1","GRAND INDONESIA","AZKO"],["Jabodetabek 1","GRAND INDONESIA","TOYS KINGDOM"],["Jabodetabek 1","GRAND PARAGON","AZKO"],["Jabodetabek 1","LOTTE AVENUE","AZKO"],["Jabodetabek 1","LOTTE AVENUE","TOYS KINGDOM"],["Jabodetabek 1","MALL KOKAS","AZKO"],["Jabodetabek 1","MALL KOKAS","DC HUB/ WH AHI"],["Jabodetabek 1","MALL KOKAS","INFORMA"],["Jabodetabek 1","MALL KOKAS","TOYS KINGDOM"],["Jabodetabek 1","MALL PASIFIC PLACE","AZKO"],["Jabodetabek 1","MENTENG HUIS","AZKO"],["Jabodetabek 1","PEJATEN VILLAGE","AZKO"],["Jabodetabek 1","PEJATEN VILLAGE","EYESOUL"],["Jabodetabek 1","PEJATEN VILLAGE","INFORMA"],["Jabodetabek 1","PEJATEN VILLAGE","INFORMA ELECTRONIC"],["Jabodetabek 1","TEBET","AZKO"],["Jabodetabek 1","THE PARK SAWANGAN","AZKO"],["Jabodetabek 1","THE PARK SAWANGAN","INFORMA"],["Jabodetabek 1","THE PARK SAWANGAN","TOYS KINGDOM"],["Jabodetabek 1","ARTERI PD.INDAH","INFORMA"],["Jabodetabek 1","BONA INDAH","AZKO"],["Jabodetabek 1","DEWI SARTIKA CAWANG","AZKO"],["Jabodetabek 1","FATMAWATI","AZKO"],["Jabodetabek 1","FATMAWATI","INFORMA"],["Jabodetabek 1","GREEN PRAMUKA","AZKO"],["Jabodetabek 1","KALIBATA CITY","ATARU"],["Jabodetabek 1","KALIBATA CITY","AZKO"],["Jabodetabek 1","MALL GANDARIA CITY","AZKO"],["Jabodetabek 1","MALL GANDARIA CITY","DC HUB/ WH AHI"],["Jabodetabek 1","MALL GANDARIA CITY","EYESOUL"],["Jabodetabek 1","MALL GANDARIA CITY","INFORMA"],["Jabodetabek 1","MALL GANDARIA CITY","INFORMA ELECTRONIC"],["Jabodetabek 1","MALL GANDARIA CITY","THYS"],["Jabodetabek 1","MALL GANDARIA CITY","TOYS KINGDOM"],["Jabodetabek 1","MALL KEMANG VILLAGE","ATARU"],["Jabodetabek 1","MALL KEMANG VILLAGE","AZKO"],["Jabodetabek 1","MALL KEMANG VILLAGE","INFORMA"],["Jabodetabek 1","MALL KEMANG VILLAGE","INFORMA ELECTRONIC"],["Jabodetabek 1","MALL KEMANG VILLAGE","PET KINGDOM"],["Jabodetabek 1","MALL KEMANG VILLAGE","TOYS KINGDOM"],["Jabodetabek 1","ONE BELL PARK","AZKO"],["Jabodetabek 1","PANGLIMA POLIM","AZKO"],["Jabodetabek 1","PD.INDAH MALL","AZKO"],["Jabodetabek 1","PERMATA HIJAU","AZKO"],["Jabodetabek 1","PLAZA KALIBATA","SELMA"],["Jabodetabek 1","RADIO DALAM","AZKO"],["Jabodetabek 1","TB SIMATUPANG","AZKO"],["Jabodetabek 1","CILEDUG","AZKO"],["Jabodetabek 1","CILEDUG","NEKA"],["Jabodetabek 1","GRAHA RAYA – ALSUT","AZKO XPRESS"],["Jabodetabek 1","GREEN VILLE","AZKO XPRESS"],["Jabodetabek 1","KELAPA GADING","AZKO"],["Jabodetabek 1","KELAPA GADING","AZKO XPRESS"],["Jabodetabek 1","LIVING PLAZA PURI","ATARU"],["Jabodetabek 1","LIVING PLAZA PURI","AZKO"],["Jabodetabek 1","LIVING PLAZA PURI","DC HUB/ WH AHI"],["Jabodetabek 1","LIVING PLAZA PURI","EYESOUL"],["Jabodetabek 1","LIVING PLAZA PURI","ICF"],["Jabodetabek 1","LIVING PLAZA PURI","INFORMA"],["Jabodetabek 1","LIVING PLAZA PURI","INFORMA ELECTRONIC"],["Jabodetabek 1","LIVING PLAZA PURI","PENDOPO"],["Jabodetabek 1","LIVING PLAZA PURI","PET KINGDOM"],["Jabodetabek 1","LIVING PLAZA PURI","TOYS KINGDOM"],["Jabodetabek 1","MALL OF INDONESIA","AZKO"],["Jabodetabek 1","MALL TAMAN ANGGREK","AZKO"],["Jabodetabek 1","MALL TAMAN ANGGREK","TOYS KINGDOM"],["Jabodetabek 1","MERUYA","AZKO"],["Jabodetabek 1","PINANG TANGERANG","NEKA"],["Jabodetabek 1","PURI INDAH MALL","AZKO"],["Jabodetabek 1","PURI INDAH MALL","TOYS KINGDOM"],["Jabodetabek 1","REMPOA","AZKO"],["Jabodetabek 1","SUNTER","AZKO"],["Jabodetabek 1","VETERAN BINTARO","AZKO XPRESS"],["Jabodetabek 1","BAYWALK","AZKO"],["Jabodetabek 1","BAYWALK","TOYS KINGDOM"],["Jabodetabek 1","CITRA 6","AZKO"],["Jabodetabek 1","DAAN MOGOT","AZKO"],["Jabodetabek 1","DAAN MOGOT","SELMA"],["Jabodetabek 1","EMPORIUM","INFORMA"],["Jabodetabek 1","GREEN LAKE CITY","AZKO XPRESS"],["Jabodetabek 1","KARANG MULYA","AZKO"],["Jabodetabek 1","LP PALEM SEMI","ATARU"],["Jabodetabek 1","LP PALEM SEMI","AZKO"],["Jabodetabek 1","LP PALEM SEMI","INFORMA"],["Jabodetabek 1","LP PALEM SEMI","TOYS KINGDOM"],["Jabodetabek 1","MALL ARTHA GADING","AZKO"],["Jabodetabek 1","MALL ARTHA GADING","DC HUB/ WH AHI"],["Jabodetabek 1","MALL ARTHA GADING","DC HUB/ WH HCI"],["Jabodetabek 1","MALL ARTHA GADING","ICF"],["Jabodetabek 1","MALL ARTHA GADING","INFORMA"],["Jabodetabek 1","MALL ARTHA GADING","INFORMA ELECTRONIC"],["Jabodetabek 1","MALL ARTHA GADING","TOYS KINGDOM"],["Jabodetabek 1","MODERNLAND TANGERANG","AZKO XPRESS"],["Jabodetabek 1","NEO SOHO","ATARU"],["Jabodetabek 1","NEO SOHO","AZKO"],["Jabodetabek 1","NEO SOHO","INFORMA"],["Jabodetabek 1","NEO SOHO","INFORMA ELECTRONIC"],["Jabodetabek 1","NEO SOHO","TOYS KINGDOM"],["Jabodetabek 1","PIK AVENUE","AZKO"],["Jabodetabek 1","PLUIT LAKESIDE","AZKO"],["Jabodetabek 1","TAMAN PALEM","AZKO"],["Jabodetabek 1","CILEGON MALL","AZKO"],["Jabodetabek 1","CILEGON MALL","INFORMA"],["Jabodetabek 1","CILEGON MALL","INFORMA ELECTRONIC"],["Jabodetabek 1","CILEGON MALL","SELMA"],["Jabodetabek 1","CILEGON MALL","TOYS KINGDOM"],["Jabodetabek 1","CITRA RAYA","AZKO"],["Jabodetabek 1","CITRA RAYA","INFORMA"],["Jabodetabek 1","CITRA RAYA","INFORMA ELECTRONIC"],["Jabodetabek 1","LIPPO KARAWACI","AZKO"],["Jabodetabek 1","LIPPO KARAWACI","INFORMA"],["Jabodetabek 1","LIPPO KARAWACI","INFORMA ELECTRONIC"],["Jabodetabek 1","LIPPO KARAWACI","TOYS KINGDOM"],["Jabodetabek 1","MALL CIPUTRA CITRA RAYA","AZKO"],["Jabodetabek 1","MALL CIPUTRA CITRA RAYA","SELMA"],["Jabodetabek 1","PANDEGLANG","NEKA"],["Jabodetabek 1","Q BIG","ATARU"],["Jabodetabek 1","Q BIG","AZKO"],["Jabodetabek 1","Q BIG","EYESOUL"],["Jabodetabek 1","Q BIG","INFORMA"],["Jabodetabek 1","Q BIG","INFORMA ELECTRONIC"],["Jabodetabek 1","Q BIG","PET KINGDOM"],["Jabodetabek 1","Q BIG","TOYS KINGDOM"],["Jabodetabek 1","RANGKASBITUNG","AZKO XPRESS"],["Jabodetabek 1","SERANG","AZKO"],["Jabodetabek 1","SERANG","NEKA"],["Jabodetabek 1","ALAM SUTERA","PET KINGDOM"],["Jabodetabek 1","BINTARO XCHANGE 2","AZKO"],["Jabodetabek 1","BINTARO XCHANGE 2","TOYS KINGDOM"],["Jabodetabek 1","LP BINTARO","ATARU"],["Jabodetabek 1","LP BINTARO","AZKO"],["Jabodetabek 1","LP BINTARO","DC HUB/ WH AHI"],["Jabodetabek 1","LP BINTARO","EYESOUL"],["Jabodetabek 1","LP BINTARO","INFORMA"],["Jabodetabek 1","LP BINTARO","INFORMA ELECTRONIC"],["Jabodetabek 1","LP BINTARO","TOYS KINGDOM"],["Jabodetabek 1","LP PAMULANG","AZKO"],["Jabodetabek 1","LP PAMULANG","INFORMA ELECTRONIC"],["Jabodetabek 1","LP PAMULANG","SELMA"],["Jabodetabek 1","LP PAMULANG","TOYS KINGDOM"],["Jabodetabek 1","LW ALAM SUTERA","ATARU"],["Jabodetabek 1","LW ALAM SUTERA","AZKO"],["Jabodetabek 1","LW ALAM SUTERA","DC HUB/ WH AHI"],["Jabodetabek 1","LW ALAM SUTERA","DC HUB/ WH HCI"],["Jabodetabek 1","LW ALAM SUTERA","EYESOUL"],["Jabodetabek 1","LW ALAM SUTERA","HOME GALLERY"],["Jabodetabek 1","LW ALAM SUTERA","INFORMA"],["Jabodetabek 1","LW ALAM SUTERA","INFORMA ELECTRONIC"],["Jabodetabek 1","LW ALAM SUTERA","PENDOPO"],["Jabodetabek 1","LW ALAM SUTERA","SELMA"],["Jabodetabek 1","LW ALAM SUTERA","THYS"],["Jabodetabek 1","LW ALAM SUTERA","TOYS KINGDOM"],["Jabodetabek 1","PARAMOUNT","AZKO"],["Jabodetabek 1","PASAR MODERN BSD","AZKO"],["Jabodetabek 1","RAWA BUNTU","AZKO"],["Jabodetabek 1","TERAS KOTA","AZKO"],["Jabodetabek 2","ARIA PUTRA CIPUTAT","NEKA"],["Jabodetabek 2","CIRENDEU","AZKO"],["Jabodetabek 2","CONDET","AZKO"],["Jabodetabek 2","CONDET","NEKA"],["Jabodetabek 2","TMII","WARUNG KONCO BY PENDOPO"],["Jabodetabek 2","LIVING PLAZA CIPUTAT","AZKO"],["Jabodetabek 2","LIVING PLAZA CIPUTAT","INFORMA"],["Jabodetabek 2","LIVING PLAZA CIPUTAT","INFORMA ELECTRONIC"],["Jabodetabek 2","GREEN TERACE TAMINI","AZKO"],["Jabodetabek 2","LP CINERE","AZKO"],["Jabodetabek 2","LP CINERE","ATARU"],["Jabodetabek 2","LP CINERE","EYESOUL"],["Jabodetabek 2","LP CINERE","INFORMA"],["Jabodetabek 2","LP CINERE","INFORMA ELECTRONIC"],["Jabodetabek 2","LP CINERE","TOYS KINGDOM"],["Jabodetabek 2","KRAMAT JATI","AZKO"],["Jabodetabek 2","KRAMAT JATI","SELMA"],["Jabodetabek 2","MERUYUNG","NEKA"],["Jabodetabek 2","PESONA SQUARE","AZKO"],["Jabodetabek 2","PESONA SQUARE","TOYS KINGDOM"],["Jabodetabek 2","THE PARK SAWANGAN","AZKO"],["Jabodetabek 2","THE PARK SAWANGAN","INFORMA"],["Jabodetabek 2","THE PARK SAWANGAN","TOYS KINGDOM"],["Jabodetabek 2","LP PONDOK CABE","AZKO"],["Jabodetabek 2","LP PONDOK CABE","INFORMA"],["Jabodetabek 2","DTC","AZKO"],["Jabodetabek 2","DTC","SELMA"],["Jabodetabek 2","GRAND DEPOK CITY","AZKO XPRESS"],["Jabodetabek 2","DEPOK","DC HUB/ WH AHI"],["Jabodetabek 2","DEPOK MARGONDA","AZKO"],["Jabodetabek 2","DEPOK MARGONDA","INFORMA"],["Jabodetabek 2","DEPOK MARGONDA","INFORMA ELECTRONIC"],["Jabodetabek 2","MARGO CITY","AZKO"],["Jabodetabek 2","MARGO CITY","TOYS KINGDOM"],["Jabodetabek 2","GRAND CIMANGGIS","ATARU"],["Jabodetabek 2","GRAND CIMANGGIS","AZKO"],["Jabodetabek 2","GRAND CIMANGGIS","INFORMA"],["Jabodetabek 2","GRAND CIMANGGIS","INFORMA ELECTRONIC"],["Jabodetabek 2","CIBUBUR JUNCTION","INFORMA"],["Jabodetabek 2","PLAZA CIBUBUR","SELMA"],["Jabodetabek 2","CIBUBUR TIME SQUARE","AZKO"],["Jabodetabek 2","KOTA WISATA CIBUBUR","AZKO XPRESS"],["Jabodetabek 2","LW KOTA WISATA CIBUBUR","ATARU"],["Jabodetabek 2","LW KOTA WISATA CIBUBUR","AZKO"],["Jabodetabek 2","LW KOTA WISATA CIBUBUR","EYESOUL"],["Jabodetabek 2","LW KOTA WISATA CIBUBUR","INFORMA"],["Jabodetabek 2","LW KOTA WISATA CIBUBUR","INFORMA ELECTRONIC"],["Jabodetabek 2","LW KOTA WISATA CIBUBUR","KELS"],["Jabodetabek 2","LW KOTA WISATA CIBUBUR","PET KINGDOM"],["Jabodetabek 2","LW KOTA WISATA CIBUBUR","SELMA"],["Jabodetabek 2","LW KOTA WISATA CIBUBUR","THYS"],["Jabodetabek 2","LW KOTA WISATA CIBUBUR","TOYS KINGDOM"],["Jabodetabek 2","METLAND CILEUNGSI","AZKO XPRESS"],["Jabodetabek 2","AEON SENTUL","AZKO"],["Jabodetabek 2","AEON SENTUL","PET KINGDOM"],["Jabodetabek 2","AEON SENTUL","SELMA"],["Jabodetabek 2","AEON SENTUL","TOYS KINGDOM"],["Jabodetabek 2","BOGOR","DC HUB/ WH AHI"],["Jabodetabek 2","BOGOR","DC HUB/ WH HCI"],["Jabodetabek 2","BOXIES MALL","SELMA"],["Jabodetabek 2","CIANJUR JABAR","AZKO"],["Jabodetabek 2","CIBINONG CITY MALL","AZKO"],["Jabodetabek 2","CIBINONG CITY MALL","INFORMA"],["Jabodetabek 2","CIBINONG CITY MALL","INFORMA ELECTRONIC"],["Jabodetabek 2","CIBINONG CITY MALL","TOYS KINGDOM"],["Jabodetabek 2","CITIMALL SUKABUMI","SELMA"],["Jabodetabek 2","DRAMAGA","NEKA"],["Jabodetabek 2","LP YASMIN","AZKO"],["Jabodetabek 2","LP YASMIN","INFORMA"],["Jabodetabek 2","LP YASMIN","INFORMA ELECTRONIC"],["Jabodetabek 2","LP YASMIN","THYS"],["Jabodetabek 2","LP YASMIN","TOYS KINGDOM"],["Jabodetabek 2","PADJAJARAN 21","INFORMA"],["Jabodetabek 2","PADJAJARAN 21","INFORMA ELECTRONIC"],["Jabodetabek 2","SUKABUMI KOSASIH","AZKO"],["Jabodetabek 2","SUKABUMI KOSASIH","INFORMA"],["Jabodetabek 2","SUKABUMI KOSASIH","INFORMA ELECTRONIC"],["Jabodetabek 2","TAJUR","AZKO"],["Jabodetabek 2","TERASUTRA","AZKO"],["Jabodetabek 2","WARUNG JAMBU","AZKO"],["Jabodetabek 2","WARUNG JAMBU","INFORMA"],["Jabodetabek 2","AEON MALL DELTAMAS","ATARU"],["Jabodetabek 2","AEON MALL DELTAMAS","AZKO"],["Jabodetabek 2","CAMAN","AZKO XPRESS"],["Jabodetabek 2","GRAND GALAXY","AZKO"],["Jabodetabek 2","JATIWARINGIN","AZKO XPRESS"],["Jabodetabek 2","KEMANG LINKSQUARE","AZKO"],["Jabodetabek 2","LP JABABEKA","ATARU"],["Jabodetabek 2","LP JABABEKA","AZKO"],["Jabodetabek 2","LP JABABEKA","EYESOUL"],["Jabodetabek 2","LP JABABEKA","ICF"],["Jabodetabek 2","LP JABABEKA","INFORMA"],["Jabodetabek 2","LP JABABEKA","INFORMA ELECTRONIC"],["Jabodetabek 2","LP JABABEKA","TOYS KINGDOM"],["Jabodetabek 2","LW GRAND WISATA","ATARU"],["Jabodetabek 2","LW GRAND WISATA","AZKO"],["Jabodetabek 2","LW GRAND WISATA","EYESOUL"],["Jabodetabek 2","LW GRAND WISATA","ICF"],["Jabodetabek 2","LW GRAND WISATA","INFORMA"],["Jabodetabek 2","LW GRAND WISATA","INFORMA ELECTRONIC"],["Jabodetabek 2","LW GRAND WISATA","SELMA"],["Jabodetabek 2","LW GRAND WISATA","TOYS KINGDOM"],["Jabodetabek 2","MALL LIPPO CIKARANG","AZKO"],["Jabodetabek 2","MALL TECHNOMART KERAWANG","AZKO"],["Jabodetabek 2","MALL TECHNOMART KERAWANG","INFORMA"],["Jabodetabek 2","MALL TECHNOMART KERAWANG","INFORMA ELECTRONIC"],["Jabodetabek 2","NAGA TAMBUN","AZKO"],["Jabodetabek 2","NAGA TAMBUN","INFORMA ELECTRONIC"],["Jabodetabek 2","NAGA TAMBUN","SELMA"],["Jabodetabek 2","PONDOK GEDE","AZKO"],["Jabodetabek 2","BUARAN PLAZA","AZKO"],["Jabodetabek 2","CIPINANG INDAH","AZKO"],["Jabodetabek 2","CIPINANG INDAH","SELMA"],["Jabodetabek 2","GRAND CAKUNG","AZKO"],["Jabodetabek 2","GRAND CAKUNG","INFORMA"],["Jabodetabek 2","GRAND CAKUNG","INFORMA ELECTRONIC"],["Jabodetabek 2","HANKAM RAYA","AZKO"],["Jabodetabek 2","HANKAM RAYA","NEKA"],["Jabodetabek 2","JATIMAKMUR BEKASI","NEKA"],["Jabodetabek 2","LP AYB BEKASI","ATARU"],["Jabodetabek 2","LP AYB BEKASI","AZKO"],["Jabodetabek 2","LP AYB BEKASI","DC HUB/ WH AHI"],["Jabodetabek 2","LP AYB BEKASI","EYESOUL"],["Jabodetabek 2","LP AYB BEKASI","ICF"],["Jabodetabek 2","LP AYB BEKASI","INFORMA"],["Jabodetabek 2","LP AYB BEKASI","INFORMA ELECTRONIC"],["Jabodetabek 2","LP AYB BEKASI","INFORMA SLEEP"],["Jabodetabek 2","LP AYB BEKASI","TOYS KINGDOM"],["Jabodetabek 2","LP KHI","ATARU"],["Jabodetabek 2","LP KHI","AZKO"],["Jabodetabek 2","LP KHI","EYESOUL"],["Jabodetabek 2","LP KHI","INFORMA"],["Jabodetabek 2","LP KHI","INFORMA ELECTRONIC"],["Jabodetabek 2","LP KHI","SUSEN"],["Jabodetabek 2","LP KHI","TOYS KINGDOM"],["Jabodetabek 2","MGM BEKASI","AZKO"],["Jabodetabek 2","MGM BEKASI","INFORMA"],["Jabodetabek 2","MGM BEKASI","TOYS KINGDOM"],["Jabodetabek 2","MM BEKASI","AZKO"],["Jabodetabek 2","MM BEKASI","INFORMA"],["Jabodetabek 2","PEMUDA RAWAMANGUN","AZKO"],["Jabodetabek 2","RAWALUMBU BEKASI","SELMA"],["Jabodetabek 2","SUMARECON BEKASI","AZKO"],["Area 2 Jawa Barat-Timur","IBCC","AZKO"],["Area 2 Jawa Barat-Timur","IBCC","DC HUB/ WH AHI"],["Area 2 Jawa Barat-Timur","IBCC","INFORMA"],["Area 2 Jawa Barat-Timur","IBCC","TOYS KINGDOM"],["Area 2 Jawa Barat-Timur","IBCC","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","IBCC","EYESOUL"],["Area 2 Jawa Barat-Timur","KIARA CONDONG","DC HUB/ WH HCI"],["Area 2 Jawa Barat-Timur","GATEWAY","AZKO"],["Area 2 Jawa Barat-Timur","GATEWAY","INFORMA"],["Area 2 Jawa Barat-Timur","MIKO MALL","AZKO"],["Area 2 Jawa Barat-Timur","MIM","AZKO"],["Area 2 Jawa Barat-Timur","MIM","INFORMA"],["Area 2 Jawa Barat-Timur","MIM","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","BALUBUR","AZKO"],["Area 2 Jawa Barat-Timur","TAMAN KOPO INDAH","AZKO"],["Area 2 Jawa Barat-Timur","UBERTOS","AZKO"],["Area 2 Jawa Barat-Timur","FESTIVAL CITY LINK","AZKO"],["Area 2 Jawa Barat-Timur","FESTIVAL CITY LINK","TOYS KINGDOM"],["Area 2 Jawa Barat-Timur","FESTIVAL CITY LINK","INFORMA"],["Area 2 Jawa Barat-Timur","FESTIVAL CITY LINK","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","BATU NUNGGAL","AZKO"],["Area 2 Jawa Barat-Timur","BUAH BATU","AZKO"],["Area 2 Jawa Barat-Timur","CIWALK","PET KINGDOM"],["Area 2 Jawa Barat-Timur","CIWALK","EYESOUL"],["Area 2 Jawa Barat-Timur","KINGS PLAZA","AZKO"],["Area 2 Jawa Barat-Timur","KINGS PLAZA","SELMA"],["Area 2 Jawa Barat-Timur","KINGS PLAZA","TOYS KINGDOM"],["Area 2 Jawa Barat-Timur","LP DAGO","AZKO"],["Area 2 Jawa Barat-Timur","LP DAGO","TOYS KINGDOM"],["Area 2 Jawa Barat-Timur","LP DAGO","INFORMA"],["Area 2 Jawa Barat-Timur","LP PASKAL","AZKO"],["Area 2 Jawa Barat-Timur","LP PASKAL","TOYS KINGDOM"],["Area 2 Jawa Barat-Timur","LP PASKAL","INFORMA"],["Area 2 Jawa Barat-Timur","LP PASKAL","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","LP PASKAL","DC HUB/ WH AHI"],["Area 2 Jawa Barat-Timur","LP PASKAL","EYESOUL"],["Area 2 Jawa Barat-Timur","TRANSMART CIMAHI","AZKO"],["Area 2 Jawa Barat-Timur","BEC","AZKO"],["Area 2 Jawa Barat-Timur","BEC","TOYS KINGDOM"],["Area 2 Jawa Barat-Timur","BEC","SELMA"],["Area 2 Jawa Barat-Timur","BEC","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","SUMEDANG SQUARE","AZKO"],["Area 2 Jawa Barat-Timur","JATINANGOR TOWN SQUARE","AZKO"],["Area 2 Jawa Barat-Timur","LEMBANG","AZKO"],["Area 2 Jawa Barat-Timur","CITIMALL GARUT","AZKO"],["Area 2 Jawa Barat-Timur","CITIMALL GARUT","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","CITIMALL GARUT","EYESOUL"],["Area 2 Jawa Barat-Timur","CITIMALL GARUT","INFORMA"],["Area 2 Jawa Barat-Timur","ASIA PLAZA","AZKO"],["Area 2 Jawa Barat-Timur","MALL MAYASARI","SELMA"],["Area 2 Jawa Barat-Timur","TASIKMALAYA","AZKO"],["Area 2 Jawa Barat-Timur","TASIKMALAYA","INFORMA"],["Area 2 Jawa Barat-Timur","TASIKMALAYA","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","LP CIANJUR","AZKO"],["Area 2 Jawa Barat-Timur","LP CIANJUR","INFORMA"],["Area 2 Jawa Barat-Timur","LP CIANJUR","TOYS KINGDOM"],["Area 2 Jawa Barat-Timur","LP CIANJUR","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","SOLO PARAGON","AZKO"],["Area 2 Jawa Barat-Timur","SOLO PARAGON","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","SOLO PARAGON","INFORMA"],["Area 2 Jawa Barat-Timur","SOLO PARAGON","AZKO"],["Area 2 Jawa Barat-Timur","SOLO PARAGON","SELMA"],["Area 2 Jawa Barat-Timur","PAKUWON MALL SOLO","AZKO"],["Area 2 Jawa Barat-Timur","PAKUWON MALL SOLO","TOYS KINGDOM"],["Area 2 Jawa Barat-Timur","PAKUWON MALL SOLO","KELS"],["Area 2 Jawa Barat-Timur","PAKUWON MALL SOLO","INFORMA"],["Area 2 Jawa Barat-Timur","AMBARUKMO PLASA JOGJA","AZKO"],["Area 2 Jawa Barat-Timur","AMBARUKMO PLASA JOGJA","INFORMA"],["Area 2 Jawa Barat-Timur","JOGJAKARTA","DC HUB/ WH AHI"],["Area 2 Jawa Barat-Timur","JOGJAKARTA","DC HUB/ WH HCI"],["Area 2 Jawa Barat-Timur","PAKUWON MALL JOGJA","AZKO"],["Area 2 Jawa Barat-Timur","PAKUWON MALL JOGJA","TOYS KINGDOM"],["Area 2 Jawa Barat-Timur","PAKUWON MALL JOGJA","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","PAKUWON MALL JOGJA","INFORMA"],["Area 2 Jawa Barat-Timur","SLEMAN CITY HALL","AZKO"],["Area 2 Jawa Barat-Timur","SLEMAN CITY HALL","INFORMA"],["Area 2 Jawa Barat-Timur","CITY MALL JOGJA","AZKO"],["Area 2 Jawa Barat-Timur","CITY MALL JOGJA","ATARU"],["Area 2 Jawa Barat-Timur","CITY MALL JOGJA","TOYS KINGDOM"],["Area 2 Jawa Barat-Timur","CITY MALL JOGJA","SELMA"],["Area 2 Jawa Barat-Timur","CITY MALL JOGJA","INFORMA"],["Area 2 Jawa Barat-Timur","HOS COKROAMINOTO JOGJA","AZKO"],["Area 2 Jawa Barat-Timur","URIP SUMOHARJO JOGJA","AZKO"],["Area 2 Jawa Barat-Timur","KADIPIRO JOGJA","INFORMA"],["Area 2 Jawa Barat-Timur","KADIPIRO JOGJA","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","PACIFIC MALL TEGAL","AZKO"],["Area 2 Jawa Barat-Timur","PACIFIC MALL TEGAL","TOYS KINGDOM"],["Area 2 Jawa Barat-Timur","PACIFIC MALL TEGAL","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","PACIFIC MALL TEGAL","INFORMA"],["Area 2 Jawa Barat-Timur","CSB","AZKO"],["Area 2 Jawa Barat-Timur","CSB","SELMA"],["Area 2 Jawa Barat-Timur","CSB","TOYS KINGDOM"],["Area 2 Jawa Barat-Timur","PASUKETAN","AZKO"],["Area 2 Jawa Barat-Timur","PASUKETAN","INFORMA"],["Area 2 Jawa Barat-Timur","LP CIREBON","ATARU"],["Area 2 Jawa Barat-Timur","LP CIREBON","EYESOUL"],["Area 2 Jawa Barat-Timur","LP CIREBON","SUSEN"],["Area 2 Jawa Barat-Timur","LP CIREBON","INFORMA"],["Area 2 Jawa Barat-Timur","LP CIREBON","DC HUB/ WH HCI"],["Area 2 Jawa Barat-Timur","LP CIREBON","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","LP CIREBON","AZKO"],["Area 2 Jawa Barat-Timur","LP CIREBON","TOYS KINGDOM"],["Area 2 Jawa Barat-Timur","CILACAP","AZKO"],["Area 2 Jawa Barat-Timur","CILACAP","INFORMA"],["Area 2 Jawa Barat-Timur","MALL INDRAMAYU","AZKO"],["Area 2 Jawa Barat-Timur","LP PURWOKERTO","AZKO"],["Area 2 Jawa Barat-Timur","LP PURWOKERTO","INFORMA"],["Area 2 Jawa Barat-Timur","LP PURWOKERTO","TGI"],["Area 2 Jawa Barat-Timur","MAJAPAHIT","AZKO"],["Area 2 Jawa Barat-Timur","QUEEN CITY SEMARANG","AZKO"],["Area 2 Jawa Barat-Timur","QUEEN CITY SEMARANG","TOYS KINGDOM"],["Area 2 Jawa Barat-Timur","QUEEN CITY SEMARANG","INFORMA"],["Area 2 Jawa Barat-Timur","QUEEN CITY SEMARANG","ATARU"],["Area 2 Jawa Barat-Timur","QUEEN CITY SEMARANG","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","QUEEN CITY SEMARANG","KELS"],["Area 2 Jawa Barat-Timur","QUEEN CITY SEMARANG","EYESOUL"],["Area 2 Jawa Barat-Timur","SEMARANG","DC HUB/ WH AHI"],["Area 2 Jawa Barat-Timur","SEMARANG","DC HUB/ WH HCI"],["Area 2 Jawa Barat-Timur","SILIWANGI","AZKO"],["Area 2 Jawa Barat-Timur","SILIWANGI","INFORMA"],["Area 2 Jawa Barat-Timur","JAVA MALL","AZKO"],["Area 2 Jawa Barat-Timur","JAVA MALL","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","JAVA MALL","INFORMA"],["Area 2 Jawa Barat-Timur","NGALIYAN","AZKO"],["Area 2 Jawa Barat-Timur","PANDANARAN","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","PANDANARAN","SELMA"],["Area 2 Jawa Barat-Timur","DP MALL","TOYS KINGDOM"],["Area 2 Jawa Barat-Timur","LP KUDUS","AZKO"],["Area 2 Jawa Barat-Timur","LP KUDUS","INFORMA"],["Area 2 Jawa Barat-Timur","TIDAR MAGELANG","AZKO"],["Area 2 Jawa Barat-Timur","TIDAR MAGELANG","INFORMA"],["Area 2 Jawa Barat-Timur","ARTOS MALL MAGELANG","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","ARTOS MALL MAGELANG","SELMA"],["Area 2 Jawa Barat-Timur","TRIO MALL KEBUMEN","AZKO"],["Area 2 Jawa Barat-Timur","SIDOARJO","AZKO"],["Area 2 Jawa Barat-Timur","SUNCITY SIDOARJO","INFORMA"],["Area 2 Jawa Barat-Timur","SUNCITY SIDOARJO","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","GRESIK ICON MALL","AZKO"],["Area 2 Jawa Barat-Timur","GRESIK ICON MALL","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","GRESIK ICON MALL","INFORMA"],["Area 2 Jawa Barat-Timur","ROYAL PLAZA","AZKO"],["Area 2 Jawa Barat-Timur","ROYAL PLAZA","THYS"],["Area 2 Jawa Barat-Timur","ROYAL PLAZA","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","ROYAL PLAZA","INFORMA"],["Area 2 Jawa Barat-Timur","RUNGKUT SBY","AZKO"],["Area 2 Jawa Barat-Timur","MARGOREJO","AZKO XPRESS"],["Area 2 Jawa Barat-Timur","CIPUTRA WORLD","AZKO"],["Area 2 Jawa Barat-Timur","GRAND CITY SURABAYA","INFORMA OUTLET"],["Area 2 Jawa Barat-Timur","PAKUWON CITY MALL","AZKO"],["Area 2 Jawa Barat-Timur","SURABAYA PLAZA","AZKO"],["Area 2 Jawa Barat-Timur","SURABAYA PLAZA","TOYS KINGDOM"],["Area 2 Jawa Barat-Timur","SURABAYA PLAZA","SELMA"],["Area 2 Jawa Barat-Timur","SURABAYA PLAZA","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","KEDIRI MALL","AZKO"],["Area 2 Jawa Barat-Timur","KEDIRI MALL","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","KEDIRI MALL","INFORMA"],["Area 2 Jawa Barat-Timur","KEDIRI","DC HUB/ WH HCI"],["Area 2 Jawa Barat-Timur","MADIUN LAWU PLAZA","AZKO"],["Area 2 Jawa Barat-Timur","SUN CITY MADIUN","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","SUN CITY MADIUN","SELMA"],["Area 2 Jawa Barat-Timur","LAMONGAN","SELMA"],["Area 2 Jawa Barat-Timur","LAMONGAN","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","MALANG CITY POINT","AZKO"],["Area 2 Jawa Barat-Timur","MALANG CITY POINT","SELMA"],["Area 2 Jawa Barat-Timur","MALANG OLYMPIC GARDEN","AZKO"],["Area 2 Jawa Barat-Timur","MALANG OLYMPIC GARDEN","INFORMA"],["Area 2 Jawa Barat-Timur","MALANG SUNANDAR","AZKO"],["Area 2 Jawa Barat-Timur","ARAYA MALANG","SELMA"],["Area 2 Jawa Barat-Timur","LP MALANG SAWOJAJAR","AZKO"],["Area 2 Jawa Barat-Timur","LP MALANG SAWOJAJAR","TOYS KINGDOM"],["Area 2 Jawa Barat-Timur","LP MALANG SAWOJAJAR","ATARU"],["Area 2 Jawa Barat-Timur","LP MALANG SAWOJAJAR","INFORMA"],["Area 2 Jawa Barat-Timur","LP MALANG SAWOJAJAR","EYESOUL"],["Area 2 Jawa Barat-Timur","LP MALANG SAWOJAJAR","ASHLEY"],["Area 2 Jawa Barat-Timur","LP MALANG SAWOJAJAR","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","MALANG","DC HUB/ WH AHI"],["Area 2 Jawa Barat-Timur","MALANG","DC HUB/ WH HCI"],["Area 2 Jawa Barat-Timur","LP MOJOKERTO","AZKO"],["Area 2 Jawa Barat-Timur","LP MOJOKERTO","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","LP MOJOKERTO","INFORMA"],["Area 2 Jawa Barat-Timur","GALAXI MALL","AZKO"],["Area 2 Jawa Barat-Timur","GALAXI MALL","INFORMA"],["Area 2 Jawa Barat-Timur","GALAXI MALL","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","GALAXI MALL","THYS"],["Area 2 Jawa Barat-Timur","GALAXI MALL","PET KINGDOM"],["Area 2 Jawa Barat-Timur","GALAXI MALL","TOYS KINGDOM"],["Area 2 Jawa Barat-Timur","GALAXI MALL","EYESOUL"],["Area 2 Jawa Barat-Timur","GALAXI MALL","ATARU"],["Area 2 Jawa Barat-Timur","PAKUWON MALL","AZKO"],["Area 2 Jawa Barat-Timur","PAKUWON MALL","INFORMA"],["Area 2 Jawa Barat-Timur","PAKUWON MALL","INFORMA SLEEP"],["Area 2 Jawa Barat-Timur","PAKUWON MALL","INFORMA WORK STATION"],["Area 2 Jawa Barat-Timur","PAKUWON MALL","ASHLEY"],["Area 2 Jawa Barat-Timur","PAKUWON MALL","HOME GALLERY"],["Area 2 Jawa Barat-Timur","PAKUWON MALL","ICF"],["Area 2 Jawa Barat-Timur","PAKUWON MALL","TOYS KINGDOM"],["Area 2 Jawa Barat-Timur","TUNJUNGAN PLAZA","AZKO"],["Area 2 Jawa Barat-Timur","TUNJUNGAN PLAZA","ATARU"],["Area 2 Jawa Barat-Timur","TUNJUNGAN PLAZA","INFORMA TP2"],["Area 2 Jawa Barat-Timur","TUNJUNGAN PLAZA","INFORMA TP6"],["Area 2 Jawa Barat-Timur","TUNJUNGAN PLAZA","TOYS KINGDOM"],["Area 2 Jawa Barat-Timur","PAKUWON CITY MALL","TOYS KINGDOM"],["Area 2 Jawa Barat-Timur","PAKUWON CITY MALL","INFORMA"],["Area 2 Jawa Barat-Timur","PAKUWON CITY MALL","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","BG JUNGTION","AZKO"],["Area 2 Jawa Barat-Timur","BG JUNGTION","SELMA"],["Area 2 Jawa Barat-Timur","CITIMALL TUBAN","AZKO"],["Area 2 Jawa Barat-Timur","CITIMALL TUBAN","ATARU"],["Area 2 Jawa Barat-Timur","CITIMALL TUBAN","SELMA"],["Area 2 Jawa Barat-Timur","LIPPO JEMBER","AZKO"],["Area 2 Jawa Barat-Timur","LIPPO JEMBER","INFORMA"],["Area 2 Jawa Barat-Timur","LIPPO JEMBER","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","LIPPO JEMBER","SELMA"],["Area 2 Jawa Barat-Timur","BANYUWANGI","SELMA"],["Area 2 Jawa Barat-Timur","BANYUWANGI","INFORMA ELECTRONIC"],["Area 2 Jawa Barat-Timur","BANYUWANGI","INFORMA"],["Area 2 Jawa Barat-Timur","BANYUWANGI","AZKO"],["Area 3 Sumatera","AJB. S PARMAN","INFORMA"],["Area 3 Sumatera","BRASTAGI/GATSU","AZKO"],["Area 3 Sumatera","CAMBRIDGE","AZKO"],["Area 3 Sumatera","CENTER POINT","AZKO"],["Area 3 Sumatera","CENTER POINT","TOYS KINGDOM"],["Area 3 Sumatera","CENTER POINT","INFORMA"],["Area 3 Sumatera","CENTER POINT","SELMA"],["Area 3 Sumatera","DELIPARK PODOMORO","AZKO"],["Area 3 Sumatera","DELIPARK PODOMORO","ATARU"],["Area 3 Sumatera","DELIPARK PODOMORO","TOYS KINGDOM"],["Area 3 Sumatera","DELIPARK PODOMORO","INFORMA"],["Area 3 Sumatera","DELIPARK PODOMORO","INFORMA ELECTRONIC"],["Area 3 Sumatera","LP CEMARA","AZKO"],["Area 3 Sumatera","LP CEMARA","TOYS KINGDOM"],["Area 3 Sumatera","LP CEMARA","INFORMA"],["Area 3 Sumatera","LP CEMARA","INFORMA ELECTRONIC"],["Area 3 Sumatera","LP JUANDA","AZKO"],["Area 3 Sumatera","LP JUANDA","INFORMA"],["Area 3 Sumatera","LP JUANDA","INFORMA ELECTRONIC"],["Area 3 Sumatera","MEDAN FAIR","AZKO"],["Area 3 Sumatera","MEDAN FAIR","SELMA"],["Area 3 Sumatera","AH NASUTION","AZKO"],["Area 3 Sumatera","PUTRI HIJAU","AZKO"],["Area 3 Sumatera","SUN PLAZA","AZKO"],["Area 3 Sumatera","SIANTAR CITY SQUARE","INFORMA"],["Area 3 Sumatera","SIANTAR CITY SQUARE","INFORMA ELECTRONIC"],["Area 3 Sumatera","SUZUYA SIANTAR","AZKO"],["Area 3 Sumatera","RANTAU PRAPAT","AZKO"],["Area 3 Sumatera","SUZUYA MALL","AZKO"],["Area 3 Sumatera","BANDA ACEH","INFORMA"],["Area 3 Sumatera","ACEH BATOH","AZKO"],["Area 3 Sumatera","BATAM CENTER","INFORMA"],["Area 3 Sumatera","BOTANIA","AZKO"],["Area 3 Sumatera","BOTANIA","SELMA"],["Area 3 Sumatera","SEI PANAS","AZKO"],["Area 3 Sumatera","NAGOYA","AZKO"],["Area 3 Sumatera","NAGOYA","INFORMA"],["Area 3 Sumatera","GRAND BATAM","AZKO"],["Area 3 Sumatera","GRAND BATAM","INFORMA"],["Area 3 Sumatera","GRAND BATAM","TOYS KINGDOM"],["Area 3 Sumatera","LP PLAZA BATAM","AZKO"],["Area 3 Sumatera","LP PLAZA BATAM","INFORMA"],["Area 3 Sumatera","LP PLAZA BATAM","INFORMA ELECTRONIC"],["Area 3 Sumatera","LP PLAZA BATAM","ICF"],["Area 3 Sumatera","LP PLAZA BATAM","EYESOUL"],["Area 3 Sumatera","TANJUNG PINANG","AZKO"],["Area 3 Sumatera","DUMAI","AZKO"],["Area 3 Sumatera","DUMAI","SELMA"],["Area 3 Sumatera","LW PEKAN BARU","AZKO"],["Area 3 Sumatera","LW PEKAN BARU","TOYS KINGDOM"],["Area 3 Sumatera","ATARU","LW PEKAN BARU"],["Area 3 Sumatera","LW PEKAN BARU","INFORMA"],["Area 3 Sumatera","LW PEKAN BARU","EYESOUL"],["Area 3 Sumatera","LW PEKAN BARU","INFORMA ELECTRONIC"],["Area 3 Sumatera","LW PEKAN BARU","THYS"],["Area 3 Sumatera","LW PEKAN BARU","ICF"],["Area 3 Sumatera","LW PEKAN BARU","SELMA"],["Area 3 Sumatera","MALL PEKAN BARU","AZKO"],["Area 3 Sumatera","MALL PEKAN BARU","SELMA"],["Area 3 Sumatera","HARAPAN RAYA","AZKO"],["Area 3 Sumatera","BUKIT TINGGI","AZKO"],["Area 3 Sumatera","BUKIT TINGGI","SELMA"],["Area 3 Sumatera","LP PADANG","AZKO"],["Area 3 Sumatera","LP PADANG","INFORMA"],["Area 3 Sumatera","LP PADANG","INFORMA ELECTRONIC"],["Area 3 Sumatera","SUDIRMAN","AZKO"],["Area 3 Sumatera","BASKO CITY MALL","INFORMA ELECTRONIC"],["Area 3 Sumatera","BASKO CITY MALL","SELMA"],["Area 3 Sumatera","PALEMBANG OPI MALL","AZKO"],["Area 3 Sumatera","PALEMBANG OPI MALL","TOYS KINGDOM"],["Area 3 Sumatera","PALEMBANG SQUEARE","AZKO"],["Area 3 Sumatera","PALEMBANG SQUEARE","SELMA"],["Area 3 Sumatera","VETERAN","AZKO XPRESS"],["Area 3 Sumatera","PALEMBANG","DC HUB/ WH AHI"],["Area 3 Sumatera","PALEMBANG","DC HUB/ WH HCI"],["Area 3 Sumatera","PALEMBANG TRADE CENTER","AZKO"],["Area 3 Sumatera","PALEMBANG TRADE CENTER","TOYS KINGDOM"],["Area 3 Sumatera","PALEMBANG TRADE CENTER","INFORMA"],["Area 3 Sumatera","PALEMBANG TRADE CENTER","INFORMA ELECTRONIC"],["Area 3 Sumatera","LP PALEMBANG","AZKO"],["Area 3 Sumatera","LP PALEMBANG","TOYS KINGDOM"],["Area 3 Sumatera","LP PALEMBANG","WELLNESS"],["Area 3 Sumatera","LP PALEMBANG","INFORMA"],["Area 3 Sumatera","LP PALEMBANG","INFORMA ELECTRONIC"],["Area 3 Sumatera","PLAJU PALEMBANG","AZKO XPRESS"],["Area 3 Sumatera","PRABUMULIH MALL CTY","SELMA"],["Area 3 Sumatera","SUDIRMAN PRABUMULIH","AZKO"],["Area 3 Sumatera","PANGKAL PINANG","AZKO"],["Area 3 Sumatera","PANGKAL PINANG","INFORMA"],["Area 3 Sumatera","PANGKAL PINANG","INFORMA ELECTRONIC"],["Area 3 Sumatera","PANGKAL PINANG","DC HUB"],["Area 3 Sumatera","LAMPUNG METRO","AZKO"],["Area 3 Sumatera","LAMPUNG SUDIRMAN","INFORMA"],["Area 3 Sumatera","LAMPUNG SUDIRMAN","INFORMA ELECTRONIC"],["Area 3 Sumatera","SULTAN AGUNG","INFORMA"],["Area 3 Sumatera","SULTAN AGUNG","INFORMA ELECTRONIC"],["Area 3 Sumatera","RADEN INTAN","AZKO"],["Area 3 Sumatera","LAMPUNG DC","DC HUB/ WH HCI"],["Area 3 Sumatera","BUMI KEDATON","AZKO"],["Area 3 Sumatera","BENCOOLEN MALL","AZKO"],["Area 3 Sumatera","BENCOOLEN MALL","INFORMA"],["Area 3 Sumatera","BENCOOLEN MALL","INFORMA ELECTRONIC"],["Area 3 Sumatera","MEGA MALL","SELMA"],["Area 3 Sumatera","WTC JAMBI","SELMA"],["Area 3 Sumatera","JAMTOS","AZKO"],["Area 3 Sumatera","JAMTOS","INFORMA"],["Area 3 Sumatera","JAMBI PRIMA MALL","AZKO"],["Area 4 Indo Timur","LP BALIKPAPAN","AZKO"],["Area 4 Indo Timur","LP BALIKPAPAN","INFORMA"],["Area 4 Indo Timur","LP BALIKPAPAN","INFORMA ELECTRONIC"],["Area 4 Indo Timur","LP BALIKPAPAN","TOYS KINGDOM"],["Area 4 Indo Timur","BALIKPAPAN PERMAI","AZKO"],["Area 4 Indo Timur","PENTACITY","TOYS KINGDOM"],["Area 4 Indo Timur","BERAU","AZKO"],["Area 4 Indo Timur","CITIMALL BONTANG","AZKO"],["Area 4 Indo Timur","BIG MALL SAMARINDA","AZKO"],["Area 4 Indo Timur","BIG MALL SAMARINDA","TOYS KINGDOM"],["Area 4 Indo Timur","BIG MALL SAMARINDA","INFORMA"],["Area 4 Indo Timur","BIG MALL SAMARINDA","INFORMA ELECTRONIC"],["Area 4 Indo Timur","SAMARINDA SQUARE","AZKO"],["Area 4 Indo Timur","SAMARINDA SQUARE","INFORMA ELECTRONIC"],["Area 4 Indo Timur","SAMARINDA SQUARE","INFORMA"],["Area 4 Indo Timur","SAMARINDA CENTRAL PLAZA","AZKO"],["Area 4 Indo Timur","TARAKAN","AZKO"],["Area 4 Indo Timur","TARAKAN","INFORMA"],["Area 4 Indo Timur","TARAKAN","SDC HCI"],["Area 4 Indo Timur","MANTOS","AZKO"],["Area 4 Indo Timur","MANTOS","TOYS KINGDOM"],["Area 4 Indo Timur","MANTOS","INFORMA"],["Area 4 Indo Timur","MANTOS","INFORMA ELECTRONIC"],["Area 4 Indo Timur","LP MANADO PAL 2","AZKO"],["Area 4 Indo Timur","LP MANADO PAL 2","TOYS KINGDOM"],["Area 4 Indo Timur","LP MANADO PAL 2","INFORMA"],["Area 4 Indo Timur","BITUNG","AZKO"],["Area 4 Indo Timur","MEGA MALL HYPERMART","SELMA"],["Area 4 Indo Timur","MEGA MALL HYPERMART","INFORMA ELECTRONIC"],["Area 4 Indo Timur","DUTA MALL BANJARMASIN","AZKO"],["Area 4 Indo Timur","DUTA MALL BANJARMASIN","INFORMA"],["Area 4 Indo Timur","DUTA MALL BANJARMASIN","INFORMA ELECTRONIC"],["Area 4 Indo Timur","DUTA MALL BANJARMASIN","TOYS KINGDOM"],["Area 4 Indo Timur","LP BANJARMASIN","AZKO"],["Area 4 Indo Timur","LP BANJARMASIN","INFORMA"],["Area 4 Indo Timur","LP BANJARMASIN","ICF"],["Area 4 Indo Timur","LP BANJARMASIN","EYESOUL"],["Area 4 Indo Timur","LP BANJARMASIN","TOYS KINGDOM"],["Area 4 Indo Timur","Q MALL BANJARBARU","AZKO"],["Area 4 Indo Timur","Q MALL BANJARBARU","INFORMA"],["Area 4 Indo Timur","Q MALL BANJARBARU","TOYS KINGDOM"],["Area 4 Indo Timur","BATULICIN","AZKO"],["Area 4 Indo Timur","DUTA MALL PALANGKARAYA","AZKO"],["Area 4 Indo Timur","DUTA MALL PALANGKARAYA","TOYS KINGDOM"],["Area 4 Indo Timur","DUTA MALL PALANGKARAYA","DC HUB/ WH HCI"],["Area 4 Indo Timur","DUTA MALL PALANGKARAYA","INFORMA"],["Area 4 Indo Timur","SINGKAWANG","AZKO"],["Area 4 Indo Timur","SINGKAWANG","SELMA"],["Area 4 Indo Timur","A. YANI PONTIANAK","AZKO"],["Area 4 Indo Timur","WAHID HASYIM","AZKO"],["Area 4 Indo Timur","ANEKA PAVILIUN","INFORMA"],["Area 4 Indo Timur","DC HUB HCI","DC HUB/ WH HCI"],["Area 4 Indo Timur","GAJAH MADA","INFORMA ELECTRONIC"],["Area 4 Indo Timur","GAJAH MADA","SELMA"],["Area 4 Indo Timur","GAIA BUMI RAYA","TOYS KINGDOM"],["Area 4 Indo Timur","MBG","AZKO"],["Area 4 Indo Timur","MBG","TOYS KINGDOM"],["Area 4 Indo Timur","SUNSET ROAD","INFORMA"],["Area 4 Indo Timur","BALI","DC HUB/ WH HCI BALI"],["Area 4 Indo Timur","CPK","AZKO"],["Area 4 Indo Timur","KUTA","DC HUB/ WH AHI KUTA"],["Area 4 Indo Timur","GATSU BARAT","AZKO"],["Area 4 Indo Timur","GATSU BARAT","SELMA"],["Area 4 Indo Timur","SUNSET POINT","AZKO"],["Area 4 Indo Timur","NUSA DUA","AZKO"],["Area 4 Indo Timur","TEUKU UMAR","AZKO"],["Area 4 Indo Timur","GIANYAR","AZKO"],["Area 4 Indo Timur","BATUBULAN","AZKO"],["Area 4 Indo Timur","KRISTANA UBUD","PENDOPO"],["Area 4 Indo Timur","LW DENPASAR","AZKO"],["Area 4 Indo Timur","LW DENPASAR","TOYS KINGDOM"],["Area 4 Indo Timur","LW DENPASAR","PENDOPO"],["Area 4 Indo Timur","LW DENPASAR","INFORMA"],["Area 4 Indo Timur","LW DENPASAR","INFORMA ELECTRONIC"],["Area 4 Indo Timur","LW DENPASAR","ASHLEY"],["Area 4 Indo Timur","LW DENPASAR","ATARU"],["Area 4 Indo Timur","LW DENPASAR","THYS"],["Area 4 Indo Timur","LW DENPASAR","EYESOUL"],["Area 4 Indo Timur","LW DENPASAR","PET KINGDOM"],["Area 4 Indo Timur","LW DENPASAR","SERVICE CENTER"],["Area 4 Indo Timur","LW DENPASAR","SELMA"],["Area 4 Indo Timur","SINGARAJA","AZKO"],["Area 4 Indo Timur","LIPPO MALL KUPANG","AZKO"],["Area 4 Indo Timur","LIPPO MALL KUPANG","INFORMA"],["Area 4 Indo Timur","KEKALIK MATARAM","AZKO"],["Area 4 Indo Timur","MALL EPICENTRUM","AZKO"],["Area 4 Indo Timur","MALL EPICENTRUM","INFORMA"],["Area 4 Indo Timur","LP LATANETE","AZKO"],["Area 4 Indo Timur","LP LATANETE","TOYS KINGDOM"],["Area 4 Indo Timur","LP LATANETE","INFORMA"],["Area 4 Indo Timur","LP LATANETE","INFORMA ELECTRONIC"],["Area 4 Indo Timur","RATU INDAH","AZKO"],["Area 4 Indo Timur","PANAKUKANG","AZKO"],["Area 4 Indo Timur","PANAKUKANG","TOYS KINGDOM"],["Area 4 Indo Timur","PANAKUKANG","INFORMA"],["Area 4 Indo Timur","PANAKUKANG","INFORMA ELECTRONIC"],["Area 4 Indo Timur","PANAKUKANG","SELMA"],["Area 4 Indo Timur","LP PETTARANI","AZKO"],["Area 4 Indo Timur","LP PETTARANI","TOYS KINGDOM"],["Area 4 Indo Timur","LP PETTARANI","INFORMA"],["Area 4 Indo Timur","LP PETTARANI","INFORMA ELECTRONIC"],["Area 4 Indo Timur","LP PETTARANI","EYESOUL"],["Area 4 Indo Timur","CITY MARKET PALOPO","AZKO"],["Area 4 Indo Timur","PARE - PARE","AZKO"],["Area 4 Indo Timur","GORONTALO","AZKO"],["Area 4 Indo Timur","GORONTALO","INFORMA"],["Area 4 Indo Timur","GORONTALO","INFORMA ELECTRONIC"],["Area 4 Indo Timur","LP PALU","AZKO"],["Area 4 Indo Timur","LP PALU","TOYS KINGDOM"],["Area 4 Indo Timur","LP PALU","INFORMA"],["Area 4 Indo Timur","LP PALU","EYESOUL"],["Area 4 Indo Timur","LP PALU","INFORMA ELECTRONIC"],["Area 4 Indo Timur","PALU GRAND MALL","SELMA"],["Area 4 Indo Timur","NIPAH MALL","AZKO"],["Area 4 Indo Timur","LP PERINTIS","AZKO"],["Area 4 Indo Timur","LP PERINTIS","TOYS KINGDOM"],["Area 4 Indo Timur","LP PERINTIS","ATARU"],["Area 4 Indo Timur","LP PERINTIS","INFORMA"],["Area 4 Indo Timur","LP PERINTIS","EYESOUL"],["Area 4 Indo Timur","LP PERINTIS","INFORMA ELECTRONIC"],["Area 4 Indo Timur","LP HERTASNING","AZKO"],["Area 4 Indo Timur","LP HERTASNING","TOYS KINGDOM"],["Area 4 Indo Timur","LP HERTASNING","ATARU"],["Area 4 Indo Timur","LP HERTASNING","INFORMA"],["Area 4 Indo Timur","LP HERTASNING","INFORMA ELECTRONIC"],["Area 4 Indo Timur","LP HERTASNING","EYESOUL"],["Area 4 Indo Timur","MALUKU CITY MALL","AZKO"],["Area 4 Indo Timur","MALUKU CITY MALL","INFORMA"],["Area 4 Indo Timur","MALUKU CITY MALL","INFORMA ELECTRONIC"],["Area 4 Indo Timur","JATILAND TERNATE","AZKO"],["Area 4 Indo Timur","JATILAND TERNATE","INFORMA"],["Area 4 Indo Timur","JATILAND TERNATE","INFORMA ELECTRONIC"],["Area 4 Indo Timur","PARAGON SORONG","AZKO"],["Area 4 Indo Timur","PARAGON SORONG","SELMA"],["Area 4 Indo Timur","PARAGON SORONG","SDC HCI"],["Area 4 Indo Timur","MATOA SQUARE PAPUA","AZKO"],["Area 4 Indo Timur","MATOA SQUARE PAPUA","INFORMA"],["Area 4 Indo Timur","MATOA SQUARE PAPUA","SDC HCI"],["Area 4 Indo Timur","RABAM KENDARI","AZKO"],["Area 4 Indo Timur","RABAM KENDARI","INFORMA"],["Area 4 Indo Timur","THE PARK","SELMA"],["Area 4 Indo Timur","LP KENDARI","TOYS KINGDOM"],["Area 4 Indo Timur","PEMUDA KOLAKA SULAWESI TENGGARA","AZKO"]];
 
 const $=s=>document.querySelector('#acapp '+s);
+const EYE_ON='<svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>',EYE_OFF='<svg viewBox="0 0 24 24"><path d="M17.94 17.94A10.9 10.9 0 0 1 12 19C5 19 1 12 1 12a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A10.9 10.9 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12A3 3 0 1 1 9.88 9.88"/><path d="M1 1l22 22"/></svg>';
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#acapp .eye');if(!b)return;e.preventDefault();
+ const i=document.querySelector('#acapp #'+b.dataset.eye);if(!i)return;const show=i.type==='password';
+ i.type=show?'text':'password';b.innerHTML=show?EYE_OFF:EYE_ON;b.classList.toggle('on',show);
+ const t=show?'Sembunyikan password':'Tampilkan password';b.title=t;b.setAttribute('aria-label',t);i.focus();});
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let S={user:null,token:'',units:[],master:[],users:[],view:'dashboard',area:'',q:'',modal:null};
+let S={user:null,token:'',units:[],master:[],users:[],history:[],view:'dashboard',area:'',q:'',modal:null,fromMaster:null,mf:'all',hf:'all',sbMin:false};
 const LS={get(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
-const saveState=()=>{if(!S.user)return LS.del('acapp_s');LS.set('acapp_s',{token:S.token,user:S.user,view:S.view,area:S.area,q:S.q,modal:S.modal});};
-const savePV=()=>{if(IS_PREVIEW)LS.set('acapp_pv',{users:PV.users,master:PV.master,units:PV.units});};
+const saveState=()=>{if(!S.user)return LS.del('acapp_s');LS.set('acapp_s',{token:S.token,user:S.user,view:S.view,area:S.area,q:S.q,modal:S.modal,fm:S.fromMaster});};
+const savePV=()=>{if(IS_PREVIEW)LS.set('acapp_pv',{users:PV.users,master:PV.master,units:PV.units,history:PV.history});};
+const saveHistLocal=()=>LS.set('acapp_history',S.history);
+const loadHistLocal=()=>{const h=LS.get('acapp_history');return Array.isArray(h)?h:[];};
 function showLoading(m){const o=document.querySelector('#acapp #ldv');if(o)o.remove();$('').insertAdjacentHTML('beforeend','<div class="ld" id="ldv"><span class="spin dk"></span>'+esc(m)+'</div>');}
 function busy(b,on){b.disabled=on;b.innerHTML=on?'<span class="spin"></span>Menyimpan...':'Simpan';}
-function closeM(){const m=document.querySelector('#acapp #md');if(m)m.classList.remove('on');S.modal=null;LS.del('acapp_draft');saveState();}
+function toggleSb(){S.sbMin=!S.sbMin;LS.set('acapp_sb',S.sbMin);
+ const s=document.querySelector('#acapp .side'),a=document.querySelector('#acapp .app'),t=document.querySelector('#acapp #sbt');
+ if(s)s.classList.toggle('min',S.sbMin);if(a)a.classList.toggle('mn',S.sbMin);
+ if(t){t.querySelector('i').textContent=S.sbMin?'»':'«';t.querySelector('span').textContent=S.sbMin?'Perbesar':'Perkecil';t.title=S.sbMin?'Perbesar menu':'Perkecil menu';}}
+function trackDraft(type,id){
+ const box=$('#mbx'),key='acapp_draft2';
+ const els=()=>[].slice.call(box.querySelectorAll('input[id],select[id],textarea[id],input.uac')).filter(e=>e.type!=='password'&&e.type!=='file');
+ const k=e=>e.id||('uac:'+e.value);
+ const dr=LS.get(key);
+ if(dr&&dr.t===type&&dr.id===(id||null))els().forEach(e=>{const v=dr.v[k(e)];if(v===undefined)return;if(e.type==='checkbox')e.checked=!!v;else e.value=v;});
+ const save=()=>{const v={};els().forEach(e=>{v[k(e)]=e.type==='checkbox'?e.checked:e.value;});LS.set(key,{t:type,id:id||null,v:v});};
+ box.oninput=save;box.onchange=save;
+}
+function closeM(){const m=document.querySelector('#acapp #md');if(m)m.classList.remove('on');const bx=document.querySelector('#acapp #mbx');if(bx)bx.classList.remove('wide');S.fromMaster=null;S.fromKond=null;S.modal=null;LS.del('acapp_draft');LS.del('acapp_draft2');saveState();}
 
 // ===== DATA DUMMY (Mode Preview) =====
 const PV={
@@ -137,12 +241,18 @@ const PV={
   {id:'U2',username:'operator',password:'edudigital',nama:'Teknisi Area 1',role:'Operator',areas:'Jabodetabek 1',status:'Aktif'},
   {id:'U3',username:'viewer',password:'edudigital',nama:'Manajer',role:'Viewer',areas:'ALL',status:'Aktif'}],
  master:MASTER_PREVIEW.map((m,i)=>({id:'M'+i,area:m[0],lokasi:m[1],toko:m[2],aktif:'Ya'})),
- units:[]
+ units:[],
+ history:[]
 };
-(function(){const k=['Normal','Normal','Perlu Servis','Rusak','Normal'],j=['Split Wall','Cassette','Ducting','Standing','Split Wall'];
- PV.master.slice(0,25).forEach((m,i)=>{const t=2010+(i*3)%15;PV.units.push({id:'D'+i,area:m.area,lokasi:m.lokasi,toko:m.toko,jenis:j[i%5],jumlah:1+i%4,kapasitas:(i%2?'2 PK':'1.5 PK'),merk:['Daikin','Panasonic','LG','Sharp','Midea'][i%5],lokasi_ac:['Area Kasir','Gudang','Lantai 1','Ruang Staf','Showroom'][i%5],tahun:t,usia:REF_YEAR-t,kondisi:k[i%5],keterangan:''});});})();
+(function(){const k=['Normal','Normal','Normal','Rusak','Normal'],j=['Split Wall','Cassette','Ducting','Standing','Split Wall'];
+ PV.master.slice(0,25).forEach((m,i)=>{const t=2010+(i*3)%15;PV.units.push({id:'D'+i,area:m.area,lokasi:m.lokasi,toko:m.toko,jenis:j[i%5],jumlah:1+i%4,kapasitas:(i%2?'2 PK':'1.5 PK'),merk:['Daikin','Panasonic','LG','Sharp','Midea'][i%5],lokasi_ac:['Area Kasir','Gudang','Lantai 1','Ruang Staf','Showroom'][i%5],tahun:t,usia:REF_YEAR-t,kondisi:k[i%5],keterangan:''});});
+ // contoh riwayat awal untuk unit yang rusak
+ PV.units.filter(u=>u.kondisi==='Rusak').slice(0,2).forEach((u,i)=>{
+  PV.history.push({id:'H'+(i+1),unit_id:u.id,area:u.area,lokasi:u.lokasi,toko:u.toko,jenis:u.jenis,kapasitas:u.kapasitas,merk:u.merk,lokasi_ac:u.lokasi_ac,jumlah_rusak:1,tgl_rusak:'2026-12-10',tgl_selesai:'',keluhan:'AC tidak dingin & keluar bunyi bising dari indoor',tindakan:'',teknisi:'',status:'Rusak',dibuat_oleh:'operator',diupdate_oleh:'operator',updated_at:'2026-12-10 09:15'});
+ });
+})();
 
-(function(){const s=LS.get('acapp_pv');if(s&&s.units&&s.users&&s.master){PV.users=s.users;PV.master=s.master;PV.units=s.units;}})();
+(function(){const s=LS.get('acapp_pv');if(s&&s.units&&s.users&&s.master){PV.users=s.users;PV.master=s.master;PV.units=s.units;if(Array.isArray(s.history))PV.history=s.history;}})();
 
 async function api(action,d){
  d=d||{};
@@ -150,11 +260,12 @@ async function api(action,d){
   await new Promise(r=>setTimeout(r,action==='login'?800:action==='save'?700:150));
   if(action==='login'){const u=PV.users.find(x=>x.username===d.username&&x.password===d.password&&x.status!=='Nonaktif');
    return u?{ok:true,token:'pv',user:{username:u.username,nama:u.nama,role:u.role,areas:u.areas}}:{ok:false,msg:'Username atau password salah'};}
-  if(action==='list'){let L=PV[d.table].slice();if(S.user&&S.user.role!=='Admin'&&d.table!=='users')L=L.filter(x=>myAreas().includes(x.area));return {ok:true,data:L};}
-  if(action==='save'){const t=PV[d.table],r=Object.assign({},d.row);
-   if(r.id){const i=t.findIndex(x=>x.id==r.id);t[i]=Object.assign({},t[i],r);}else{r.id=d.table[0].toUpperCase()+Date.now();t.push(r);}
+  if(action==='list'){let L=(PV[d.table]||[]).slice();if(S.user&&S.user.role!=='Admin'&&d.table!=='users')L=L.filter(x=>myAreas().includes(x.area));return {ok:true,data:L};}
+  if(action==='save'){if(!PV[d.table])PV[d.table]=[];const t=PV[d.table],r=Object.assign({},d.row);
+   if(r.id){const i=t.findIndex(x=>x.id==r.id);if(i>=0)t[i]=Object.assign({},t[i],r);else t.push(r);}else{r.id=d.table[0].toUpperCase()+Date.now();t.push(r);}
    savePV();return {ok:true,data:r};}
-  if(action==='delete'){PV[d.table]=PV[d.table].filter(x=>x.id!=d.id);savePV();return {ok:true};}
+  if(action==='import'){d.rows.forEach(r=>{const x=Object.assign({},r);delete x.no;x.id='D'+Date.now()+Math.random().toString(36).slice(2,6);PV.units.push(x);});savePV();return {ok:true,added:d.rows.length,skipped:[]};}
+  if(action==='delete'){if(PV[d.table])PV[d.table]=PV[d.table].filter(x=>x.id!=d.id);savePV();return {ok:true};}
  }
  try{
   const r=await fetch(GAS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action:action,token:S.token},d))});
@@ -168,7 +279,20 @@ const canEdit=()=>S.user.role!=='Viewer';
 const isAdmin=()=>S.user.role==='Admin';
 const usia=t=>(t===''||t==null||isNaN(t))?'':Math.max(0,REF_YEAR-Number(t));
 const bcls=k=>k==='Normal'?'b-n':k==='Rusak'?'b-r':'b-s';
-function toast(m){const t=$('.toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2400);}
+const hcls=s=>s==='Selesai'?'b-n':s==='Proses'?'b-s':'b-r';
+const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+const nowStr=()=>{const d=new Date();return todayStr()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');};
+// Rincian kondisi: jumlah_normal + jumlah_rusak = jumlah. Data lama (tanpa rincian) tetap memakai kolom kondisi.
+function cnt(u){const j=Number(u.jumlah)||0,hasB=!(u.jumlah_rusak===''||u.jumlah_rusak==null);
+ if(!hasB)return{n:u.kondisi==='Rusak'?0:j,s:0,r:u.kondisi==='Rusak'?j:0,b:false,j:j};
+ const r=Math.min(Math.max(Number(u.jumlah_rusak)||0,0),j);
+ if(r>0)return{n:j-r,s:0,r:r,b:true,j:j};
+ return{n:j,s:0,r:0,b:true,j:j};}
+const partial=u=>{const c=cnt(u);return c.b&&c.r>0&&c.r<c.j;};
+const kbadge=u=>'<span class="bd '+(partial(u)?'b-s':bcls(u.kondisi))+'">'+esc(partial(u)?'Sebagian rusak':u.kondisi)+'</span>';
+const kdet=u=>{const c=cnt(u);return c.b&&c.r>0?'<br><span class="muted">'+c.n+' normal · '+c.r+' rusak</span>':'';};
+const histOfUnit=uid=>S.history.filter(h=>String(h.unit_id)===String(uid)).sort((a,b)=>String(b.tgl_rusak||'').localeCompare(String(a.tgl_rusak||''))||String(b.id||'').localeCompare(String(a.id||'')));
+function toast(m,ms){const t=$('.toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',ms||2400);}
 function sum(a,f){return a.reduce((s,x)=>s+(Number(f(x))||0),0);}
 
 // ===== LOGIN =====
@@ -176,7 +300,7 @@ function showLogin(msg){
  $('').innerHTML=`<div class="login"><div class="lbox"><div class="logo">❄</div>
  <h1>AC Unit Management System</h1><p class="muted">Sistem pencatatan &amp; pemantauan unit AC</p>
  ${IS_PREVIEW?'<p style="margin-top:10px"><span class="pv">MODE PREVIEW</span> <span class="muted">admin / operator / viewer · edudigital</span></p>':''}
- <label>Username</label><input id="lu" autocomplete="username"><label>Password</label><input id="lp" type="password" autocomplete="current-password">
+ <label>Username</label><input id="lu" autocomplete="username"><label>Password</label><div class="pw"><input id="lp" type="password" autocomplete="current-password"><button type="button" class="eye" data-eye="lp" aria-label="Tampilkan password" title="Tampilkan password"><svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
  <div class="err" id="le">${esc(msg||'')}</div><button class="btn full" id="lb">Masuk</button></div></div><div class="toast"></div>`;
  const go=async()=>{const b=$('#lb');b.disabled=true;b.innerHTML='<span class="spin"></span>Memeriksa...';$('#le').textContent='';
   const r=await api('login',{username:$('#lu').value.trim(),password:$('#lp').value});
@@ -189,46 +313,136 @@ function showLogin(msg){
 }
 async function loadAll(){
  const g=async t=>{const r=await api('list',{table:t});if(!r.ok)throw new Error(r.msg||'Gagal memuat data');return r.data||[];};
- try{S.units=await g('units');S.master=await g('master');S.users=isAdmin()?await g('users'):[];return true;}catch(e){S.loadErr=e.message;return false;}
+ try{
+  S.units=await g('units');
+  S.master=await g('master');
+  S.users=isAdmin()?await g('users'):[];
+  // Muat riwayat kerusakan; jika sheet history belum tersedia di GAS, fallback ke penyimpanan lokal tanpa mengganggu fitur lain
+  try{
+   const rh=await api('list',{table:'history'});
+   if(rh&&rh.ok&&Array.isArray(rh.data)){S.history=rh.data;saveHistLocal();}
+   else{S.history=loadHistLocal();}
+  }catch(e){S.history=loadHistLocal();}
+  LS.set('acapp_cache',{u:S.user.username,units:S.units,master:S.master,users:S.users,history:S.history});
+  return true;
+ }catch(e){S.loadErr=e.message;return false;}
 }
-function logout(){S.user=null;S.token='';S.modal=null;LS.del('acapp_s');LS.del('acapp_draft');showLogin();}
+function logout(){S.user=null;S.token='';S.modal=null;LS.del('acapp_s');LS.del('acapp_draft');LS.del('acapp_draft2');LS.del('acapp_cache');showLogin();}
 
 // ===== RENDER UTAMA =====
-const NAV=[['dashboard','▦','Dashboard'],['units','☰','Data Unit'],['input','＋','Input'],['master','⌖','Master'],['users','☺','User']];
+const NAV=[['dashboard','▦','Dashboard'],['units','☰','Data Unit'],['history','↺','Riwayat'],['input','＋','Input'],['master','⌖','Master Data'],['users','☺','User']];
 function render(){
- saveState();const nav=NAV.filter(n=>(n[0]!=='input'||canEdit())&&((n[0]!=='master'&&n[0]!=='users')||isAdmin()));
- $('').innerHTML=`<div class="app"><aside class="side"><div class="brand"><div class="logo" style="width:36px;height:36px;font-size:18px">❄</div>AC Unit</div>
- ${nav.map(n=>`<button class="nav ${S.view===n[0]?'on':''}" data-v="${n[0]}"><i>${n[1]}</i>${n[2]}</button>`).join('')}
- <div class="sp"></div><div class="me">${esc(S.user.nama)}<br>${esc(S.user.role)}<br>${myAreas().length===AREAS.length?'Semua area':esc(myAreas().join(', '))}</div><button class="nav" data-v="out"><i>⎋</i>Keluar</button></aside>
- <main class="main" id="mn"></main></div>
+ saveState();const nav=NAV.filter(n=>(n[0]!=='input'||canEdit())&&(n[0]!=='users'||isAdmin()));
+ $('').innerHTML=`<div class="app ${S.sbMin?'mn':''}"><aside class="side ${S.sbMin?'min':''}"><div class="brand"><div class="logo" style="width:36px;height:36px;font-size:18px">❄</div><span>AC Unit</span></div>
+ <button class="nav tg" id="sbt" title="${S.sbMin?'Perbesar menu':'Perkecil menu'}"><i>${S.sbMin?'»':'«'}</i><span>${S.sbMin?'Perbesar':'Perkecil'}</span></button>
+ ${nav.map(n=>`<button class="nav ${S.view===n[0]?'on':''}" data-v="${n[0]}" title="${n[2]}"><i>${n[1]}</i><span>${n[2]}</span></button>`).join('')}
+ <div class="sp"></div><div class="me">${esc(S.user.nama)}<br>${esc(S.user.role)}<br>${myAreas().length===AREAS.length?'Semua area':esc(myAreas().join(', '))}</div><button class="nav" data-v="out" title="Keluar"><i>⎋</i><span>Keluar</span></button></aside>
+ <main class="main" id="mn"></main><button class="fab" id="sbf" title="Buka menu">☰</button></div>
  <div class="modal" id="md"><div class="mb" id="mbx"></div></div><div class="toast"></div>`;
- document.querySelectorAll('#acapp .nav').forEach(b=>b.onclick=()=>{const v=b.dataset.v;if(v==='out')return logout();
+ $('#sbt').onclick=toggleSb;$('#sbf').onclick=toggleSb;
+ document.querySelectorAll('#acapp .nav[data-v]').forEach(b=>b.onclick=()=>{const v=b.dataset.v;if(v==='out')return logout();
   if(v==='input'){S.view=S.view==='input'?'dashboard':S.view;render();return openUnit();}S.view=v;S.q='';render();});
- ({dashboard:vDash,units:vUnits,master:vMaster,users:vUsers,input:vUnits})[S.view]();
+ ({dashboard:vDash,units:vUnits,history:vHistory,master:vMaster,users:vUsers,input:vUnits})[S.view]();
 }
 const hero=(t,sub,search)=>`<div class="hero"><div><h2>${t}</h2><p class="muted" style="margin-top:8px">${sub}</p></div>
- ${search?`<div class="search">🔍<input id="q" placeholder="Cari toko, lokasi, merk..." value="${esc(S.q)}"><button class="btn sm" id="qb">Cari</button></div>`:''}</div>`;
-function bindSearch(){const q=$('#q');if(!q)return;const go=()=>{S.q=q.value;render();const n=$('#q');n.focus();n.setSelectionRange(n.value.length,n.value.length);};$('#qb').onclick=go;q.onkeydown=e=>{if(e.key==='Enter')go();};}
+ ${search?`<div class="search">🔍<input id="q" autocomplete="off" placeholder="Cari toko, lokasi, merk..." value="${esc(S.q)}"><button class="btn sec sm" id="qc" style="display:${S.q?'inline-block':'none'}">✕</button><button class="btn sm" id="qb">Cari</button><div class="dd" id="qs"></div></div>`:''}</div>`;
+function bindSearch(){
+ const q=$('#q');if(!q)return;
+ const dd=$('#qs'),qc=$('#qc');let idx=-1,items=[];
+ const POOL=[],multi=myAreas().length>1,add=(v,k,ar)=>{v=String(v==null?'':v).trim();if(v)POOL.push({v:v,k:k,a:ar});};
+ S.master.forEach(m=>{add(m.toko,'Toko',m.area);add(m.lokasi,'Lokasi',m.area);});
+ if(S.view==='units'||S.view==='history')S.units.forEach(u=>{add(u.merk,'Merk',u.area);add(u.jenis,'Jenis',u.area);add(u.lokasi_ac,'Lokasi AC',u.area);});
+ const show=()=>{
+  qc.style.display=q.value?'inline-block':'none';S.q=q.value;saveState();
+  const t=q.value.trim().toLowerCase();if(!t){dd.style.display='none';return;}
+  const seen=new Set(),R=[];
+  POOL.forEach(x=>{const l=x.v.toLowerCase(),key=l+'|'+x.a;if(l.includes(t)&&!seen.has(key)){seen.add(key);R.push({v:x.v,k:x.k,a:x.a,s:l.startsWith(t)?0:1,c:x.a===S.area?0:1});}});
+  R.sort((a,b)=>a.s-b.s||a.c-b.c||a.v.length-b.v.length);items=R.slice(0,8);idx=-1;
+  dd.innerHTML=items.length?items.map((x,i)=>'<div data-i="'+i+'">'+esc(x.v)+'<small>'+x.k+(multi?' · '+esc(x.a):'')+'</small></div>').join(''):'<div class="none">Tidak ada rekomendasi</div>';
+  dd.style.display='block';};
+ // setelah selesai mencari: data dimuat ulang dari server, lalu tampilan diperbarui
+ const go=async(v,ar)=>{dd.style.display='none';if(ar&&myAreas().includes(ar))S.area=ar;S.q=(v==null?q.value:v).trim();const b=$('#qb');b.disabled=true;b.innerHTML='<span class="spin"></span>Mencari';await loadAll();render();};
+ q.oninput=show;q.onfocus=show;
+ q.onkeydown=e=>{
+  if((e.key==='ArrowDown'||e.key==='ArrowUp')&&items.length){e.preventDefault();idx=(idx+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;[...dd.children].forEach((c,i)=>c.style.background=i===idx?'#EAF1EC':'');}
+  else if(e.key==='Enter'){e.preventDefault();const it=idx>=0?items[idx]:null;if(it)q.value=it.v;go(it?it.v:null,it?it.a:null);}
+  else if(e.key==='Escape')dd.style.display='none';};
+ q.onblur=()=>{dd.style.display='none';};
+ dd.onmousedown=e=>{e.preventDefault();const c=e.target.closest('[data-i]');if(c){const it=items[Number(c.dataset.i)];q.value=it.v;go(it.v,it.a);}};
+ $('#qb').onclick=()=>go();
+ qc.onclick=()=>{q.value='';go('');};
+}
 const areaTabs=()=>`<div class="tabs">${myAreas().map(a=>`<button class="tab ${S.area===a?'on':''}" data-a="${esc(a)}">${esc(a)}</button>`).join('')}</div>`;
-function bindTabs(){document.querySelectorAll('#acapp .tab').forEach(b=>b.onclick=()=>{S.area=b.dataset.a;render();});}
+function bindTabs(){document.querySelectorAll('#acapp .tab[data-a]').forEach(b=>b.onclick=()=>{S.area=b.dataset.a;render();});}
 
 // ===== DASHBOARD =====
 function vDash(){
  const U=S.units.filter(u=>myAreas().includes(u.area)),tot=sum(U,u=>u.jumlah);
- const by=k=>sum(U.filter(u=>u.kondisi===k),u=>u.jumlah);
- const n=by('Normal'),s=by('Perlu Servis'),r=by('Rusak');
+ const n=sum(U,u=>cnt(u).n),r=sum(U,u=>cnt(u).r);
  const wu=U.filter(u=>u.usia!==''&&u.usia!=null),avg=wu.length?(sum(wu,u=>u.usia*u.jumlah)/sum(wu,u=>u.jumlah)).toFixed(1):'-';
  const pa=myAreas().map(a=>({a,v:sum(U.filter(u=>u.area===a),u=>u.jumlah)})),mx=Math.max(1,...pa.map(x=>x.v));
- const pct=x=>tot?x/tot*100:0,c1=pct(n),c2=c1+pct(s);
- const jn=JENIS.map(j=>{const L=U.filter(u=>u.jenis===j),t=sum(L,u=>u.jumlah);return{j,t,n:sum(L.filter(u=>u.kondisi==='Normal'),u=>u.jumlah),s:sum(L.filter(u=>u.kondisi==='Perlu Servis'),u=>u.jumlah),r:sum(L.filter(u=>u.kondisi==='Rusak'),u=>u.jumlah)};}).filter(x=>x.t);
+ const pct=x=>tot?x/tot*100:0,c1=pct(n);
+ const jn=JENIS.map(j=>{const L=U.filter(u=>u.jenis===j),t=sum(L,u=>u.jumlah);return{j,t,n:sum(L,u=>cnt(u).n),r:sum(L,u=>cnt(u).r)};}).filter(x=>x.t);
  $('#mn').innerHTML=hero('AC UNIT MANAGEMENT SYSTEM','Sistem Pencatatan &amp; Pemantauan Unit AC · Area: '+esc(myAreas().length===AREAS.length?'Semua area':myAreas().join(', '))+(IS_PREVIEW?' <span class="pv">PREVIEW</span>':''),false)+
- `<div class="grid g4"><div class="card stat"><b>${tot}</b><span>Total Unit AC</span></div><div class="card stat"><b style="color:#3d7a3a">${n}</b><span>Normal</span></div>
- <div class="card stat"><b style="color:#b08900">${s}</b><span>Perlu Servis</span></div><div class="card stat"><b>${r}</b><span>Rusak</span></div>
+ `<div class="grid g4"><div class="card stat"><b>${tot}</b><span>Total Unit AC</span></div><div class="card stat clk" data-k="Normal" title="Klik untuk lihat data"><b style="color:#3d7a3a">${n}</b><span>Normal</span></div>
+ <div class="card stat clk" data-k="Rusak" title="Klik untuk lihat data"><b>${r}</b><span>Rusak</span></div>
  <div class="card stat"><b>${avg}</b><span>Rata-rata usia (tahun)</span></div></div>
  <div class="grid g2"><div class="card"><h3>Unit AC per Area</h3><div class="bars">${pa.map(x=>`<div class="bar">${x.v}<div style="height:${x.v/mx*120}px"></div><span style="margin-top:6px">${esc(x.a.replace('Area ','A').replace('Jawa Barat-Timur','Jabar-Timur'))}</span></div>`).join('')}</div></div>
- <div class="card"><h3>Distribusi Kondisi</h3><div class="donut" style="background:conic-gradient(#7DB87A 0 ${c1}%,#F2CC5C ${c1}% ${c2}%,#37474F ${c2}% 100%)"><div>${tot}</div></div>
- <div class="leg"><span><i class="dot" style="background:#7DB87A"></i>Normal ${n}</span><span><i class="dot" style="background:#F2CC5C"></i>Servis ${s}</span><span><i class="dot" style="background:#37474F"></i>Rusak ${r}</span></div></div></div>
- <div class="card"><h3>Kondisi per Jenis AC</h3>${jn.length?jn.map(x=>`<div class="row"><span>${esc(x.j)} (${x.t})</span><div class="stack"><i style="width:${x.n/x.t*100}%;background:#7DB87A"></i><i style="width:${x.s/x.t*100}%;background:#F2CC5C"></i><i style="width:${x.r/x.t*100}%;background:#37474F"></i></div></div>`).join(''):'<div class="empty">Belum ada data unit AC.</div>'}</div>`;
+ <div class="card"><h3>Distribusi Kondisi</h3><div class="donut" style="background:conic-gradient(#7DB87A 0 ${c1}%,#37474F ${c1}% 100%)"><div>${tot}</div></div>
+ <div class="leg"><span><i class="dot" style="background:#7DB87A"></i>Normal ${n}</span><span><i class="dot" style="background:#37474F"></i>Rusak ${r}</span></div></div></div>
+ <div class="card"><h3>Kondisi per Jenis AC</h3>${jn.length?jn.map(x=>`<div class="row"><span>${esc(x.j)} (${x.t})</span><div class="stack"><i style="width:${x.n/x.t*100}%;background:#7DB87A"></i><i style="width:${x.r/x.t*100}%;background:#37474F"></i></div></div>`).join(''):'<div class="empty">Belum ada data unit AC.</div>'}</div>`;
+ document.querySelectorAll('#acapp .stat[data-k]').forEach(c=>c.onclick=()=>openKond(c.dataset.k,'ALL'));
+}
+
+// ===== DETAIL KONDISI (klik kartu Normal / Rusak) =====
+function openKondDetail(uid,k,ar,qs){
+ const u=S.units.find(x=>x.id==uid);if(!u)return openKond(k,ar,qs);
+ const c=cnt(u),same=S.units.filter(x=>x.id!=u.id&&x.area===u.area&&x.lokasi===u.lokasi&&x.toko===u.toko);
+ const v=x=>(x===''||x==null)?'-':esc(x);
+ const F=(l,val)=>'<div><span class="muted">'+l+'</span><br><b>'+val+'</b></div>';
+ $('#mbx').classList.add('wide');
+ $('#mbx').innerHTML='<div class="bar-top"><div><h3 style="font-size:18px">'+esc(u.toko)+'</h3><p class="muted">'+esc(u.lokasi)+' · '+esc(u.area)+'</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sec sm" id="kdh">Riwayat ('+histOfUnit(u.id).length+')</button>'+(canEdit()?'<button class="btn sm" id="kde">Ubah</button>':'')+'<button class="btn sec sm" id="kdb">← Kembali</button></div></div>'+
+ '<div class="grid g4" style="margin:14px 0"><div class="card stat"><b>'+c.j+'</b><span>Total unit</span></div><div class="card stat"><b style="color:#3d7a3a">'+c.n+'</b><span>Normal</span></div><div class="card stat"><b>'+c.r+'</b><span>Rusak</span></div></div>'+
+ '<div class="card" style="background:#F7F9F8;box-shadow:none"><div class="f2" style="gap:14px 18px">'+F('Jenis AC',v(u.jenis))+F('Jumlah',v(u.jumlah)+' unit')+F('Kapasitas',v(u.kapasitas))+F('Merk',v(u.merk))+F('Lokasi AC',v(u.lokasi_ac))+F('Tahun Pemasangan',v(u.tahun))+F('Usia AC',(u.usia===''||u.usia==null)?'-':esc(u.usia)+' tahun')+F('Kondisi',kbadge(u)+kdet(u))+F('Keterangan',v(u.keterangan))+F('Dicatat oleh',v(u.dibuat_oleh))+'</div></div>'+
+ (same.length?'<h3 style="font-size:15px;margin:18px 0 8px">Unit AC lain di toko ini ('+same.length+')</h3><div class="tw"><table><tr><th>Jenis AC · Jumlah</th><th>Kapasitas</th><th>Merk</th><th>Lokasi AC</th><th>Kondisi</th></tr>'+same.map(x=>'<tr class="clk" data-sid="'+esc(x.id)+'"><td class="ttl"><b>'+esc(x.jenis)+'</b> · '+esc(x.jumlah)+' unit</td><td data-l="Kapasitas">'+esc(x.kapasitas)+'</td><td data-l="Merk">'+esc(x.merk)+'</td><td data-l="Lokasi AC">'+esc(x.lokasi_ac)+'</td><td data-l="Kondisi">'+kbadge(x)+kdet(x)+'</td></tr>').join('')+'</table></div>':'');
+ $('#md').classList.add('on');
+ $('#kdb').onclick=()=>openKond(k,ar,qs);
+ $('#kdh').onclick=()=>openUnitHist(u.id);
+ const ke=$('#kde');if(ke)ke.onclick=()=>{S.fromKond={k:k,a:ar,q:qs};openUnit(u.id);};
+ document.querySelectorAll('#acapp #mbx tr[data-sid]').forEach(r=>r.onclick=()=>openKondDetail(r.dataset.sid,k,ar,qs));
+}
+function openKond(k,ar,qs){
+ ar=ar||'ALL';qs=qs||'';
+ const kk={'Normal':'n','Rusak':'r'}[k],base=S.units.filter(u=>myAreas().includes(u.area)&&cnt(u)[kk]>0);
+ S.modal={t:'kond',k:k,a:ar};saveState();
+ $('#mbx').classList.add('wide');
+ const areas=myAreas().filter(a=>base.some(u=>u.area===a));
+ if(ar!=='ALL'&&!areas.includes(ar))ar='ALL';
+ const kc=k==='Normal'?'#3d7a3a':'#37474F';
+ $('#mbx').innerHTML=`<div class="bar-top"><div><h3 style="font-size:18px">Unit AC · <span style="color:${kc}">${esc(k)}</span></h3><p class="muted" id="kinfo"></p></div><div style="display:flex;gap:8px;flex-wrap:wrap">${k==='Rusak'?'<button class="btn sm" id="kgoh">Lihat &amp; Update di Riwayat</button>':''}<button class="btn sec sm" id="kex">Ekspor CSV</button><button class="btn sec sm" id="kc">Tutup</button></div></div>
+ <div class="kq"><input id="kq" placeholder="Cari toko, lokasi, merk, jenis AC..." value="${esc(qs)}"></div>
+ <div class="tabs" id="ktabs"><button class="tab ${ar==='ALL'?'on':''}" data-ka="ALL">Semua area (${sum(base,u=>cnt(u)[kk])})</button>${areas.map(a=>`<button class="tab ${ar===a?'on':''}" data-ka="${esc(a)}">${esc(a)} (${sum(base.filter(u=>u.area===a),u=>cnt(u)[kk])})</button>`).join('')}</div>
+ <div id="kbody" style="margin-top:12px"></div>`;
+ $('#md').classList.add('on');
+ const kgoh=$('#kgoh');if(kgoh)kgoh.onclick=()=>{if(ar!=='ALL')S.area=ar;S.view='history';S.hf='Rusak';closeM();render();};
+ let cur=[];
+ const draw=()=>{
+  const q=$('#kq').value.trim().toLowerCase();
+  cur=base.filter(u=>(ar==='ALL'||u.area===ar)&&(!q||[u.area,u.lokasi,u.toko,u.merk,u.jenis,u.lokasi_ac,u.kapasitas,u.keterangan].join(' ').toLowerCase().includes(q)))
+   .sort((a,b)=>String(a.area).localeCompare(b.area)||String(a.lokasi).localeCompare(b.lokasi)||String(a.toko).localeCompare(b.toko));
+  $('#kinfo').textContent=cur.length+' baris data · '+sum(cur,u=>cnt(u)[kk])+' unit AC · klik baris untuk melihat detail';
+  $('#kbody').innerHTML=cur.length?`<div class="tw"><table><tr><th>Lokasi / Toko</th><th>Area</th><th>Jenis AC · Jumlah</th><th>Kapasitas</th><th>Merk</th><th>Lokasi AC</th><th>Tahun</th><th>Usia</th><th>Kondisi</th><th>Keterangan</th></tr>
+  ${cur.map(u=>`<tr class="clk" data-uid="${esc(u.id)}" title="Klik untuk melihat detail"><td class="ttl"><b>${esc(u.toko)}</b><br><span class="muted">${esc(u.lokasi)}</span></td><td data-l="Area">${esc(u.area)}</td><td data-l="Jenis AC"><b>${esc(u.jenis)}</b> · ${cnt(u)[kk]}${cnt(u)[kk]!==Number(u.jumlah)?' dari '+esc(u.jumlah):''} unit</td><td data-l="Kapasitas">${esc(u.kapasitas)}</td><td data-l="Merk">${esc(u.merk)}</td><td data-l="Lokasi AC">${esc(u.lokasi_ac)}</td><td data-l="Tahun">${esc(u.tahun)}</td><td data-l="Usia">${u.usia===''||u.usia==null?'-':esc(u.usia)+' th'}</td><td data-l="Kondisi">${kbadge(u)}${kdet(u)}</td><td data-l="Keterangan">${esc(u.keterangan)}</td></tr>`).join('')}</table></div>`:'<div class="empty">Tidak ada unit AC dengan kondisi ini.</div>';
+  document.querySelectorAll('#acapp #kbody tr[data-uid]').forEach(r=>r.onclick=()=>openKondDetail(r.dataset.uid,k,ar,$('#kq').value));
+ };
+ draw();
+ $('#kq').oninput=draw;
+ $('#kc').onclick=closeM;
+ document.querySelectorAll('#acapp #ktabs [data-ka]').forEach(b=>b.onclick=()=>openKond(k,b.dataset.ka,$('#kq').value));
+ $('#kex').onclick=()=>{const h=['Area','Lokasi','Toko','Jenis AC','Jumlah','Kapasitas','Merk','Lokasi AC','Tahun','Usia','Kondisi','Keterangan','Unit Normal','Unit Rusak'];
+  const rows=cur.map(u=>[u.area,u.lokasi,u.toko,u.jenis,u.jumlah,u.kapasitas,u.merk,u.lokasi_ac,u.tahun,u.usia,u.kondisi,u.keterangan,(Number(u.jumlah)||0)-cnt(u).r,cnt(u).r]);
+  const csv=[h].concat(rows).map(r=>r.map(c=>'"'+String(c==null?'':c).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='unit-ac-'+k.replace(/\s+/g,'-').toLowerCase()+'.csv';a.click();};
 }
 
 // ===== DATA UNIT =====
@@ -236,32 +450,227 @@ function filtU(){const q=S.q.toLowerCase();return S.units.filter(u=>u.area===S.a
 function vUnits(){
  const L=filtU();
  $('#mn').innerHTML=hero('DATA UNIT AC','Daftar unit AC per area kerja',true)+areaTabs()+
- `<div class="card"><div class="bar-top"><h3>${esc(S.area)} · ${L.length} baris · ${sum(L,u=>u.jumlah)} unit</h3><div style="display:flex;gap:8px"><button class="btn sec sm" id="ex">Ekspor CSV</button>${canEdit()?'<button class="btn sm" id="ad">+ Tambah Unit</button>':''}</div></div>
+ `<div class="card"><div class="bar-top"><h3>${esc(S.area)} · ${L.length} baris · ${sum(L,u=>u.jumlah)} unit</h3><div style="display:flex;gap:8px"><button class="btn sec sm" id="ex">Ekspor CSV</button>${canEdit()?'<button class="btn sec sm" id="im">Import</button><button class="btn sm" id="ad">+ Tambah Unit</button>':''}</div></div>
  <div class="tw"><table><tr><th>Lokasi / Toko</th><th>Jenis</th><th>Jml</th><th>Kapasitas</th><th>Merk</th><th>Lokasi AC</th><th>Tahun</th><th>Usia</th><th>Kondisi</th><th>Keterangan</th><th></th></tr>
- ${L.length?L.map(u=>`<tr><td class="ttl"><b>${esc(u.toko)}</b><br><span class="muted">${esc(u.lokasi)}</span></td><td data-l="Jenis AC">${esc(u.jenis)}</td><td data-l="Jumlah">${esc(u.jumlah)}</td><td data-l="Kapasitas">${esc(u.kapasitas)}</td><td data-l="Merk">${esc(u.merk)}</td><td data-l="Lokasi AC">${esc(u.lokasi_ac)}</td><td data-l="Tahun">${esc(u.tahun)}</td><td data-l="Usia">${u.usia===''?'-':esc(u.usia)+' th'}</td><td data-l="Kondisi"><span class="bd ${bcls(u.kondisi)}">${esc(u.kondisi)}</span></td><td data-l="Keterangan">${esc(u.keterangan)}</td>
- <td class="act" style="white-space:nowrap">${canEdit()?`<button class="btn sec sm" data-e="${esc(u.id)}">Ubah</button> <button class="btn sec sm" data-d="${esc(u.id)}">Hapus</button>`:''}</td></tr>`).join(''):'<tr><td colspan="11" class="empty">Belum ada data. Klik "+ Tambah Unit" untuk mulai mencatat.</td></tr>'}</table></div></div>`;
+ ${L.length?L.map(u=>{const hc=histOfUnit(u.id).length;return `<tr><td class="ttl"><b>${esc(u.toko)}</b><br><span class="muted">${esc(u.lokasi)}</span></td><td data-l="Jenis AC">${esc(u.jenis)}</td><td data-l="Jumlah">${esc(u.jumlah)}</td><td data-l="Kapasitas">${esc(u.kapasitas)}</td><td data-l="Merk">${esc(u.merk)}</td><td data-l="Lokasi AC">${esc(u.lokasi_ac)}</td><td data-l="Tahun">${esc(u.tahun)}</td><td data-l="Usia">${u.usia===''?'-':esc(u.usia)+' th'}</td><td data-l="Kondisi">${kbadge(u)}${kdet(u)}</td><td data-l="Keterangan">${esc(u.keterangan)}</td>
+ <td class="act" style="white-space:nowrap"><button class="btn sec sm" data-h="${esc(u.id)}" title="Riwayat & log kerusakan">Riwayat${hc?' ('+hc+')':''}</button>${canEdit()?` <button class="btn sec sm" data-e="${esc(u.id)}">Ubah</button> <button class="btn sec sm" data-d="${esc(u.id)}">Hapus</button>`:''}</td></tr>`;}).join(''):'<tr><td colspan="11" class="empty">Belum ada data. Klik "+ Tambah Unit" untuk mulai mencatat.</td></tr>'}</table></div></div>`;
  bindSearch();bindTabs();
- const ad=$('#ad');if(ad)ad.onclick=()=>openUnit();
- $('#ex').onclick=()=>{const h=['Area','Lokasi','Toko','Jenis AC','Jumlah','Kapasitas','Merk','Lokasi AC','Tahun','Usia','Kondisi','Keterangan'];
-  const rows=L.map(u=>[u.area,u.lokasi,u.toko,u.jenis,u.jumlah,u.kapasitas,u.merk,u.lokasi_ac,u.tahun,u.usia,u.kondisi,u.keterangan]);
+ const ad=$('#ad');if(ad)ad.onclick=()=>openUnit();const im=$('#im');if(im)im.onclick=()=>openImport();
+ $('#ex').onclick=()=>{const h=['Area','Lokasi','Toko','Jenis AC','Jumlah','Kapasitas','Merk','Lokasi AC','Tahun','Usia','Kondisi','Keterangan','Unit Normal','Unit Rusak'];
+  const rows=L.map(u=>[u.area,u.lokasi,u.toko,u.jenis,u.jumlah,u.kapasitas,u.merk,u.lokasi_ac,u.tahun,u.usia,u.kondisi,u.keterangan,(Number(u.jumlah)||0)-cnt(u).r,cnt(u).r]);
   const csv=[h].concat(rows).map(r=>r.map(c=>'"'+String(c==null?'':c).replace(/"/g,'""')+'"').join(',')).join('\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='unit-ac-'+S.area.replace(/\s+/g,'-')+'.csv';a.click();};
+ document.querySelectorAll('#acapp [data-h]').forEach(b=>b.onclick=()=>openUnitHist(b.dataset.h));
  document.querySelectorAll('#acapp [data-e]').forEach(b=>b.onclick=()=>openUnit(b.dataset.e));
  document.querySelectorAll('#acapp [data-d]').forEach(b=>b.onclick=async()=>{if(!confirm('Hapus data unit AC ini?'))return;
-  const r=await api('delete',{table:'units',id:b.dataset.d});if(!r.ok)return toast(r.msg||'Gagal menghapus');await loadAll();render();toast('Data dihapus');});
+  const un=S.units.find(x=>x.id==b.dataset.d);const r=await api('delete',{table:'units',id:b.dataset.d,sig:un&&un.sig});if(!r.ok)return toast(r.msg||'Gagal menghapus');await loadAll();render();toast('Data dihapus');});
 }
+
+// ===== RIWAYAT KERUSAKAN & PERBAIKAN UNIT AC =====
+async function saveHistoryRecord(rec){
+ // Simpan lokal dulu agar tidak pernah hilang walaupun sheet history di GAS belum disiapkan
+ const idx=S.history.findIndex(x=>String(x.id)===String(rec.id));
+ if(idx>=0)S.history[idx]=Object.assign({},S.history[idx],rec);
+ else S.history.unshift(rec);
+ saveHistLocal();
+ if(IS_PREVIEW){
+  const r=await api('save',{table:'history',row:rec});
+  return r;
+ }
+ try{
+  const r=await api('save',{table:'history',row:rec});
+  if(r&&r.ok){
+   if(r.data&&r.data.id&&r.data.id!==rec.id){
+    const i2=S.history.findIndex(x=>x.id===rec.id);
+    if(i2>=0)S.history[i2].id=r.data.id;
+    saveHistLocal();
+   }
+   return {ok:true,synced:true,data:r.data||rec};
+  }
+  return {ok:true,synced:false,data:rec};
+ }catch(e){
+  return {ok:true,synced:false,data:rec};
+ }
+}
+async function deleteHistoryRecord(hid){
+ S.history=S.history.filter(x=>String(x.id)!==String(hid));
+ saveHistLocal();
+ try{await api('delete',{table:'history',id:hid});}catch(e){}
+}
+function vHistory(){
+ const q=S.q.toLowerCase(),f=S.hf||'all';
+ // Gabungkan catatan riwayat yang sudah ada dengan unit berstatus Rusak dari Dashboard (belum ada log aktif)
+ const histArea=S.history.filter(h=>myAreas().includes(h.area)&&h.area===S.area);
+ const damagedUnits=S.units.filter(u=>myAreas().includes(u.area)&&u.area===S.area&&cnt(u).r>0);
+ const linkedAuto=damagedUnits.filter(u=>!histArea.some(h=>String(h.unit_id)===String(u.id)&&h.status!=='Selesai')).map(u=>({
+  id:'AUTO_'+u.id,
+  unit_id:u.id,
+  area:u.area,
+  lokasi:u.lokasi,
+  toko:u.toko,
+  jenis:u.jenis,
+  kapasitas:u.kapasitas||'',
+  merk:u.merk||'',
+  lokasi_ac:u.lokasi_ac||'',
+  jumlah_rusak:cnt(u).r,
+  tgl_rusak:todayStr(),
+  tgl_selesai:'',
+  keluhan:u.keterangan||'Terdeteksi rusak dari data unit (belum ada update perbaikan)',
+  tindakan:'',
+  teknisi:'',
+  status:'Rusak',
+  dibuat_oleh:u.dibuat_oleh||'sistem',
+  updated_at:'',
+  isAuto:true
+ }));
+ const base=histArea.concat(linkedAuto);
+ const nOpen=base.filter(h=>h.status!=='Selesai').length,nDone=base.filter(h=>h.status==='Selesai').length;
+ const L=base.filter(h=>(f==='all'||h.status===f)&&(!q||[h.toko,h.lokasi,h.merk,h.jenis,h.lokasi_ac,h.keluhan,h.tindakan,h.teknisi,h.status].join(' ').toLowerCase().includes(q)))
+  .sort((a,b)=>String(b.tgl_rusak||'').localeCompare(String(a.tgl_rusak||''))||String(b.id||'').localeCompare(String(a.id||'')));
+ $('#mn').innerHTML=hero('RIWAYAT KERUSAKAN','Unit rusak dari dashboard otomatis tampil di sini. Klik Update untuk mencatat progress perbaikan',true)+areaTabs()+
+ `<div class="grid g4">
+  <div class="card stat"><b>${base.length}</b><span>Total Catatan</span></div>
+  <div class="card stat"><b style="color:#37474F">${base.filter(h=>h.status==='Rusak').length}</b><span>Rusak (Belum Selesai)</span></div>
+  <div class="card stat"><b style="color:#8a6d00">${base.filter(h=>h.status==='Proses').length}</b><span>Sedang Dikerjakan</span></div>
+  <div class="card stat"><b style="color:#3d7a3a">${nDone}</b><span>Selesai Diperbaiki</span></div>
+ </div>
+ <div class="card"><div class="bar-top"><h3>${esc(S.area)} · ${L.length} catatan (${nOpen} aktif)</h3><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sec sm" id="hex">Ekspor CSV</button>${canEdit()?'<button class="btn sm" id="had">+ Catat Kerusakan</button>':''}</div></div>
+ <div class="tabs" style="margin:10px 0 12px">${[['all','Semua ('+base.length+')'],['Rusak','Rusak ('+base.filter(h=>h.status==='Rusak').length+')'],['Proses','Proses ('+base.filter(h=>h.status==='Proses').length+')'],['Selesai','Selesai ('+nDone+')']].map(x=>`<button class="tab ${f===x[0]?'on':''}" data-hf="${x[0]}">${x[1]}</button>`).join('')}</div>
+ <div class="tw"><table><tr><th>Tgl Lapor / Toko</th><th>Unit AC</th><th>Keluhan / Kerusakan</th><th>Tindakan Perbaikan</th><th>Teknisi</th><th>Status</th><th></th></tr>
+ ${L.length?L.map(h=>`<tr><td class="ttl"><b>${esc(h.toko)}</b><br><span class="muted">${esc(h.lokasi)} · ${esc(h.isAuto?'Dari Dashboard':esc(h.tgl_rusak||'-'))}${h.tgl_selesai?' → '+esc(h.tgl_selesai):''}</span></td><td data-l="Unit AC"><b>${esc(h.jenis)}</b> ${esc(h.kapasitas||'')}<br><span class="muted">${esc(h.merk||'')} · ${esc(h.lokasi_ac||'')}</span></td><td data-l="Keluhan">${esc(h.keluhan||'-')}${h.jumlah_rusak?'<br><span class="muted">'+esc(h.jumlah_rusak)+' unit terdampak</span>':''}</td><td data-l="Tindakan">${esc(h.tindakan||'-')}</td><td data-l="Teknisi">${esc(h.teknisi||'-')}</td><td data-l="Status"><span class="bd ${hcls(h.status)}">${esc(h.status)}</span></td>
+ <td class="act" style="white-space:nowrap">${canEdit()?(h.isAuto?`<button class="btn sm" data-hu="${esc(h.unit_id)}">Update</button>`:`<button class="btn sec sm" data-he="${esc(h.id)}">${h.status==='Selesai'?'Ubah':'Update'}</button> <button class="btn sec sm" data-hd="${esc(h.id)}">Hapus</button>`):''}</td></tr>`).join(''):'<tr><td colspan="7" class="empty">Belum ada catatan riwayat kerusakan di area ini.</td></tr>'}</table></div></div>`;
+ bindSearch();bindTabs();
+ document.querySelectorAll('#acapp .tab[data-hf]').forEach(b=>b.onclick=()=>{S.hf=b.dataset.hf;render();});
+ const had=$('#had');if(had)had.onclick=()=>openHistForm(null,null);
+ $('#hex').onclick=()=>{
+  const hd=['Area','Lokasi','Toko','Jenis AC','Kapasitas','Merk','Lokasi AC','Jml Terdampak','Tanggal Rusak','Tanggal Selesai','Keluhan / Kerusakan','Tindakan Perbaikan','Teknisi','Status','Dicatat Oleh','Update Terakhir'];
+  const rows=L.map(h=>[h.area,h.lokasi,h.toko,h.jenis,h.kapasitas,h.merk,h.lokasi_ac,h.jumlah_rusak,h.tgl_rusak,h.tgl_selesai,h.keluhan,h.tindakan,h.teknisi,h.status,h.dibuat_oleh,h.updated_at]);
+  const csv=[hd].concat(rows).map(r=>r.map(c=>'"'+String(c==null?'':c).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='riwayat-ac-'+S.area.replace(/\s+/g,'-')+'.csv';a.click();
+ };
+ document.querySelectorAll('#acapp [data-hu]').forEach(b=>b.onclick=()=>openHistForm(null,b.dataset.hu,true));
+ document.querySelectorAll('#acapp [data-he]').forEach(b=>b.onclick=()=>openHistForm(b.dataset.he,null));
+ document.querySelectorAll('#acapp [data-hd]').forEach(b=>b.onclick=async()=>{if(!confirm('Hapus catatan riwayat ini?'))return;await deleteHistoryRecord(b.dataset.hd);render();toast('Riwayat dihapus');});
+}
+function openUnitHist(uid){
+ const u=S.units.find(x=>x.id==uid);if(!u)return closeM();
+ const L=histOfUnit(u.id),ed=canEdit();
+ S.modal={t:'uhist',id:uid};saveState();
+ $('#mbx').classList.add('wide');
+ $('#mbx').innerHTML=`<div class="bar-top"><div><h3 style="font-size:18px">Riwayat Unit AC · ${esc(u.toko)}</h3><p class="muted">${esc(u.lokasi)} · ${esc(u.area)} · <b>${esc(u.jenis)} ${esc(u.kapasitas||'')}</b> (${esc(u.merk||'-')}, ${esc(u.lokasi_ac||'-')})</p></div><div style="display:flex;gap:8px;flex-wrap:wrap">${ed?'<button class="btn sm" id="uha">+ Catat Kerusakan</button>':''}<button class="btn sec sm" id="uhc">Tutup</button></div></div>
+ <div style="margin:10px 0">${kbadge(u)}${u.jumlah?' <span class="muted">'+esc(u.jumlah)+' unit total</span>':''}</div>
+ ${L.length?`<div class="hl-list">${L.map(h=>`<div class="hl-item ${h.status==='Selesai'?'done':h.status==='Proses'?'proc':''}">
+  <div class="hl-top"><div><span class="bd ${hcls(h.status)}">${esc(h.status)}</span> <b style="margin-left:6px">${esc(h.tgl_rusak||'-')}</b>${h.tgl_selesai?' <span class="muted">→ Selesai: '+esc(h.tgl_selesai)+'</span>':''}</div>${h.jumlah_rusak?'<span class="muted">'+esc(h.jumlah_rusak)+' unit terdampak</span>':''}</div>
+  <div style="margin-top:8px"><b>Kerusakan / Keluhan:</b> ${esc(h.keluhan||'-')}</div>
+  ${h.tindakan?'<div style="margin-top:4px"><b>Tindakan Perbaikan:</b> '+esc(h.tindakan)+'</div>':''}
+  <div class="hl-meta"><span>Teknisi: <b>${esc(h.teknisi||'-')}</b></span><span>Oleh: ${esc(h.dibuat_oleh||'-')}</span>${h.updated_at?'<span>Update: '+esc(h.updated_at)+'</span>':''}</div>
+  ${ed?`<div class="hl-act"><button class="btn sec sm" data-uhe="${esc(h.id)}">${h.status==='Selesai'?'Ubah':'Update / Selesai'}</button><button class="btn sec sm" data-uhd="${esc(h.id)}">Hapus</button></div>`:''}
+ </div>`).join('')}</div>`:'<div class="empty">Belum ada riwayat kerusakan / perbaikan untuk unit AC ini.</div>'}`;
+ $('#md').classList.add('on');
+ $('#uhc').onclick=closeM;
+ const uha=$('#uha');if(uha)uha.onclick=()=>openHistForm(null,uid);
+ document.querySelectorAll('#acapp #mbx [data-uhe]').forEach(b=>b.onclick=()=>openHistForm(b.dataset.uhe,uid));
+ document.querySelectorAll('#acapp #mbx [data-uhd]').forEach(b=>b.onclick=async()=>{if(!confirm('Hapus catatan riwayat ini?'))return;await deleteHistoryRecord(b.dataset.uhd);openUnitHist(uid);toast('Riwayat dihapus');});
+}
+function openHistForm(hid,presetUid,fromList){
+ const existing=hid?S.history.find(x=>String(x.id)===String(hid)):null;
+ const uList=S.units.filter(u=>myAreas().includes(u.area)).sort((a,b)=>String(a.area).localeCompare(b.area)||String(a.toko).localeCompare(b.toko));
+ const uid=existing?existing.unit_id:(presetUid||(uList[0]?uList[0].id:''));
+ const selU=S.units.find(x=>String(x.id)===String(uid))||null;
+ const h=existing||{unit_id:uid,tgl_rusak:todayStr(),tgl_selesai:'',jumlah_rusak:selU?Math.max(1,cnt(selU).r||1):1,keluhan:(selU&&selU.keterangan)||'',tindakan:'',teknisi:'',status:'Rusak'};
+ $('#mbx').classList.remove('wide');
+ $('#mbx').innerHTML=`<h3 style="font-size:18px">${existing||fromList?'Update':'Catat'} Riwayat Kerusakan AC</h3>
+ <p class="muted">Catat keluhan kerusakan dan perbarui jika sudah dikerjakan.</p>
+ <div class="f2">
+  <div style="grid-column:1/-1"><label>Pilih Unit AC<b style="color:#c0392b"> *</b></label>
+   <select id="hu" ${existing||presetUid?'disabled':''}>${uList.map(u=>`<option value="${esc(u.id)}" ${String(u.id)===String(uid)?'selected':''}>${esc(u.toko)} · ${esc(u.lokasi)} — ${esc(u.jenis)} ${esc(u.kapasitas||'')} (${esc(u.merk||'-')} / ${esc(u.lokasi_ac||'-')})</option>`).join('')}</select>
+  </div>
+  <div><label>Tanggal Kerusakan<b style="color:#c0392b"> *</b></label><input id="ht1" type="date" value="${esc(h.tgl_rusak||todayStr())}"></div>
+  <div><label>Jumlah Unit Terdampak</label><input id="hj" type="number" min="1" max="${selU?esc(selU.jumlah||1):99}" value="${esc(h.jumlah_rusak||1)}"></div>
+  <div><label>Status Pengerjaan<b style="color:#c0392b"> *</b></label><select id="hs">${opt(STATUS_HIST,h.status||'Rusak')}</select></div>
+  <div><label>Tanggal Selesai</label><input id="ht2" type="date" value="${esc(h.tgl_selesai||'')}"></div>
+  <div style="grid-column:1/-1"><label>Keluhan / Deskripsi Kerusakan<b style="color:#c0392b"> *</b></label><textarea id="hk" rows="2" placeholder="mis. AC tidak dingin, bocor air, error kode E6...">${esc(h.keluhan)}</textarea></div>
+  <div style="grid-column:1/-1"><label>Tindakan Perbaikan (isi saat dikerjakan / selesai)</label><textarea id="hd" rows="2" placeholder="mis. Cuci unit, ganti kapasitor, tambah freon R32...">${esc(h.tindakan)}</textarea></div>
+  <div style="grid-column:1/-1"><label>Nama Teknisi / Vendor</label><input id="htk" placeholder="mis. Budi / Vendor CV Jaya" value="${esc(h.teknisi)}"></div>
+ </div>
+ <div class="err" id="fr"></div>
+ <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="btn sec" id="hcx">Batal</button><button class="btn" id="hsv">Simpan</button></div>`;
+ $('#md').classList.add('on');
+ $('#hs').onchange=()=>{if($('#hs').value==='Selesai'&&!$('#ht2').value)$('#ht2').value=todayStr();};
+ $('#hcx').onclick=()=>{if(presetUid&&!fromList)openUnitHist(presetUid);else closeM();};
+ $('#hsv').onclick=async()=>{
+  const targetUid=existing?existing.unit_id:(presetUid||$('#hu').value);
+  const unit=S.units.find(x=>String(x.id)===String(targetUid));
+  const keluhan=$('#hk').value.trim(),status=$('#hs').value;
+  if(!unit)return $('#fr').textContent='Pilih unit AC terlebih dahulu.';
+  if(!keluhan)return $('#fr').textContent='Keluhan / deskripsi kerusakan wajib diisi.';
+  const rec={
+   id:existing?existing.id:'H'+Date.now(),
+   unit_id:unit.id,
+   area:unit.area,
+   lokasi:unit.lokasi,
+   toko:unit.toko,
+   jenis:unit.jenis,
+   kapasitas:unit.kapasitas||'',
+   merk:unit.merk||'',
+   lokasi_ac:unit.lokasi_ac||'',
+   jumlah_rusak:Number($('#hj').value)||1,
+   tgl_rusak:$('#ht1').value||todayStr(),
+   tgl_selesai:status==='Selesai'?($('#ht2').value||todayStr()):$('#ht2').value,
+   keluhan:keluhan,
+   tindakan:$('#hd').value.trim(),
+   teknisi:$('#htk').value.trim(),
+   status:status,
+   dibuat_oleh:existing?existing.dibuat_oleh:S.user.username,
+   diupdate_oleh:S.user.username,
+   updated_at:nowStr()
+  };
+  const sb=$('#hsv');busy(sb,true);$('#fr').textContent='';
+  await saveHistoryRecord(rec);
+  // Sinkronisasi otomatis ke data unit AC (Dashboard & Data Unit)
+  const jTot=Number(unit.jumlah)||1,curR=cnt(unit).r;
+  let newR=curR;
+  if(status==='Selesai'){
+   // Kurangi jumlah unit rusak sesuai jumlah yang diperbaiki
+   newR=Math.max(0,curR-(Number(rec.jumlah_rusak)||1));
+  }else if(curR===0){
+   // Jika sebelumnya Normal dan dicatat Rusak/Proses, tandai rusak di dashboard
+   newR=Math.min(jTot,Number(rec.jumlah_rusak)||1);
+  }
+  if(newR!==curR){
+   const uRow=Object.assign({},unit,{
+    jumlah_rusak:newR,
+    jumlah_normal:Math.max(0,jTot-newR),
+    kondisi:newR>0?'Rusak':'Normal'
+   });
+   const ur=await api('save',{table:'units',row:uRow});
+   if(ur&&ur.ok){
+    const ui=S.units.findIndex(x=>String(x.id)===String(unit.id));
+    if(ui>=0)S.units[ui]=Object.assign({},S.units[ui],uRow);
+    LS.set('acapp_cache',{u:S.user.username,units:S.units,master:S.master,users:S.users,history:S.history});
+   }
+  }
+  busy(sb,false);
+  if(presetUid&&!fromList)openUnitHist(presetUid);
+  else{closeM();render();}
+  toast(status==='Selesai'?'Perbaikan selesai & status dashboard diperbarui':(existing||fromList?'Progress perbaikan diperbarui':'Kerusakan dicatat'));
+ };
+}
+
 const opt=(a,v)=>a.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('');
-function openUnit(id){
- let u=id?S.units.find(x=>x.id==id):{area:S.area||myAreas()[0],jenis:JENIS[0],kondisi:'Normal',jumlah:1};
- S.modal={t:'unit',id:id||null};saveState();const dr=LS.get('acapp_draft');if(dr&&dr.id===(id||null))u=Object.assign({},u,dr.u);
+function openUnit(id,pre){
+ let u=id?S.units.find(x=>x.id==id):Object.assign({area:S.area||myAreas()[0],jenis:JENIS[0],kondisi:'Normal',jumlah:1},pre||{});
+ $('#mbx').classList.remove('wide');S.modal={t:'unit',id:id||null};saveState();const dr=LS.get('acapp_draft');if(dr&&dr.id===(id||null)&&!pre)u=Object.assign({},u,dr.u);
  const kp=(u.kapasitas||'').split(' '),kv=kp[0]||'',ku=kp[1]||'PK';
+ // Kondisi tidak diisi di form; jumlah rusak dikelola lewat menu Riwayat
+ const lama=id?S.units.find(x=>x.id==id):null,rusakLama=lama?cnt(lama).r:0;
  $('#mbx').innerHTML=`<h3 style="font-size:18px">${id?'Ubah':'Tambah'} Unit AC</h3><p class="muted">Kolom bertanda <b style="color:#c0392b">*</b> wajib diisi.</p><div class="f2">
  <div><label>Area<b style="color:#c0392b"> *</b></label><select id="fa">${opt(myAreas(),u.area)}</select></div><div><label>Lokasi / Mall<b style="color:#c0392b"> *</b></label><div style="position:relative"><input id="fl" autocomplete="off" placeholder="Ketik untuk mencari lokasi / mall"><div class="dd" id="fll"></div></div></div>
  <div style="grid-column:1/-1"><label>Toko / Brand<b style="color:#c0392b"> *</b></label><select id="ft"></select></div>
  <div><label>Jenis AC<b style="color:#c0392b"> *</b></label><select id="fj">${opt(JENIS,u.jenis)}</select></div><div><label>Jumlah<b style="color:#c0392b"> *</b></label><input id="fn" type="number" min="1" value="${esc(u.jumlah)}"></div>
  <div><label>Kapasitas AC<b style="color:#c0392b"> *</b></label><div style="display:flex;gap:6px"><input id="fk" type="number" step="0.5" min="0" value="${esc(kv)}"><select id="fu" style="width:90px">${opt(['PK','BTU'],ku)}</select></div></div><div><label>Merk<b style="color:#c0392b"> *</b></label><input id="fm" value="${esc(u.merk)}"></div>
  <div><label>Lokasi AC<b style="color:#c0392b"> *</b></label><input id="fx" placeholder="mis. Lantai 1 / Gudang" value="${esc(u.lokasi_ac)}"></div><div><label>Tahun Pemasangan<b style="color:#c0392b"> *</b></label><input id="fy" type="number" min="1980" max="${REF_YEAR}" value="${esc(u.tahun)}"></div>
- <div><label>Usia AC (otomatis, ${REF_YEAR} − tahun)</label><input id="fz" readonly value="${u.tahun?usia(u.tahun)+' tahun':''}"></div>
+ <div><label>Usia AC (otomatis, ${REF_YEAR} − tahun)</label><input id="fz" readonly value="${u.tahun?usia(u.tahun)+' tahun':''}"></div></div>
  <div style="grid-column:1/-1"><label>Keterangan (opsional)</label><textarea id="fe" rows="2">${esc(u.keterangan)}</textarea></div></div>
  <div class="err" id="fr"></div><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="btn sec" id="fcx">Batal</button><button class="btn" id="fs">Simpan</button></div>`;
  $('#md').classList.add('on');
@@ -281,13 +690,14 @@ function openUnit(id){
  dd.onmousedown=e=>{e.preventDefault();const t=e.target.closest('[data-v]');if(t)pick(t.dataset.v);};
  lok();
  $('#fy').oninput=()=>{const t=$('#fy').value;$('#fz').value=t?usia(t)+' tahun':'';};
- const dsave=()=>LS.set('acapp_draft',{id:id||null,u:{area:$('#fa').value,lokasi:$('#fl').value,toko:$('#ft').value,jenis:$('#fj').value,jumlah:$('#fn').value,kapasitas:$('#fk').value?$('#fk').value+' '+$('#fu').value:'',merk:$('#fm').value,lokasi_ac:$('#fx').value,tahun:$('#fy').value,keterangan:$('#fe').value}});
+  const dsave=()=>LS.set('acapp_draft',{id:id||null,u:{area:$('#fa').value,lokasi:$('#fl').value,toko:$('#ft').value,jenis:$('#fj').value,jumlah:$('#fn').value,kapasitas:$('#fk').value?$('#fk').value+' '+$('#fu').value:'',merk:$('#fm').value,lokasi_ac:$('#fx').value,tahun:$('#fy').value,keterangan:$('#fe').value}});
  $('#mbx').oninput=dsave;$('#mbx').onchange=dsave;
- $('#fcx').onclick=()=>closeM();
+ $('#fcx').onclick=()=>{const fm=S.fromMaster,fk=S.fromKond;closeM();if(fm)openDetail(fm);else if(fk)openKond(fk.k,fk.a,fk.q);};
  $('#fs').onclick=async()=>{
-  const row={id:id||undefined,area:$('#fa').value,lokasi:norm(),toko:$('#ft').value,jenis:$('#fj').value,jumlah:Number($('#fn').value),
+  const row={id:id||undefined,sig:id?u.sig:undefined,area:$('#fa').value,lokasi:norm(),toko:$('#ft').value,jenis:$('#fj').value,jumlah:Number($('#fn').value),
    kapasitas:$('#fk').value?$('#fk').value+' '+$('#fu').value:'',merk:$('#fm').value.trim(),lokasi_ac:$('#fx').value.trim(),tahun:$('#fy').value?Number($('#fy').value):'',
-   usia:usia($('#fy').value),kondisi:u.kondisi||'Normal',keterangan:$('#fe').value.trim()};
+   usia:usia($('#fy').value),keterangan:$('#fe').value.trim()};
+  row.jumlah_rusak=Math.max(0,Math.min(rusakLama,row.jumlah||0));row.jumlah_normal=(row.jumlah||0)-row.jumlah_rusak;row.kondisi=row.jumlah_rusak>0?'Rusak':'Normal';
   document.querySelectorAll('#acapp .inv').forEach(e=>e.classList.remove('inv'));
   const req=[['fa','Area'],['fl','Lokasi / Mall'],['ft','Toko / Brand'],['fj','Jenis AC'],['fn','Jumlah'],['fk','Kapasitas AC'],['fm','Merk'],['fx','Lokasi AC'],['fy','Tahun Pemasangan']];
   const miss=req.filter(r=>!String($('#'+r[0]).value).trim());
@@ -297,24 +707,138 @@ function openUnit(id){
   if(row.tahun<1980||row.tahun>REF_YEAR){$('#fy').classList.add('inv');return $('#fr').textContent='Tahun pemasangan harus antara 1980 dan '+REF_YEAR+'.';}
   const sb=$('#fs');busy(sb,true);$('#fr').textContent='';
   const r=await api('save',{table:'units',row:row});if(!r.ok){busy(sb,false);return $('#fr').textContent=r.msg||'Gagal menyimpan';}
-  await loadAll();closeM();S.area=row.area;S.view='units';render();toast('Data tersimpan');};
+  const fm=S.fromMaster,fk=S.fromKond;await loadAll();closeM();S.area=row.area;if(!fm&&!fk)S.view='units';render();toast('Data tersimpan');if(fm)openDetail(fm);else if(fk)openKond(fk.k,fk.a,fk.q);};
 }
 
-// ===== MASTER LOKASI (Admin) =====
+// ===== IMPORT DATA UNIT =====
+const HMAP={area:['area'],lokasi:['lokasi','lokasimall','mall'],toko:['toko','tokobrand','brand'],jenis:['jenis','jenisac'],jumlah:['jumlah','jml','qty'],kapasitas:['kapasitas','kapasitasac','pk'],merk:['merk','merek'],lokasi_ac:['lokasiac','letak','letakac'],tahun:['tahun','tahunpemasangan'],kondisi:['kondisi'],keterangan:['keterangan','catatan'],normal:['jumlahnormal','unitnormal','kondisinormal'],rusak:['jumlahrusak','unitrusak','kondisirusak']};
+const nh=s=>String(s==null?'':s).toLowerCase().replace(/[^a-z0-9]/g,'');
+let IM=null;
+function loadXlsx(){return new Promise((res,rej)=>{if(window.XLSX)return res();const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=res;s.onerror=()=>rej(new Error('Gagal memuat pustaka Excel. Periksa koneksi internet.'));document.head.appendChild(s);});}
+function readFile(f){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(new Error('File tidak bisa dibaca'));r.readAsArrayBuffer(f);});}
+function validateImport(raw){
+ const mk=new Set(S.master.map(m=>m.area+'|'+m.lokasi+'|'+m.toko)),ex=new Set(),dk=r=>[r.area,r.lokasi,r.toko,r.jenis,r.kapasitas,r.merk,r.lokasi_ac,r.tahun].join('|').toUpperCase();
+ S.units.forEach(u=>ex.add(dk(u)));
+ const out={valid:[],dup:[],err:[]};
+ raw.forEach((o,i)=>{
+  const r={};for(const k in o){const n=nh(k);for(const f in HMAP)if(HMAP[f].includes(n))r[f]=String(o[k]==null?'':o[k]).trim();}
+  if(Object.values(r).every(v=>v===''))return;
+  const no=i+2,e=[];
+  const a=r.area?AREAS.find(x=>nh(x)===nh(r.area)):S.area;
+  if(!a)e.push('Area "'+r.area+'" tidak dikenal');else if(!myAreas().includes(a))e.push('Tidak punya akses ke area '+a);
+  const lokasi=(r.lokasi||'').toUpperCase(),toko=(r.toko||'').toUpperCase();
+  if(!lokasi)e.push('Lokasi / Mall kosong');if(!toko)e.push('Toko / Brand kosong');
+  if(a&&lokasi&&toko&&!mk.has(a+'|'+lokasi+'|'+toko))e.push('Lokasi/toko tidak ada di Master Data area '+a);
+  const jenis=JENIS.find(x=>nh(x)===nh(r.jenis));if(!jenis)e.push('Jenis AC "'+(r.jenis||'')+'" tidak valid ('+JENIS.join('/')+')');
+  const jml=Number((r.jumlah||'').replace(',','.'));if(!(Number.isInteger(jml)&&jml>=1))e.push('Jumlah harus angka bulat minimal 1');
+  let kap=(r.kapasitas||'');const km=kap.match(/^([\d.,]+)\s*(pk|btu)?$/i);if(km)kap=km[1].replace(',','.')+' '+(km[2]||'PK').toUpperCase();if(!kap)e.push('Kapasitas kosong');
+  if(!r.merk)e.push('Merk kosong');if(!r.lokasi_ac)e.push('Lokasi AC kosong');
+  const th=Number(r.tahun);if(!(Number.isInteger(th)&&th>=1980&&th<=REF_YEAR))e.push('Tahun pemasangan harus 1980-'+REF_YEAR);
+  const kn=nh(r.kondisi),kond=KONDISI_PILIH.find(x=>nh(x)===kn)||'';if(!kond)e.push('Kondisi "'+(r.kondisi||'')+'" tidak valid ('+KONDISI_PILIH.join('/')+')');
+  let nn,rr;const hasN=(r.normal||'')!=='',hasR=(r.rusak||'')!=='';
+  if(hasN||hasR){nn=hasN?Number(r.normal):NaN;rr=hasR?Number(r.rusak):NaN;if(hasN&&!hasR)rr=jml-nn;if(hasR&&!hasN)nn=jml-rr;
+   if(!(Number.isInteger(nn)&&Number.isInteger(rr)&&nn>=0&&rr>=0&&nn+rr===jml))e.push('Jumlah Normal + Jumlah Rusak harus sama dengan Jumlah');}
+  else{rr=kond==='Rusak'?jml:0;nn=jml-rr;}
+  const kondF=rr>0?'Rusak':'Normal';
+  if(e.length)return out.err.push({no:no,msg:e.join('; ')});
+  const row={no:no,area:a,lokasi:lokasi,toko:toko,jenis:jenis,jumlah:jml,kapasitas:kap,merk:r.merk,lokasi_ac:r.lokasi_ac,tahun:th,usia:usia(th),kondisi:kondF,keterangan:r.keterangan||'',jumlah_normal:nn,jumlah_rusak:rr};
+  const k=dk(row);if(ex.has(k))out.dup.push(row);else{ex.add(k);out.valid.push(row);}
+ });
+ return out;
+}
+function showImportPreview(){
+ const sk=$('#iskip').checked,n=IM.valid.length+IM.dup.length+IM.err.length,cnt=IM.valid.length+(sk?0:IM.dup.length);
+ $('#ires').innerHTML='<div class="leg" style="justify-content:flex-start;margin:14px 0 8px"><span><i class="dot" style="background:#7DB87A"></i>Siap diimpor '+IM.valid.length+'</span><span><i class="dot" style="background:#F2CC5C"></i>Duplikat '+IM.dup.length+'</span><span><i class="dot" style="background:#37474F"></i>Bermasalah '+IM.err.length+'</span><span class="muted">dari '+n+' baris</span></div>'+
+  (IM.err.length?'<div class="tw"><table><tr><th>Baris</th><th>Masalah</th></tr>'+IM.err.slice(0,40).map(x=>'<tr><td class="ttl"><b>Baris '+x.no+'</b></td><td data-l="Masalah">'+esc(x.msg)+'</td></tr>').join('')+'</table></div>'+(IM.err.length>40?'<p class="muted">... dan '+(IM.err.length-40)+' baris lain.</p>':''):'');
+ const b=$('#ido');b.disabled=!cnt;b.textContent=cnt?'Import '+cnt+' baris':'Import';
+}
+function dlTemplate(){
+ const m=S.master.find(x=>x.area===S.area)||{lokasi:'',toko:''};
+ const rows=[['Area','Lokasi / Mall','Toko / Brand','Jenis AC','Jumlah','Kapasitas','Merk','Lokasi AC','Tahun Pemasangan','Kondisi','Keterangan','Jumlah Normal','Jumlah Rusak'],[S.area,m.lokasi,m.toko,'Split Wall',2,'1.5 PK','Daikin','Area Kasir',2020,'Normal','',2,0]];
+ const csv=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='template-import-unit-ac.csv';a.click();
+}
+function openImport(){
+ S.modal=null;saveState();LS.del('acapp_draft');IM=null;
+ $('#mbx').classList.add('wide');
+ $('#mbx').innerHTML='<div class="bar-top"><h3 style="font-size:18px">Import Data Unit AC</h3></div>'+
+ '<p class="muted" style="margin:8px 0 10px">Unggah file Excel (.xlsx, .xls) atau CSV. Baris pertama berisi judul kolom: <b>Area</b> (boleh dikosongkan), <b>Lokasi / Mall</b>, <b>Toko / Brand</b>, <b>Jenis AC</b>, <b>Jumlah</b>, <b>Kapasitas</b>, <b>Merk</b>, <b>Lokasi AC</b>, <b>Tahun Pemasangan</b>, <b>Kondisi</b>, Keterangan (opsional). Jika kolom Area tidak ada, data masuk ke area <b>'+esc(S.area)+'</b>. Lokasi dan toko harus sesuai Master Data.</p>'+
+ '<button class="btn sec sm" id="itpl">Unduh Template</button><label>Pilih file</label><input type="file" id="ifile" accept=".xlsx,.xls,.csv">'+
+ '<label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" id="iskip" checked style="width:auto"> Lewati data yang sudah ada (duplikat)</label>'+
+ '<div id="ires"></div><div class="err" id="fr"></div><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="btn sec" id="icx">Batal</button><button class="btn" id="ido" disabled>Import</button></div>';
+ $('#md').classList.add('on');
+ $('#icx').onclick=()=>{closeM();render();};
+ $('#itpl').onclick=dlTemplate;
+ $('#iskip').onchange=()=>{if(IM)showImportPreview();};
+ $('#ifile').onchange=async()=>{
+  const f=$('#ifile').files[0];IM=null;$('#ires').innerHTML='';$('#fr').textContent='';$('#ido').disabled=true;$('#ido').textContent='Import';if(!f)return;
+  $('#ires').innerHTML='<p class="muted" style="margin:12px 0"><span class="spin dk" style="width:18px;height:18px;border-width:3px;display:inline-block;vertical-align:-4px;margin-right:8px"></span>Membaca file...</p>';
+  try{
+   await loadXlsx();const wb=XLSX.read(await readFile(f),{type:'array'});
+   const raw=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:'',raw:false});
+   if(!raw.length){$('#ires').innerHTML='';return $('#fr').textContent='File kosong.';}
+   if(raw.length>2000){$('#ires').innerHTML='';return $('#fr').textContent='Maksimal 2000 baris per file. Pecah file menjadi beberapa bagian.';}
+   const keys=Object.keys(raw[0]).map(nh);
+   if(!keys.some(k=>HMAP.toko.includes(k))||!keys.some(k=>HMAP.lokasi.includes(k))){$('#ires').innerHTML='';return $('#fr').textContent='Judul kolom tidak dikenali. Gunakan template yang disediakan.';}
+   IM=validateImport(raw);showImportPreview();
+  }catch(e){$('#ires').innerHTML='';$('#fr').textContent=e.message||'Gagal membaca file';}
+ };
+ $('#ido').onclick=async()=>{
+  if(!IM)return;const rows=IM.valid.concat($('#iskip').checked?[]:IM.dup);if(!rows.length)return;
+  const b=$('#ido');b.disabled=true;$('#fr').textContent='';let done=0,rej=0;
+  for(let i=0;i<rows.length;i+=150){
+   b.innerHTML='<span class="spin"></span>Mengimpor '+done+'/'+rows.length;
+   const r=await api('import',{table:'units',rows:rows.slice(i,i+150)});
+   if(!r.ok){$('#fr').textContent=(r.msg||'Gagal mengimpor')+(done?' ('+done+' baris sudah masuk)':'');b.disabled=false;b.textContent='Import';if(done)await loadAll();return;}
+   done+=r.added;rej+=(r.skipped||[]).length;
+  }
+  await loadAll();closeM();render();toast(done+' baris berhasil diimpor'+(rej?', '+rej+' ditolak server':''));
+ };
+}
+
+// ===== MASTER LOKASI =====
+const unitsOf=m=>S.units.filter(u=>u.area===m.area&&u.lokasi===m.lokasi&&u.toko===m.toko);
 function vMaster(){
- const q=S.q.toLowerCase(),L=S.master.filter(m=>m.area===S.area&&(!q||(m.lokasi+' '+m.toko).toLowerCase().includes(q)));
- $('#mn').innerHTML=hero('MASTER LOKASI','Daftar lokasi/mall dan toko per area',true)+areaTabs()+
- `<div class="card"><div class="bar-top"><h3>${esc(S.area)} · ${L.length} toko</h3><button class="btn sm" id="ad">+ Tambah Lokasi</button></div><div class="tw"><table><tr><th>Toko / Brand · Lokasi / Mall</th><th></th></tr>
- ${L.slice(0,300).map(m=>`<tr><td class="ttl"><b>${esc(m.toko)}</b><br><span class="muted">${esc(m.lokasi)}</span></td><td class="act" style="white-space:nowrap"><button class="btn sec sm" data-e="${esc(m.id)}">Ubah</button> <button class="btn sec sm" data-d="${esc(m.id)}">Hapus</button></td></tr>`).join('')||'<tr><td colspan="3" class="empty">Belum ada data master.</td></tr>'}</table></div></div>`;
- bindSearch();bindTabs();$('#ad').onclick=()=>openMaster();
+ const q=S.q.toLowerCase(),f=S.mf||'all';
+ const base=S.master.filter(m=>m.area===S.area).map(m=>({m:m,L:unitsOf(m)})),filled=base.filter(x=>x.L.length).length;
+ const L=base.filter(x=>(f==='all'||(f==='done'?x.L.length>0:x.L.length===0))&&(!q||(x.m.lokasi+' '+x.m.toko).toLowerCase().includes(q)));
+ $('#mn').innerHTML=hero('MASTER DATA','Daftar lokasi &amp; toko di area Anda. Klik toko untuk melihat data unit AC yang sudah diisi',true)+areaTabs()+
+ `<div class="card"><div class="bar-top"><h3>${esc(S.area)} · ${base.length} toko · ${filled} sudah terisi</h3>${isAdmin()?'<button class="btn sm" id="ad">+ Tambah Lokasi</button>':''}</div>
+ <div class="tabs" style="margin:10px 0 12px">${[['all','Semua ('+base.length+')'],['done','Sudah terisi ('+filled+')'],['todo','Belum terisi ('+(base.length-filled)+')']].map(x=>`<button class="tab ${f===x[0]?'on':''}" data-f="${x[0]}">${x[1]}</button>`).join('')}</div>
+ <div class="tw"><table><tr><th>Toko / Brand · Lokasi / Mall</th><th>Unit AC</th><th>Status</th><th></th></tr>
+ ${L.map(x=>{const m=x.m,n=sum(x.L,u=>u.jumlah);return `<tr class="clk" data-m="${esc(m.id)}"><td class="ttl"><b>${esc(m.toko)}</b><br><span class="muted">${esc(m.lokasi)}</span></td><td data-l="Unit AC">${x.L.length?n+' unit ('+x.L.length+' baris)':'-'}</td><td data-l="Status"><span class="bd ${x.L.length?'b-n':'b-s'}">${x.L.length?'Terisi':'Belum diisi'}</span></td><td class="act" style="white-space:nowrap"><button class="btn sec sm" data-vw="${esc(m.id)}">Lihat Data</button>${isAdmin()?` <button class="btn sec sm" data-e="${esc(m.id)}">Ubah</button> <button class="btn sec sm" data-d="${esc(m.id)}">Hapus</button>`:''}</td></tr>`;}).join('')||'<tr><td colspan="4" class="empty">Tidak ada data yang cocok.</td></tr>'}</table></div></div>`;
+ bindSearch();bindTabs();
+ document.querySelectorAll('#acapp .tab[data-f]').forEach(b=>b.onclick=()=>{S.mf=b.dataset.f;render();});
+ document.querySelectorAll('#acapp tr[data-m]').forEach(r=>r.onclick=e=>{if(e.target.closest('button'))return;openDetail(r.dataset.m);});
+ document.querySelectorAll('#acapp [data-vw]').forEach(b=>b.onclick=()=>openDetail(b.dataset.vw));
+ const ad=$('#ad');if(ad)ad.onclick=()=>openMaster();
  document.querySelectorAll('#acapp [data-e]').forEach(b=>b.onclick=()=>openMaster(b.dataset.e));
  document.querySelectorAll('#acapp [data-d]').forEach(b=>b.onclick=async()=>{if(!confirm('Hapus lokasi ini?'))return;const r=await api('delete',{table:'master',id:b.dataset.d});if(!r.ok)return toast(r.msg||'Gagal');await loadAll();render();toast('Data dihapus');});
 }
+function openDetail(mid){
+ const m=S.master.find(x=>x.id==mid);if(!m)return;
+ const L=unitsOf(m),ed=canEdit();
+ S.modal={t:'detail',id:mid};saveState();
+ $('#mbx').classList.add('wide');
+ $('#mbx').innerHTML=`<div class="bar-top"><div><h3 style="font-size:18px">${esc(m.toko)}</h3><p class="muted">${esc(m.lokasi)} · ${esc(m.area)}</p></div><button class="btn sec sm" id="dc">Tutup</button></div>
+ <p class="muted" style="margin:10px 0">${L.length?L.length+' baris data · '+sum(L,u=>u.jumlah)+' unit AC':''}</p>
+ ${L.length?`<div class="tw"><table><tr><th>Jenis AC · Jumlah</th><th>Kapasitas</th><th>Merk</th><th>Lokasi AC</th><th>Tahun</th><th>Usia</th><th>Kondisi</th><th>Keterangan</th>${ed?'<th></th>':''}</tr>
+ ${L.map(u=>{const hc=histOfUnit(u.id).length;return `<tr><td class="ttl"><b>${esc(u.jenis)}</b> · ${esc(u.jumlah)} unit</td><td data-l="Kapasitas">${esc(u.kapasitas)}</td><td data-l="Merk">${esc(u.merk)}</td><td data-l="Lokasi AC">${esc(u.lokasi_ac)}</td><td data-l="Tahun">${esc(u.tahun)}</td><td data-l="Usia">${u.usia===''?'-':esc(u.usia)+' th'}</td><td data-l="Kondisi">${kbadge(u)}${kdet(u)}</td><td data-l="Keterangan">${esc(u.keterangan)}</td>${ed?`<td class="act" style="white-space:nowrap"><button class="btn sec sm" data-uh="${esc(u.id)}">Riwayat${hc?' ('+hc+')':''}</button> <button class="btn sec sm" data-ue="${esc(u.id)}">Ubah</button> <button class="btn sec sm" data-ud="${esc(u.id)}">Hapus</button></td>`:''}</tr>`;}).join('')}</table></div>`:'<div class="empty">Belum ada data unit AC untuk toko ini.</div>'}
+ ${ed?'<div style="margin-top:14px"><button class="btn" id="da">+ Tambah Unit AC</button></div>':''}`;
+ $('#md').classList.add('on');
+ $('#dc').onclick=closeM;
+ const da=$('#da');if(da)da.onclick=()=>{S.fromMaster=mid;openUnit(undefined,{area:m.area,lokasi:m.lokasi,toko:m.toko});};
+ document.querySelectorAll('#acapp #mbx [data-uh]').forEach(b=>b.onclick=()=>openUnitHist(b.dataset.uh));
+ document.querySelectorAll('#acapp #mbx [data-ue]').forEach(b=>b.onclick=()=>{S.fromMaster=mid;openUnit(b.dataset.ue);});
+ document.querySelectorAll('#acapp #mbx [data-ud]').forEach(b=>b.onclick=async()=>{if(!confirm('Hapus data unit AC ini?'))return;
+  const un=S.units.find(x=>x.id==b.dataset.ud);const r=await api('delete',{table:'units',id:b.dataset.ud,sig:un&&un.sig});
+  if(!r.ok)return toast(r.msg||'Gagal menghapus');await loadAll();render();openDetail(mid);toast('Data dihapus');});
+}
 function openMaster(id){
- const m=id?S.master.find(x=>x.id==id):{area:S.area,lokasi:'',toko:''};S.modal={t:'master',id:id||null};saveState();
+ const m=id?S.master.find(x=>x.id==id):{area:S.area,lokasi:'',toko:''};$('#mbx').classList.remove('wide');S.modal={t:'master',id:id||null};saveState();
  $('#mbx').innerHTML=`<h3 style="font-size:18px">${id?'Ubah':'Tambah'} Lokasi</h3><label>Area</label><select id="ma">${opt(AREAS,m.area)}</select><label>Lokasi / Mall</label><input id="ml" value="${esc(m.lokasi)}"><label>Toko / Brand</label><input id="mt" value="${esc(m.toko)}">
  <div class="err" id="fr"></div><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="btn sec" id="fcx">Batal</button><button class="btn" id="fs">Simpan</button></div>`;
- $('#md').classList.add('on');$('#fcx').onclick=()=>closeM();
+ $('#md').classList.add('on');trackDraft('master',id);$('#fcx').onclick=()=>closeM();
  $('#fs').onclick=async()=>{const row={id:id||undefined,area:$('#ma').value,lokasi:$('#ml').value.trim().toUpperCase(),toko:$('#mt').value.trim().toUpperCase(),aktif:'Ya'};
   if(!row.lokasi||!row.toko)return $('#fr').textContent='Lokasi dan toko wajib diisi.';
   const sb=$('#fs');busy(sb,true);const r=await api('save',{table:'master',row:row});if(!r.ok){busy(sb,false);return $('#fr').textContent=r.msg||'Gagal';}await loadAll();closeM();S.area=row.area;render();toast('Data tersimpan');};
@@ -331,12 +855,13 @@ function vUsers(){
   if(!confirm('Hapus user ini?'))return;const r=await api('delete',{table:'users',id:u.id});if(!r.ok)return toast(r.msg||'Gagal');await loadAll();render();toast('User dihapus');});
 }
 function openUser(id){
- const u=id?S.users.find(x=>x.id==id):{role:'Operator',areas:'ALL',status:'Aktif'};S.modal={t:'user',id:id||null};saveState();
- $('#mbx').innerHTML=`<h3 style="font-size:18px">${id?'Ubah':'Tambah'} User</h3><div class="f2"><div><label>Username</label><input id="uu" value="${esc(u.username)}" ${id?'readonly':''}></div><div><label>Password ${id?'(kosongkan jika tidak diubah)':''}</label><input id="up" type="password"></div>
+ const u=id?S.users.find(x=>x.id==id):{role:'Operator',areas:'ALL',status:'Aktif'};$('#mbx').classList.remove('wide');S.modal={t:'user',id:id||null};saveState();
+ $('#mbx').innerHTML=`<h3 style="font-size:18px">${id?'Ubah':'Tambah'} User</h3><div class="f2"><div><label>Username</label><input id="uu" value="${esc(u.username)}" ${id?'readonly':''}></div><div><label>Password ${id?'(kosongkan jika tidak diubah)':''}</label><div class="pw"><input id="up" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="up" aria-label="Tampilkan password" title="Tampilkan password"><svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
  <div><label>Nama</label><input id="un" value="${esc(u.nama)}"></div><div><label>Role</label><select id="ur">${opt(['Admin','Operator','Viewer'],u.role)}</select></div>
  <div><label>Status</label><select id="us">${opt(['Aktif','Nonaktif'],u.status)}</select></div></div>
  <label>Akses Area (user hanya melihat data area yang dicentang; Admin selalu semua area)</label><div style="display:grid;gap:4px"><label style="display:flex;gap:8px;align-items:center;font-weight:600;margin:4px 0"><input type="checkbox" id="uall" style="width:auto" ${u.areas==='ALL'?'checked':''}> Semua area</label>${AREAS.map((a,i)=>`<label style="display:flex;gap:8px;align-items:center;font-weight:500;margin:2px 0"><input type="checkbox" class="uac" value="${esc(a)}" style="width:auto" ${u.areas==='ALL'||String(u.areas).split(',').map(x=>x.trim()).includes(a)?'checked':''}> ${esc(a)}</label>`).join('')}</div><div class="err" id="fr"></div><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="btn sec" id="fcx">Batal</button><button class="btn" id="fs">Simpan</button></div>`;
  $('#md').classList.add('on');$('#fcx').onclick=()=>closeM();
+ trackDraft('user',id);
  $('#uall').onchange=()=>document.querySelectorAll('#acapp .uac').forEach(c=>c.checked=$('#uall').checked);
  $('#fs').onclick=async()=>{const row={id:id||undefined,username:$('#uu').value.trim(),nama:$('#un').value.trim(),role:$('#ur').value,areas:'',status:$('#us').value};
   const ck=[...document.querySelectorAll('#acapp .uac')].filter(c=>c.checked).map(c=>c.value);
@@ -348,18 +873,35 @@ function openUser(id){
   if(!id&&S.users.some(x=>x.username===row.username))return $('#fr').textContent='Username sudah dipakai.';
   const sb=$('#fs');busy(sb,true);const r=await api('save',{table:'users',row:row});if(!r.ok){busy(sb,false);return $('#fr').textContent=r.msg||'Gagal';}await loadAll();closeM();render();toast('User tersimpan');};
 }
+
+// ===== INISIALISASI =====
 (async function init(){
+ S.sbMin=!!LS.get('acapp_sb');
  const st=LS.get('acapp_s');
  if(!st||!st.user||!st.token)return showLogin();
  S.user=st.user;S.token=st.token;
  $('').innerHTML='';showLoading('Memuat halaman terakhir...');
- if(!(await loadAll())){const m=S.loadErr;S.user=null;S.token='';LS.del('acapp_s');return showLogin(m||'Sesi berakhir, silakan login ulang');}
- const ok=['dashboard','units'].concat(isAdmin()?['master','users']:[]);
+ const c=LS.get('acapp_cache'),useCache=!!(c&&c.u===st.user.username);
+ if(useCache){S.units=c.units||[];S.master=c.master||[];S.users=c.users||[];S.history=c.history||loadHistLocal();}
+ let offline=false;
+ if(!(await loadAll())){
+  if(!S.user)return;
+  if(!useCache){
+   $('').innerHTML='<div class="login"><div class="lbox"><h1>Tidak bisa terhubung</h1><p class="muted" style="margin:8px 0 14px">'+esc(S.loadErr||'Server tidak terjangkau')+'</p><button class="btn full" id="rt">Coba Lagi</button><button class="btn sec full" id="rl" style="margin-top:10px">Keluar</button></div></div><div class="toast"></div>';
+   $('#rt').onclick=init;$('#rl').onclick=logout;return;
+  }
+  offline=true;
+ }
+ const ok=['dashboard','units','history','master'].concat(isAdmin()?['users']:[]);
  S.view=ok.includes(st.view)?st.view:'dashboard';
- S.area=myAreas().includes(st.area)?st.area:myAreas()[0];S.q=st.q||'';S.modal=st.modal||null;
+ S.area=myAreas().includes(st.area)?st.area:myAreas()[0];S.q=st.q||'';S.modal=st.modal||null;S.fromMaster=st.fm||null;
  render();
+ if(offline)toast('Server tidak terjangkau. Menampilkan data tersimpan terakhir.',6000);
  const m=S.modal;if(!m)return;
  if(m.t==='unit'&&canEdit()&&(!m.id||S.units.some(x=>x.id==m.id)))openUnit(m.id||undefined);
+ else if(m.t==='detail'&&S.master.some(x=>x.id==m.id))openDetail(m.id);
+ else if(m.t==='uhist'&&S.units.some(x=>x.id==m.id))openUnitHist(m.id);
+ else if(m.t==='kond'&&KONDISI.includes(m.k))openKond(m.k,m.a);
  else if(m.t==='master'&&isAdmin()&&(!m.id||S.master.some(x=>x.id==m.id)))openMaster(m.id||undefined);
  else if(m.t==='user'&&isAdmin()&&(!m.id||S.users.some(x=>x.id==m.id)))openUser(m.id||undefined);
  else closeM();
